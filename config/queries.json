@@ -1,5 +1,37 @@
 {
-  "max_items_limit": 5,
+  "repo": {
+    "owner": "idofth-cyber",
+    "name": "daily-brief",
+    "config_path": "config/queries.json",
+    "data_dir": "docs/data",
+    "dates_file": "dates.json",
+    "timezone": "Asia/Seoul",
+    "date_format": "%Y-%m-%d",
+    "updated_at_format": "%Y-%m-%d %H:%M KST",
+    "commit_message": "chore: update brief query config from admin"
+  },
+  "collector": {
+    "default_max_items": 5,
+    "fetch_multiplier": 3,
+    "rss_window": "when:1d",
+    "rate_window": "when:7d",
+    "rss_locale": "hl=ko&gl=KR&ceid=KR:ko",
+    "chart_range": "1y",
+    "chart_interval": "1d",
+    "yoy_days": 365,
+    "request_timeout_sec": 15,
+    "user_agent": "Mozilla/5.0",
+    "rate_regex": "([0-9]+\\.[0-9]{1,3})\\s*%",
+    "rate_scan_limit": 8,
+    "title_strip_regex": "[^0-9a-zA-Z가-힣]",
+    "outlet_split_regex": "^(.*)\\s+-\\s+([^-]+)$",
+    "source_label": "GoogleRSS",
+    "fallback_link": "#",
+    "fallback_change_label": "보도참고",
+    "missing_value": "-",
+    "arrows": { "up": "▲", "down": "▼", "flat": "-" },
+    "directions": { "up": "up", "down": "down", "flat": "flat" }
+  },
   "market_indicators": [
     { "label": "원/달러 환율", "symbol": "KRW=X", "unit": "원" },
     { "label": "국고채 3년", "query": "국고채 3년물 금리", "unit": "%" },
@@ -11,19 +43,19 @@
     { "label": "다우", "symbol": "^DJI", "unit": "pt" }
   ],
   "categories": [
-    { "name": "부동산PF", "query": "부동산PF", "max_items": 5, "boost_words": ["PF", "금융", "보증", "금리"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "시행사", "query": "시행사", "max_items": 5, "boost_words": ["PF", "분양", "사업장"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "시공사", "query": "시공사", "max_items": 5, "boost_words": ["도급", "착공", "입찰"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "자산운용사", "query": "자산운용사", "max_items": 5, "boost_words": ["펀드", "대체투자", "AUM"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "신탁사", "query": "신탁사", "max_items": 5, "boost_words": ["책임준공", "차입형", "관리형"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "리츠", "query": "리츠", "max_items": 5, "boost_words": ["상장", "배당", "자산편입"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "정비사업", "query": "정비사업", "max_items": 5, "boost_words": ["시공사", "조합", "추진위"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "HUG", "query": "HUG 주택도시보증공사", "max_items": 5, "boost_words": ["PF보증", "분양보증", "임대"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "부동산정책", "query": "부동산 정책", "max_items": 5, "boost_words": ["규제", "대출", "공급대책"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "재건축", "query": "재건축", "max_items": 5, "boost_words": ["안전진단", "조합설립", "용적률"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "재개발", "query": "재개발", "max_items": 5, "boost_words": ["관리처분", "이주", "정비구역"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "인프라에너지", "query": "인프라 에너지", "max_items": 5, "boost_words": ["전력", "수소", "송전", "BESS"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "민투사업", "query": "민투사업 BTO BTL", "max_items": 5, "boost_words": ["협약", "PIMAC", "실시계획"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "하나금융", "query": "하나금융", "max_items": 5, "boost_words": ["하나은행", "IB", "실적"], "exclude_words": ["채용", "부고", "인사", "광고"] }
+    { "name": "부동산PF", "query": "부동산PF", "boost_words": ["PF", "금융", "보증", "금리"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "시행사", "query": "시행사", "boost_words": ["PF", "분양", "사업장"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "시공사", "query": "시공사", "boost_words": ["도급", "착공", "입찰"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "자산운용사", "query": "자산운용사", "boost_words": ["펀드", "대체투자", "AUM"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "신탁사", "query": "신탁사", "boost_words": ["책임준공", "차입형", "관리형"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "리츠", "query": "리츠", "boost_words": ["상장", "배당", "자산편입"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "정비사업", "query": "정비사업", "boost_words": ["시공사", "조합", "추진위"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "HUG", "query": "HUG 주택도시보증공사", "boost_words": ["PF보증", "분양보증", "임대"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "부동산정책", "query": "부동산 정책", "boost_words": ["규제", "대출", "공급대책"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "재건축", "query": "재건축", "boost_words": ["안전진단", "조합설립", "용적률"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "재개발", "query": "재개발", "boost_words": ["관리처분", "이주", "정비구역"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "인프라에너지", "query": "인프라 에너지", "boost_words": ["전력", "수소", "송전", "BESS"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "민투사업", "query": "민투사업 BTO BTL", "boost_words": ["협약", "PIMAC", "실시계획"], "exclude_words": ["채용", "부고", "인사", "광고"] },
+    { "name": "하나금융", "query": "하나금융", "boost_words": ["하나은행", "IB", "실적"], "exclude_words": ["채용", "부고", "인사", "광고"] }
   ]
 }
