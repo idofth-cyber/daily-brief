@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Brief - 관리자 설정</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; background: #f8fafc; color: #0f172a; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    h1 { margin: 0; font-size: 20px; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    small { color: #64748b; display: block; margin-bottom: 8px; }
+    textarea, input[type="number"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button, a.btn { padding: 10px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    #msg { font-size: 13px; color: #059669; margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Query 조건 관리자 설정</h1>
+    <a class="btn" href="index.html">← 브리프로 돌아가기</a>
+  </header>
+
+  <div class="panel">
+    <label for="keywords">수집 키워드 (줄바꿈으로 구분)</label>
+    <small>여기에 넣은 단어별로 네이버 API와 Google News RSS를 검색합니다.</small>
+    <textarea id="keywords"></textarea>
+  </div>
+
+  <div class="panel">
+    <label for="boost">우선순위 강조 단어 (쉼표로 구분)</label>
+    <small>제목에 포함될수록 상단에 배치됩니다.</small>
+    <textarea id="boost" style="min-height:60px;"></textarea>
+  </div>
+
+  <div class="panel">
+    <label for="exclude">제외 단어 (쉼표로 구분)</label>
+    <small>제목에 포함된 기사는 브리프에서 걸러냅니다.</small>
+    <textarea id="exclude" style="min-height:60px;"></textarea>
+  </div>
+
+  <div class="panel">
+    <label for="limit">키워드당 수집 개수</label>
+    <input id="limit" type="number" min="1" max="20" value="3" style="width:120px;" />
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="copyBtn">설정 JSON 복사하기</button>
+    <a class="btn" href="https://github.com/idofth-cyber/daily-brief/edit/main/config/queries.json" target="_blank" rel="noopener">GitHub에서 queries.json 열기 ↗</a>
+  </div>
+  <div id="msg"></div>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/idofth-cyber/daily-brief/main/config/queries.json";
+
+    async function loadCurrent() {
+      try {
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`);
+        const cfg = await res.json();
+        document.getElementById("keywords").value = (cfg.keywords || []).join("\n");
+        document.getElementById("boost").value = (cfg.boost_words || []).join(", ");
+        document.getElementById("exclude").value = (cfg.exclude_words || []).join(", ");
+        document.getElementById("limit").value = cfg.limit_per_keyword || 3;
+      } catch (e) {
+        document.getElementById("msg").textContent = "현재 설정을 불러오지 못했습니다. config/queries.json 파일을 확인해 주세요.";
+      }
+    }
+
+    document.getElementById("copyBtn").onclick = async () => {
+      const cfg = {
+        keywords: document.getElementById("keywords").value.split("\n").map(s => s.trim()).filter(Boolean),
+        boost_words: document.getElementById("boost").value.split(",").map(s => s.trim()).filter(Boolean),
+        exclude_words: document.getElementById("exclude").value.split(",").map(s => s.trim()).filter(Boolean),
+        limit_per_keyword: Number(document.getElementById("limit").value) || 3
+      };
+      await navigator.clipboard.writeText(JSON.stringify(cfg, null, 2));
+      document.getElementById("msg").textContent = "복사 완료! 옆의 [GitHub에서 queries.json 열기] 버튼을 눌러 붙여넣고 Commit 하시면 다음 수집부터 반영됩니다.";
+    };
+
+    loadCurrent();
+  </script>
+</body>
+</html>
