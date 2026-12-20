@@ -9,9 +9,9 @@
     body {
       margin: 0;
       padding: 24px 12px;
-      background: #f3f5f8;
+      background: #f1f6f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color: #111111;
+      color: #111827;
     }
     .wrap {
       max-width: 720px;
@@ -19,10 +19,12 @@
       background: #ffffff;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(11, 46, 89, 0.08);
+      box-shadow: 0 2px 12px rgba(0, 132, 133, 0.10);
+      border: 1px solid #d9eae8;
     }
+    /* 하나금융그룹 시그니처 그린 헤더 */
     .header {
-      background: #0b2e59;
+      background: linear-gradient(135deg, #005b5c 0%, #008485 100%);
       color: #ffffff;
       padding: 22px 26px;
       display: flex;
@@ -31,79 +33,83 @@
       align-items: flex-start;
       gap: 12px;
     }
-    .header-sub { font-size: 12px; opacity: 0.78; }
+    .header-sub { font-size: 12px; opacity: 0.85; letter-spacing: 0.2px; }
     .header-title { font-size: 22px; font-weight: 700; margin-top: 4px; }
-    .header-meta { font-size: 13px; opacity: 0.88; margin-top: 8px; }
+    .header-meta { font-size: 13px; opacity: 0.92; margin-top: 8px; }
     .toolbar { display: flex; gap: 8px; align-items: center; }
     .toolbar select, .toolbar a {
       font-size: 12px;
       padding: 6px 10px;
       border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       text-decoration: none;
       cursor: pointer;
     }
-    .toolbar select option { color: #111; background: #fff; }
+    .toolbar select option { color: #111827; background: #ffffff; }
     .chips {
-      padding: 18px 26px 4px;
+      padding: 16px 26px 4px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      background: #f8fbfb;
+      border-bottom: 1px solid #e6f0ef;
     }
     .chip {
       display: inline-block;
       padding: 4px 10px;
-      border: 1px solid #dde3ea;
+      border: 1px solid #b8d8d5;
       border-radius: 12px;
       font-size: 12px;
-      color: #333;
+      color: #005b5c;
       text-decoration: none;
-      background: #fff;
+      background: #ffffff;
     }
-    .chip b { color: #1a5fb4; margin-left: 3px; }
-    .content { padding: 0 26px 24px; }
+    .chip b { color: #008485; margin-left: 4px; }
+    .content { padding: 4px 26px 24px; }
     .sec-title {
       font-size: 17px;
       font-weight: 700;
-      color: #0b2e59;
-      border-left: 4px solid #1a5fb4;
+      color: #005b5c;
+      border-left: 4px solid #008485;
       padding-left: 9px;
-      margin: 24px 0 8px;
+      margin: 22px 0 8px;
       display: flex;
       align-items: baseline;
       gap: 6px;
     }
-    .sec-count { font-size: 12px; font-weight: 400; color: #888; }
+    .sec-count { font-size: 12px; font-weight: 400; color: #6b7280; }
     table.mkt {
       width: 100%;
       border-collapse: collapse;
       margin-top: 6px;
     }
     table.mkt th {
-      padding: 7px 6px;
+      padding: 8px 6px;
       font-size: 12px;
-      color: #555;
-      font-weight: 600;
-      border-bottom: 2px solid #0b2e59;
+      color: #005b5c;
+      font-weight: 700;
+      border-bottom: 2px solid #008485;
       text-align: right;
+      background: #f8fbfb;
     }
     table.mkt th:first-child, table.mkt td:first-child { text-align: left; }
     table.mkt td {
-      padding: 7px 6px;
+      padding: 8px 6px;
       font-size: 13px;
-      border-bottom: 1px solid #eef1f4;
+      border-bottom: 1px solid #eef3f2;
       text-align: right;
-      color: #111;
+      color: #111827;
     }
-    .up { color: #d63031; font-weight: 600; }
-    .down { color: #1a5fb4; font-weight: 600; }
-    .flat { color: #888888; }
-    .mkt-note { font-size: 11px; color: #999; margin-top: 6px; }
+    /* 상승 빨간색 / 하락 파란색 / 보합 회색 */
+    .up { color: #d63031 !important; font-weight: 700; }
+    .down { color: #1a5fb4 !important; font-weight: 700; }
+    .flat { color: #6b7280 !important; }
+    .mkt-note { font-size: 11px; color: #6b7280; margin-top: 6px; }
     .item {
-      padding: 9px 0;
-      border-bottom: 1px solid #eef1f4;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef3f2;
     }
     .item-line {
       font-size: 15px;
@@ -112,22 +118,22 @@
       align-items: flex-start;
       gap: 6px;
     }
-    .item-num { color: #999; min-width: 18px; }
-    .item-title { color: #111; text-decoration: none; font-weight: 500; }
-    .item-title:hover { color: #1a5fb4; text-decoration: underline; }
+    .item-num { color: #008485; font-weight: 600; min-width: 20px; }
+    .item-title { color: #111827; text-decoration: none; font-weight: 500; }
+    .item-title:hover { color: #008485; text-decoration: underline; }
     .item-meta {
       font-size: 12px;
-      color: #888;
+      color: #6b7280;
       margin-top: 3px;
-      padding-left: 24px;
+      padding-left: 26px;
     }
-    .item-meta .dup { color: #1a5fb4; font-weight: 600; }
+    .item-meta .dup { color: #008485; font-weight: 600; }
     .footer {
-      padding: 18px 26px;
+      padding: 16px 26px;
       font-size: 11px;
-      color: #999;
-      border-top: 1px solid #eef1f4;
-      background: #fafbfc;
+      color: #6b7280;
+      border-top: 1px solid #e6f0ef;
+      background: #f8fbfb;
     }
   </style>
 </head>
@@ -135,7 +141,7 @@
   <div class="wrap">
     <div class="header">
       <div>
-        <div class="header-sub">부동산 · 인프라 · 시장 리서치</div>
+        <div class="header-sub">HANA FINANCIAL GROUP · 부동산 · 인프라 리서치</div>
         <div class="header-title">데일리 브리프</div>
         <div class="header-meta" id="metaText">불러오는 중...</div>
       </div>
@@ -153,7 +159,7 @@
     </div>
 
     <div class="footer" id="footerText">
-      출처: Google News RSS · Naver Search API · Yahoo Finance / ECOS (선택)
+      출처: Google News RSS · Yahoo Finance
     </div>
   </div>
 
@@ -174,13 +180,15 @@
         loadBrief(dates[0]);
       } catch (e) {
         metaText.textContent = "아직 생성된 브리프 데이터가 없습니다.";
-        sectionsBlock.innerHTML = `<div class="item" style="color:#888;padding:24px 0;">Actions 탭에서 <b>Daily Brief Collector</b>를 실행하면 당일 브리프가 표시됩니다.</div>`;
+        sectionsBlock.innerHTML = `<div class="item" style="color:#6b7280;padding:24px 0;">Actions 탭에서 <b>Daily Brief Collector</b>를 실행하면 당일 브리프가 표시됩니다.</div>`;
       }
     }
 
-    function dirClass(dir) {
-      if (dir === "up") return "up";
-      if (dir === "down") return "down";
+    function inferDir(m) {
+      if (m.dir === "up" || m.dir === "down" || m.dir === "flat") return m.dir;
+      const txt = `${m.change_abs || ""} ${m.change_pct || ""} ${m.change || ""}`;
+      if (txt.includes("▲") || txt.includes("+")) return "up";
+      if (txt.includes("▼") || txt.includes("-")) return "down";
       return "flat";
     }
 
@@ -192,44 +200,46 @@
       const total = sections.reduce((acc, s) => acc + (s.items || []).length, 0);
 
       metaText.textContent = `기준일 ${date} · 총 ${total}건`;
-      footerText.textContent = `출처: Google News RSS · Naver Search API · Yahoo Finance · 생성 ${data.updated_at || date}`;
+      footerText.textContent = `출처: Google News RSS · Yahoo Finance · 생성 ${data.updated_at || date}`;
 
-      // 키워드/카테고리 배지 바
       chipBar.innerHTML = sections.map((s, idx) => `
         <a class="chip" href="#sec-${idx}">${s.name}<b>${(s.items || []).length}</b></a>
       `).join("");
 
-      // 주요 금리·증시·환율 4열 테이블
       if (markets.length) {
         marketBlock.innerHTML = `
-          <div class="sec-title">주요 금융지표 현황 <span class="sec-count">(${date} 기준)</span></div>
+          <div class="sec-title">주요 금융지표 현황 <span class="sec-count">(${date} 기준 · 전일대비)</span></div>
           <table class="mkt">
             <thead>
               <tr>
                 <th>주요 지표</th>
                 <th>수치/종가</th>
-                <th>전일 대비</th>
-                <th>비고/등락률</th>
+                <th>전일대비</th>
+                <th>전일대비(%)</th>
               </tr>
             </thead>
             <tbody>
-              ${markets.map(m => `
-                <tr>
-                  <td>${m.label}</td>
-                  <td><b>${m.value}</b></td>
-                  <td class="${dirClass(m.dir)}">${m.change_abs || m.change || "-"}</td>
-                  <td class="${dirClass(m.dir)}">${m.change_pct || "-"}</td>
-                </tr>
-              `).join("")}
+              ${markets.map(m => {
+                const cls = inferDir(m);
+                const diffText = m.change_abs || m.change || "-";
+                const pctText = m.change_pct || "-";
+                return `
+                  <tr>
+                    <td>${m.label}</td>
+                    <td><b>${m.value}</b></td>
+                    <td class="${cls}">${diffText}</td>
+                    <td class="${cls}">${pctText}</td>
+                  </tr>
+                `;
+              }).join("")}
             </tbody>
           </table>
-          <div class="mkt-note">기준일 이전 가장 최근 종가 기준. 상승(▲)·하락(▼)·보합 표시.</div>
+          <div class="mkt-note">직전 종가 대비 전일대비 기준입니다. 상승(▲) 빨간색, 하락(▼) 파란색, 보합/참고 회색으로 표시합니다.</div>
         `;
       } else {
         marketBlock.innerHTML = "";
       }
 
-      // 주제별 스크랩 리스트
       sectionsBlock.innerHTML = sections.map((s, idx) => `
         <div id="sec-${idx}">
           <div class="sec-title">${s.name} <span class="sec-count">${(s.items || []).length}건</span></div>
@@ -243,7 +253,7 @@
                 ${it.outlet ? `${it.outlet} · ` : `${it.source} · `}${it.date || ""}${it.dup_count > 1 ? ` · <span class="dup">${it.dup_count}건 언론 보도</span>` : ""}
               </div>
             </div>
-          `).join("") || `<div class="item" style="color:#888;">수집된 기사 없음</div>`}
+          `).join("") || `<div class="item" style="color:#6b7280;">수집된 기사 없음</div>`}
         </div>
       `).join("");
     }
