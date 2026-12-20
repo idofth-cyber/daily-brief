@@ -88,7 +88,7 @@
           <div><label for="defMax">키워드당 최대 소식 수</label><input id="defMax" type="number" min="1" max="30" /></div>
           <div><label for="perOutlet">한 키워드 안 같은 언론사 최대</label><input id="perOutlet" type="number" min="1" max="10" /></div>
         </div>
-        <label for="majors">주요 언론사 목록 (쉼표 구분 · 순위 가산점, 대표 기사 선택, '주요 언론사만' 화이트리스트에 사용)</label>
+        <label for="majors">공통 화이트리스트 = 주요 언론사 목록 (쉼표 구분 · 모든 카테고리 공통. 순위 가산점·대표 기사 선택에도 사용)</label>
         <textarea id="majors" style="min-height:60px;"></textarea>
       </div>
       <div class="panel">
@@ -389,7 +389,9 @@
         search: card.querySelector(".k-search").value.trim(),
         title_filter: card.querySelector(".k-title").value.trim(),
         outlet_mode: card.querySelector(".k-mode").value,
-        allowed_outlets: card.querySelector(".k-allow").value.split(",").map(x => x.trim()).filter(Boolean) };
+        allowed_outlets: card.querySelector(".k-allow").value.split(",").map(x => x.trim()).filter(Boolean),
+        specialist_outlets: card.querySelector(".k-spec").value.split(",").map(x => x.trim()).filter(Boolean),
+        specialist_min: Math.max(0, +card.querySelector(".k-specmin").value || 0) };
       delete kw.queries; delete kw.exclude_words;
       if (max) kw.max_items = +max; else delete kw.max_items;
       return kw;
@@ -427,13 +429,19 @@
         <label>제목 조건 (선택)</label><input class="k-title" value="${esc(k.title_filter || "")}" placeholder="예: NOT (축구 OR 배구)" />
         <label>언론사</label>
         <div class="row">
-          <select class="k-mode" style="flex:0 0 200px;">
+          <select class="k-mode" style="flex:0 0 200px;" title="일반 자리에 쓸 언론사 범위">
+            <option value="major" ${mode === "major" ? "selected" : ""}>공통 화이트리스트만</option>
             <option value="all" ${mode === "all" ? "selected" : ""}>전체 언론사</option>
-            <option value="major" ${mode === "major" ? "selected" : ""}>주요 언론사만</option>
             <option value="custom" ${mode === "custom" ? "selected" : ""}>지정한 언론사만</option>
           </select>
           <input class="k-allow ${mode === "custom" ? "" : "hidden"}" value="${esc((k.allowed_outlets || []).join(", "))}" placeholder="예: 연합뉴스, 대한경제, thebell.co.kr (이름 또는 도메인, 쉼표 구분)" />
         </div>
+        <label>전문지 (이 카테고리 전용 · 쉼표 구분 · 비우면 사용 안 함)</label>
+        <div class="row">
+          <input class="k-spec" value="${esc((k.specialist_outlets || []).join(", "))}" placeholder="예: 에너지타임즈, 전기신문, e2news.com" />
+          <input class="k-specmin" type="number" min="0" max="20" style="flex:0 0 110px;" value="${k.specialist_min ?? 3}" title="최소 보장 자리 수" />
+        </div>
+        <div class="hint">전문지 기사로 최소 N자리를 먼저 채우고(부족하면 일반 기사로 채움), 나머지는 위 언론사 범위에서 순위대로 뽑습니다. 전문지 기사엔 '전문지' 표시가 붙습니다.</div>
         <div class="hint k-prev"></div>
       </div>`; }).join("");
     $("kwList").querySelectorAll(".kw-card").forEach(card => {
@@ -448,7 +456,7 @@
       S.cfg.keywords = list; renderKw();
     });
   }
-  $("kwAdd").onclick = () => { S.cfg.keywords = readKwForm(); S.cfg.keywords.push({ name: "새 키워드", search: "", title_filter: "", outlet_mode: "all", allowed_outlets: [] }); renderKw(); };
+  $("kwAdd").onclick = () => { S.cfg.keywords = readKwForm(); S.cfg.keywords.push({ name: "새 키워드", search: "", title_filter: "", outlet_mode: "major", allowed_outlets: [], specialist_outlets: [], specialist_min: 3 }); renderKw(); };
   $("kwSave").onclick = async () => {
     const list = readKwForm();
     if (list.some(k => !k.name)) return say("kwMsg", "이름이 빈 키워드가 있습니다.", false);

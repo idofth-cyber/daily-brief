@@ -369,29 +369,62 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
         cands.sort(key=lambda ci: (-score(ci),
                                    not clusters[ci]["has_major"],
                                    clusters[ci]["kw_rank"][ki]))
+        # 전문지 쿼터: 카테고리별 전문지 그룹에서 최소 N자리 먼저 배정 → 나머지는 공통 목록(+전문지)에서 순위대로
+        spec_list = [x for x in kw.get("specialist_outlets", []) if x.strip()]
+        is_spec = outlet_allowed_fn({"outlet_mode": "custom", "allowed_outlets": spec_list}, majors) \
+            if spec_list else (lambda i: False)
+        spec_min = min(int(kw.get("specialist_min", 3)) if spec_list else 0, limit)
+
+        def main_ok(i: dict) -> bool:
+            return allowed(i) or is_spec(i)
+
         outlet_count: dict[str, int] = {}
-        picked = []
-        for ci in cands:
-            if len(picked) >= limit:
-                break
+        chosen: list[tuple[int, dict, bool]] = []
+
+        def take(ci: int, ok, prefer_spec: bool) -> bool:
             c = clusters[ci]
-            reps = sorted(c["items"], key=lambda i: (not i["major"], i["kw_rank"].get(ki, 9), i["published"]))
-            rep = next((i for i in reps if allowed(i) and ki in i["kw_rank"]
-                        and outlet_count.get(i["outlet"], 0) < per_outlet), None)
+            reps = sorted(c["items"], key=lambda i: (not (is_spec(i) if prefer_spec else i["major"]),
+                                                    ki not in i["kw_rank"], i["kw_rank"].get(ki, 9), i["published"]))
+            rep = next((i for i in reps if ok(i) and outlet_count.get(i["outlet"], 0) < per_outlet), None)
             if rep is None:
-                rep = next((i for i in reps if allowed(i) and outlet_count.get(i["outlet"], 0) < per_outlet), None)
-            if rep is None:
-                continue
+                return False
             outlet_count[rep["outlet"]] = outlet_count.get(rep["outlet"], 0) + 1
             used.add(ci)
-            picked.append({
-                "title": rep["title"],
-                "link": rep["link"],
-                "outlet": rep["outlet"],
-                "published": rep["published"].astimezone(KST).isoformat(timespec="minutes"),
-                "published_label": pub_label(rep["published"]),
-                "outlet_count": len(c["outlets"]),
-            })
+            chosen.append((ci, rep, is_spec(rep)))
+            return True
+
+        def spec_n(ci: int) -> int:
+            return len({i["outlet"] for i in clusters[ci]["items"] if is_spec(i)})
+
+        def spec_share(ci: int) -> float:
+            # 전문지가 주로 다룬 소식 우선 (대형 언론이 다 쓴 큰 소식은 일반 자리로)
+            return round(spec_n(ci) / max(len(clusters[ci]["outlets"]), 1), 1)
+
+        if spec_min:
+            spec_cands = sorted((ci for ci in cands if any(is_spec(i) for i in clusters[ci]["items"])),
+                                key=lambda ci: (-spec_share(ci), -spec_n(ci), cands.index(ci)))
+            got = 0
+            for ci in spec_cands:
+                if got >= spec_min:
+                    break
+                got += take(ci, is_spec, True)
+        for ci in cands:
+            if len(chosen) >= limit:
+                break
+            if ci not in used:
+                take(ci, main_ok, False)
+
+        order = {ci: n for n, ci in enumerate(cands)}
+        chosen.sort(key=lambda x: order[x[0]])
+        picked = [{
+            "title": rep["title"],
+            "link": rep["link"],
+            "outlet": rep["outlet"],
+            "published": rep["published"].astimezone(KST).isoformat(timespec="minutes"),
+            "published_label": pub_label(rep["published"]),
+            "outlet_count": len(clusters[ci]["outlets"]),
+            "specialist": spec,
+        } for ci, rep, spec in chosen]
         err = errors.get(ki)
         all_failed = bool(err) and (not queries_of[ki] or len(err) >= len(queries_of[ki]))
         sections.append({

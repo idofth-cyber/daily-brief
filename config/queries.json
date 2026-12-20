@@ -17,7 +17,7 @@
     "workflow_file": "brief.yml"
   },
   "collector": {
-    "default_max_items": 6,
+    "default_max_items": 10,
     "max_per_outlet": 2,
     "similarity_threshold": 0.35,
     "request_timeout_sec": 20,
@@ -103,131 +103,153 @@
     "하우징헤럴드",
     "한국주택경제",
     "부동산R114",
-    "땅집고",
-    "에너지타임즈",
-    "전기신문",
-    "이투뉴스",
-    "가스신문",
-    "에너지신문",
-    "투데이에너지",
-    "에너지경제",
-    "에너지데일리",
-    "일렉트릭파워",
-    "energytimes.kr",
-    "electimes.com",
-    "e2news.com",
-    "gasnews.com",
-    "energy-news.co.kr",
-    "todayenergy.kr",
-    "ekn.kr",
-    "energydaily.co.kr",
-    "epj.co.kr"
+    "땅집고"
   ],
   "keywords": [
     {
       "name": "부동산PF",
       "search": "부동산PF",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "시행사",
       "search": "시행사 OR 엠디엠 OR HM그룹",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "시공사",
       "search": "현대건설 OR GS건설 OR 호반건설 OR 포스코이앤씨 OR 포스코건설 OR 삼성물산 OR DL이앤씨",
       "title_filter": "NOT 원전",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "자산운용사",
       "search": "이지스자산운용 OR 코람코자산운용",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "신탁사",
       "search": "신탁사",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "리츠",
       "search": "리츠 OR 상장리츠 OR (\"리츠 자산\")",
       "title_filter": "NOT 리츠칼튼 NOT 리츠크래커",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "정비사업",
       "search": "정비사업 OR 재건축 OR 재개발 OR 조합",
       "title_filter": "NOT 농촌 NOT 자동차",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "HUG",
       "search": "HUG OR 주택도시보증공사",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "HF",
       "search": "한국주택금융공사 OR 주택금융공사 OR 보금자리론",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "부동산 정책",
       "search": "부동산 정책",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "재건축",
       "search": "재건축",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "재개발",
       "search": "재개발",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "인프라 에너지",
       "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지",
       "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [
+        "에너지타임즈",
+        "전기신문",
+        "이투뉴스",
+        "가스신문",
+        "에너지신문",
+        "투데이에너지",
+        "에너지경제",
+        "에너지데일리",
+        "일렉트릭파워"
+      ],
+      "specialist_min": 3
     },
     {
       "name": "민투사업",
       "search": "민간투자사업 OR 민자도로 OR 민자철도 OR (환경 민간투자)",
       "title_filter": "",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     },
     {
       "name": "하나금융",
       "search": "하나금융 OR 하나은행 OR 하나증권 OR 하나카드 OR 하나캐피탈 OR 함영주 OR 강성묵",
       "title_filter": "NOT 하나시티즌 NOT 대전하나 NOT K리그 NOT 축구 NOT 배구 NOT 농구 NOT 골프 NOT 프로농구 NOT 선수",
-      "outlet_mode": "all",
-      "allowed_outlets": []
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
     }
   ],
   "markets": [
