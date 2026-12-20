@@ -5,19 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daily Brief</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 900px; margin: 0 auto; padding: 24px 16px; background: #f8fafc; color: #0f172a; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px; background: #f8fafc; color: #0f172a; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px; }
     h1 { margin: 0; font-size: 22px; }
     .controls { display: flex; align-items: center; gap: 8px; }
     select, .btn { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 14px; color: #0f172a; text-decoration: none; cursor: pointer; }
     .btn-admin { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
-    .meta { font-size: 12px; color: #64748b; margin-bottom: 4px; display: flex; gap: 8px; }
+    .markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .m-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+    .m-label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+    .m-value { font-size: 17px; font-weight: 700; }
+    .m-change { font-size: 12px; margin-top: 2px; font-weight: 600; }
+    .up { color: #dc2626; } .down { color: #2563eb; } .flat { color: #64748b; }
+    section { margin-bottom: 26px; }
+    h2 { font-size: 16px; margin: 0 0 10px; padding-left: 10px; border-left: 4px solid #0f172a; display: flex; justify-content: space-between; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px 14px; margin-bottom: 8px; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
     .badge { background: #e0f2fe; color: #0369a1; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .kw { background: #f1f5f9; color: #334155; padding: 1px 6px; border-radius: 4px; }
+    .outlet { background: #f1f5f9; color: #334155; padding: 1px 6px; border-radius: 4px; }
     a.title { font-size: 15px; font-weight: 600; color: #0f172a; text-decoration: none; }
     a.title:hover { text-decoration: underline; color: #2563eb; }
-    .empty { text-align: center; padding: 48px 16px; color: #64748b; background: #fff; border-radius: 10px; border: 1px dashed #cbd5e1; }
   </style>
 </head>
 <body>
@@ -32,49 +39,54 @@
     </div>
   </header>
 
-  <main id="list"></main>
+  <div id="markets" class="markets"></div>
+  <main id="sections"></main>
 
   <script>
     const dateSelect = document.getElementById("dateSelect");
-    const listEl = document.getElementById("list");
+    const marketsEl = document.getElementById("markets");
+    const sectionsEl = document.getElementById("sections");
     const statusEl = document.getElementById("status");
 
     async function loadDates() {
-      try {
-        const res = await fetch(`data/dates.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("no dates");
-        const dates = await res.json(); // 최신 날짜가 0번 인덱스
-        if (!dates.length) throw new Error("empty");
-
-        dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
-        dateSelect.onchange = () => loadBrief(dateSelect.value);
-        loadBrief(dates[0]); // 항상 최신(당일) 페이지를 먼저 표시
-      } catch (e) {
-        statusEl.textContent = "아직 수집된 브리프 데이터가 없습니다.";
-        listEl.innerHTML = `<div class="empty">아직 <code>docs/data/</code>에 뉴스가 생성되지 않았습니다.<br/>다음 단계에서 자동 수집 스크립트를 실행하면 여기에 당일 기사가 표시됩니다.</div>`;
-      }
+      const res = await fetch(`data/dates.json?t=${Date.now()}`);
+      const dates = await res.json();
+      dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
+      dateSelect.onchange = () => loadBrief(dateSelect.value);
+      loadBrief(dates[0]);
     }
 
     async function loadBrief(date) {
-      statusEl.textContent = `${date} 브리프 로딩 중...`;
       const res = await fetch(`data/${date}.json?t=${Date.now()}`);
-      const items = await res.json();
-      statusEl.textContent = `${date} · 총 ${items.length}건`;
+      const data = await res.json();
 
-      if (!items.length) {
-        listEl.innerHTML = `<div class="empty">해당 날짜에 수집된 기사가 없습니다.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(it => `
-        <div class="card">
-          <div class="meta">
-            <span class="badge">${it.source}</span>
-            <span class="kw">${it.keyword || "일반"}</span>
-            <span>${it.date || ""}</span>
-          </div>
-          <a class="title" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
+      const markets = data.markets || [];
+      marketsEl.innerHTML = markets.map(m => `
+        <div class="m-card">
+          <div class="m-label">${m.label}</div>
+          <div class="m-value">${m.value}</div>
+          <div class="m-change ${m.dir}">${m.change}</div>
         </div>
+      `).join("");
+
+      const sections = data.sections || [];
+      const total = sections.reduce((acc, s) => acc + (s.items || []).length, 0);
+      statusEl.textContent = `${date} · 업데이트: ${data.updated_at || ""} · 총 ${total}건`;
+
+      sectionsEl.innerHTML = sections.map(s => `
+        <section>
+          <h2><span>${s.name}</span><small style="color:#64748b;font-weight:400;">${s.items.length}건</small></h2>
+          ${s.items.map(it => `
+            <div class="card">
+              <div class="meta">
+                <span class="badge">${it.source}</span>
+                ${it.outlet ? `<span class="outlet">${it.outlet}</span>` : ""}
+                <span class="outlet">${it.keyword}</span>
+              </div>
+              <a class="title" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
+            </div>
+          `).join("") || `<div class="card" style="color:#64748b;">수집된 기사 없음</div>`}
+        </section>
       `).join("");
     }
 
