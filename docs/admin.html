@@ -117,13 +117,18 @@
 
     <section id="tab-rcpt" class="hidden">
       <div class="panel">
-        <h2>수신자 (숨은참조로 발송)</h2>
-        <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다.</div>
-        <div class="row" style="margin-top:10px;">
+        <h2>수신자</h2>
+        <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다. 기본 순서인 사람은 한 통(숨은참조)으로, 맞춤 순서인 사람은 각자 한 통씩 발송됩니다.</div>
+        <label for="reqPaste">구독 요청 코드 붙여넣기 (BRIEF-REQ:… · 여러 개면 줄바꿈)</label>
+        <textarea id="reqPaste" style="min-height:50px;font-family:monospace;font-size:12px;"></textarea>
+        <div class="row" style="margin-top:6px;"><button id="reqApply" class="small" style="flex:0 0 auto;">코드 적용</button></div>
+        <label>직접 추가</label>
+        <div class="row">
+          <input id="rcptName" placeholder="이름" style="flex:0 0 120px;" />
           <input id="rcptNew" type="email" placeholder="name@hanafn.com" />
           <button id="rcptAddBtn" class="small">추가</button>
         </div>
-        <table style="margin-top:10px;"><tbody id="rcptList"></tbody></table>
+        <table style="margin-top:10px;"><thead><tr><th>#</th><th>이름</th><th>메일</th><th>카테고리 순서</th><th></th></tr></thead><tbody id="rcptList"></tbody></table>
       </div>
       <div class="row"><button class="primary" id="rcptSave" style="flex:0 0 auto;">저장</button></div>
       <div class="msg" id="rcptMsg"></div>
@@ -138,6 +143,8 @@
         <div class="hint">꺼도 매일 수집은 계속되어 홈페이지에는 브리프가 올라옵니다. 메일만 나가지 않습니다.</div>
         <label for="sendTime">예약 실행 시각 (KST)</label>
         <input id="sendTime" type="time" step="300" style="max-width:160px;" />
+        <label for="reqEmail">구독 신청을 받을 메일 (내 브리프 설정 페이지의 '신청 메일 보내기' 수신처, 공개됨)</label>
+        <input id="reqEmail" type="email" placeholder="비우면 '요청 코드 복사'만 보임" style="max-width:320px;" />
         <div class="hint">GitHub Actions는 보통 10~30분 늦게 시작합니다. 07:00 도착을 원하면 06:30 정도로 두세요. 매일 365일 실행됩니다.</div>
       </div>
       <div class="row"><button class="primary" id="schedSave" style="flex:0 0 auto;">저장</button></div>
@@ -359,7 +366,8 @@
     S.cfg = JSON.parse(c.text); S.cfgSha = c.sha;
     const r = await getFile(RCPT_PATH);
     S.rcptSha = r.sha;
-    S.rcpt = r.text ? JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(r.text))) : [];
+    S.rcpt = (r.text ? JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(r.text))) : [])
+      .map(x => typeof x === "string" ? { email: x, name: "", order: [] } : { email: x.email, name: x.name || "", order: x.order || [] });
     $("loginPanel").classList.add("hidden"); $("app").classList.remove("hidden");
     renderKw(); renderMk(); renderRcpt(); renderSched();
   }
@@ -479,24 +487,50 @@
 
   // ---------- 수신자
   function renderRcpt() {
-    $("rcptList").innerHTML = S.rcpt.length ? S.rcpt.map((m, i) =>
-      `<tr><td>${i + 1}</td><td>${esc(m)}</td><td style="text-align:right;"><button class="small danger" data-i="${i}">삭제</button></td></tr>`).join("")
-      : `<tr><td style="color:#888;">아직 수신자가 없습니다.</td></tr>`;
-    $("rcptList").querySelectorAll("button").forEach(b => b.onclick = () => { S.rcpt.splice(+b.dataset.i, 1); renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다.", true); });
+    $("rcptList").innerHTML = S.rcpt.length ? S.rcpt.map((m, i) => {
+      const ord = m.order && m.order.length ? `<span title="${esc(m.order.join(" > "))}">맞춤: ${esc(m.order.slice(0, 3).join(", "))}${m.order.length > 3 ? " …" : ""}</span>` : `<span style="color:#888;">기본</span>`;
+      return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td style="font-size:12px;">${ord}</td>
+        <td style="text-align:right;white-space:nowrap;">${m.order && m.order.length ? `<button class="small" data-reset="${i}">기본 순서로</button> ` : ""}<button class="small danger" data-del="${i}">삭제</button></td></tr>`;
+    }).join("") : `<tr><td colspan="5" style="color:#888;">아직 수신자가 없습니다.</td></tr>`;
+    $("rcptList").querySelectorAll("button[data-del]").forEach(b => b.onclick = () => { S.rcpt.splice(+b.dataset.del, 1); renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다."); });
+    $("rcptList").querySelectorAll("button[data-reset]").forEach(b => b.onclick = () => { S.rcpt[+b.dataset.reset].order = []; renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다."); });
+  }
+  const validMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  function upsert(email, name, order) {
+    const cur = S.rcpt.find(x => x.email === email);
+    if (cur) { if (name) cur.name = name; cur.order = order; return "변경"; }
+    S.rcpt.push({ email, name, order }); return "추가";
   }
   const addRcpt = () => {
     const v = $("rcptNew").value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return say("rcptMsg", "메일 주소 형식이 아닙니다.", false);
-    if (S.rcpt.includes(v)) return say("rcptMsg", "이미 있는 주소입니다.", false);
-    S.rcpt.push(v); $("rcptNew").value = ""; renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다.", true);
+    if (!validMail(v)) return say("rcptMsg", "메일 주소 형식이 아닙니다.", false);
+    if (S.rcpt.some(x => x.email === v)) return say("rcptMsg", "이미 있는 주소입니다.", false);
+    upsert(v, $("rcptName").value.trim(), []); $("rcptNew").value = $("rcptName").value = ""; renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다.");
   };
   $("rcptAddBtn").onclick = addRcpt;
   $("rcptNew").addEventListener("keydown", e => { if (e.key === "Enter") addRcpt(); });
+  $("reqApply").onclick = () => {
+    const codes = $("reqPaste").value.match(/BRIEF-REQ:[A-Za-z0-9_-]+/g) || [];
+    if (!codes.length) return say("rcptMsg", "BRIEF-REQ: 로 시작하는 코드를 찾지 못했습니다.", false);
+    const names = (S.cfg.keywords || []).map(k => k.name), done = [];
+    for (const c of codes) {
+      try {
+        const raw = c.slice(10), b = atob(raw.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((raw.length + 3) % 4));
+        const r = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, x => x.charCodeAt(0))));
+        const email = String(r.e || "").toLowerCase();
+        if (!validMail(email)) throw new Error("메일 형식");
+        if (r.a === "remove") { const n = S.rcpt.length; S.rcpt = S.rcpt.filter(x => x.email !== email); done.push(`${r.n || email} 해지${n === S.rcpt.length ? "(목록에 없음)" : ""}`); continue; }
+        const order = (Array.isArray(r.o) ? r.o : []).map(String).filter(n => names.includes(n));
+        done.push(`${r.n || email} ${upsert(email, String(r.n || "").slice(0, 30), order)}`);
+      } catch (e) { done.push(`잘못된 코드(${c.slice(0, 18)}…)`); }
+    }
+    $("reqPaste").value = ""; renderRcpt(); say("rcptMsg", done.join(" · ") + " — 저장을 눌러야 반영됩니다.");
+  };
   $("rcptSave").onclick = async () => {
     try {
       const blob = await aesEncrypt(await rawKey(S.rkey, ["encrypt"]), JSON.stringify(S.rcpt));
       S.rcptSha = await putFile(RCPT_PATH, JSON.stringify(blob) + "\n", S.rcptSha, "admin: update recipients (encrypted)");
-      say("rcptMsg", `저장했습니다. 수신자 ${S.rcpt.length}명.`);
+      say("rcptMsg", `저장했습니다. 수신자 ${S.rcpt.length}명 (맞춤 순서 ${S.rcpt.filter(x => x.order.length).length}명).`);
     } catch (e) { say("rcptMsg", `저장 실패: ${e.message}`, false); }
   };
 
@@ -504,6 +538,7 @@
   function renderSched() {
     $("autoSend").checked = S.cfg.schedule.auto_send !== false;
     $("sendTime").value = S.cfg.schedule.send_time || "06:30";
+    $("reqEmail").value = S.cfg.brief.request_email || "";
   }
   $("schedSave").onclick = async () => {
     const t = $("sendTime").value; if (!/^\d{2}:\d{2}$/.test(t)) return say("schedMsg", "시각을 입력하세요.", false);
@@ -514,6 +549,7 @@
       const next = wf.text.replace(/cron:\s*"[^"]*"(.*)/, `cron: "${cron}"   # 매일 ${t} KST (관리자 페이지에서 설정)`);
       if (next !== wf.text) await putFile(WF_PATH, next, wf.sha, `admin: schedule ${t} KST`);
       S.cfg.schedule = { ...S.cfg.schedule, auto_send: $("autoSend").checked, send_time: t };
+      S.cfg.brief.request_email = $("reqEmail").value.trim();
       await saveCfg("admin: update schedule", "schedMsg");
       say("schedMsg", `저장했습니다. 매일 ${t} KST 실행 · 자동 발송 ${$("autoSend").checked ? "켜짐" : "꺼짐"}`);
     } catch (e) {

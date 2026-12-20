@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내 브리프 설정 · 프로본부 모닝 브리프</title>
+  <style>
+    body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px 14px 60px; background: #f1f6f5; color: #111827; }
+    header { background: #005b5c; color: #fff; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 17px; } header a { color: #fff; font-size: 12px; }
+    .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    h2 { font-size: 15px; color: #005b5c; margin: 0 0 6px; }
+    .hint { font-size: 12px; color: #6b7280; line-height: 1.6; }
+    ol { list-style: none; padding: 0; margin: 10px 0; }
+    li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid #e2eceb; border-radius: 6px; margin-bottom: 6px; background: #f9fcfc; font-size: 14px; }
+    li .n { width: 22px; color: #008485; font-weight: 700; }
+    li .nm { flex: 1; }
+    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #008485; background: #fff; color: #005b5c; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    li button { padding: 4px 9px; font-size: 13px; }
+    button.primary { background: #008485; color: #fff; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    label { display: block; font-weight: 700; font-size: 12px; margin: 10px 0 4px; color: #005b5c; }
+    input, select { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    textarea { width: 100%; box-sizing: border-box; font-size: 12px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: monospace; min-height: 60px; }
+    .msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; color: #008485; } .err { color: #d63031; }
+  </style>
+</head>
+<body>
+  <header><h1>내 브리프 설정</h1><a href="index.html">← 브리프로</a></header>
+
+  <div class="panel">
+    <h2>1. 카테고리 순서 정하기</h2>
+    <div class="hint">보고 싶은 순서대로 올리고 내리세요. 금융지표는 항상 맨 위에 있습니다.</div>
+    <ol id="list"><li>불러오는 중…</li></ol>
+    <div class="row"><button id="reset">기본 순서로 되돌리기</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 웹에서 이 순서로 보기</h2>
+    <div class="hint">로그인이 없는 사이트라서 사람을 구분하지 않고, <b>이 기기의 이 브라우저</b>에 순서를 저장합니다. 다른 폰·PC에서는 아래 '내 전용 링크'를 즐겨찾기 해 두세요.</div>
+    <div class="row">
+      <button class="primary" id="saveLocal">이 기기에 저장하고 브리프 보기</button>
+      <button id="copyLink">내 전용 링크 복사</button>
+    </div>
+    <div class="msg" id="webMsg"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. 메일로 받기 (구독 신청)</h2>
+    <div class="hint">매일 아침 위 순서대로 정리된 브리프를 메일로 받습니다. 신청하면 관리자가 확인 후 등록합니다. 이미 받고 있다면 같은 메일로 다시 신청하면 순서가 바뀝니다.</div>
+    <label for="nm">이름</label><input id="nm" placeholder="홍길동" />
+    <label for="em">받을 메일 주소</label><input id="em" type="email" placeholder="name@hanafn.com" />
+    <label for="act">요청</label>
+    <select id="act"><option value="add">구독 신청 / 순서 변경</option><option value="remove">구독 해지</option></select>
+    <div class="row">
+      <button class="primary" id="mailReq">신청 메일 보내기</button>
+      <button id="copyReq">요청 코드 복사</button>
+    </div>
+    <div class="hint" id="mailHint" style="margin-top:6px;"></div>
+    <textarea id="reqCode" readonly style="margin-top:8px;display:none;"></textarea>
+    <div class="msg" id="reqMsg"></div>
+  </div>
+
+  <script>
+    const ORDER_KEY = "brief_order_v1";
+    let base = [], order = [], requestEmail = "";
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const say = (id, t, ok = true) => { $(id).textContent = t; $(id).className = "msg" + (ok ? "" : " err"); };
+    const b64url = obj => { const b = new TextEncoder().encode(JSON.stringify(obj)); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+    const fromB64url = code => { const b = atob(code.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((code.length + 3) % 4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); };
+    const siteBase = () => location.href.replace(/settings\.html.*$/, "");
+
+    function render() {
+      $("list").innerHTML = order.map((n, i) => `<li><span class="n">${i + 1}</span><span class="nm">${esc(n)}</span>
+        <button data-i="${i}" data-d="top" title="맨 위로">⤒</button><button data-i="${i}" data-d="-1" aria-label="위로">▲</button><button data-i="${i}" data-d="1" aria-label="아래로">▼</button></li>`).join("");
+      $("list").querySelectorAll("button").forEach(b => b.onclick = () => {
+        const i = +b.dataset.i, d = b.dataset.d;
+        if (d === "top") order.unshift(order.splice(i, 1)[0]);
+        else { const j = i + +d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; }
+        render(); $("reqCode").style.display = "none";
+      });
+    }
+
+    (async () => {
+      try {
+        const dates = await (await fetch(`data/dates.json?t=${Date.now()}`)).json();
+        const latest = dates.sort().reverse()[0];
+        base = (await (await fetch(`data/${latest}.json?t=${Date.now()}`)).json()).sections.map(s => s.name);
+      } catch (e) { $("list").innerHTML = "<li>카테고리를 불러오지 못했습니다.</li>"; return; }
+      let saved = null;
+      const code = new URLSearchParams(location.search).get("o");
+      try { saved = code ? fromB64url(code) : JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) {}
+      order = saved ? saved.filter(n => base.includes(n)).concat(base.filter(n => !saved.includes(n))) : base.slice();
+      render();
+      try {
+        const cfg = await (await fetch(`https://raw.githubusercontent.com/idofth-cyber/daily-brief/main/config/queries.json?t=${Date.now()}`)).json();
+        requestEmail = (cfg.brief && cfg.brief.request_email) || "";
+      } catch (e) {}
+      $("mailHint").textContent = requestEmail
+        ? `'신청 메일 보내기'를 누르면 ${requestEmail} 앞으로 신청 메일 초안이 열립니다. 메일 앱이 없으면 '요청 코드 복사' 후 관리자에게 메신저로 보내 주세요.`
+        : "'요청 코드 복사'를 누른 뒤 관리자에게 메일이나 메신저로 보내 주세요.";
+      if (!requestEmail) $("mailReq").style.display = "none";
+    })();
+
+    $("reset").onclick = () => { order = base.slice(); render(); };
+    const isDefault = () => order.join("|") === base.join("|");
+    const myLink = () => siteBase() + (isDefault() ? "" : `?o=${b64url(order)}`);
+
+    $("saveLocal").onclick = () => {
+      try { isDefault() ? localStorage.removeItem(ORDER_KEY) : localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+      location.href = siteBase();
+    };
+    $("copyLink").onclick = async () => {
+      try { await navigator.clipboard.writeText(myLink()); say("webMsg", "링크를 복사했습니다. 즐겨찾기나 홈 화면에 추가해 두세요."); }
+      catch (e) { prompt("아래 링크를 복사하세요", myLink()); }
+    };
+
+    function buildReq() {
+      const name = $("nm").value.trim(), email = $("em").value.trim().toLowerCase(), act = $("act").value;
+      if (!name) { say("reqMsg", "이름을 입력하세요.", false); return null; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("reqMsg", "메일 주소 형식이 아닙니다.", false); return null; }
+      const code = "BRIEF-REQ:" + b64url({ v: 1, a: act, n: name, e: email, o: isDefault() ? [] : order, t: new Date().toISOString().slice(0, 10) });
+      $("reqCode").value = code; $("reqCode").style.display = "block";
+      return { name, email, act, code };
+    }
+    $("copyReq").onclick = async () => {
+      const r = buildReq(); if (!r) return;
+      try { await navigator.clipboard.writeText(r.code); say("reqMsg", "요청 코드를 복사했습니다. 관리자에게 보내 주세요."); }
+      catch (e) { $("reqCode").select(); say("reqMsg", "아래 코드를 직접 복사해 주세요."); }
+    };
+    $("mailReq").onclick = () => {
+      const r = buildReq(); if (!r) return;
+      const what = r.act === "remove" ? "구독 해지" : "구독 신청";
+      const lines = [`${r.name} (${r.email}) ${what} 요청입니다.`, "", r.act === "remove" ? "" : `카테고리 순서: ${order.map((n, i) => `${i + 1}.${n}`).join(" ")}`, "", "아래 코드를 관리자 페이지 > 수신자 > 요청 코드 붙여넣기에 넣어 주세요.", r.code];
+      location.href = `mailto:${requestEmail}?subject=${encodeURIComponent(`[모닝 브리프] ${what} - ${r.name}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      say("reqMsg", "메일 초안을 열었습니다. 보내기를 눌러 주세요.");
+    };
+  </script>
+</body>
+</html>

@@ -175,9 +175,15 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
     blocked = build_filters(cfg)
     majors = [m.lower() for m in cfg.get("major_outlets", [])]
 
-    def is_major(outlet: str) -> bool:
-        o = outlet.lower()
-        return any(o == m or o.startswith(m) for m in majors)
+    def is_major(item: dict) -> bool:
+        o, d = item["outlet"].lower(), item["domain"]
+        for m in majors:
+            if "." in m:
+                if d == m or d.endswith("." + m):
+                    return True
+            elif o == m or o.startswith(m):
+                return True
+        return False
 
     if manual_date:
         d = dt.date.fromisoformat(manual_date)
@@ -235,7 +241,7 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 it["kw_rank"] = {ki: score}
                 it["norm"] = norm_title(it["title"])
                 it["grams"] = bigrams(it["norm"])
-                it["major"] = is_major(it["outlet"])
+                it["major"] = is_major(it)
                 seen_links[key] = len(articles)
                 articles.append(it)
             time.sleep(0.3)

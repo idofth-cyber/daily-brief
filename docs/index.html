@@ -19,6 +19,8 @@
     #next { right: max(8px, calc(50% - 440px)); }
     .nav-btn small { display: block; font-size: 10px; margin-top: 2px; }
     #brief { min-height: 60vh; }
+    #mine { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #005b5c; background: #e0f2f1; border-radius: 6px; padding: 6px 12px; display: none; }
+    #mine a { color: #005b5c; }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -27,12 +29,14 @@
   <div class="bar"><div class="bar-in">
     <b>프로본부 모닝 브리프</b>
     <select id="dateSel" aria-label="날짜 선택"></select>
+    <a href="settings.html">내 순서·구독</a>
     <a href="admin.html">관리자</a>
   </div></div>
 
   <button class="nav-btn" id="prev" aria-label="전일 브리프">‹<small>전일</small></button>
   <button class="nav-btn" id="next" aria-label="다음 날 브리프">›<small>다음</small></button>
 
+  <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
   <div id="brief"><div id="msg">불러오는 중…</div></div>
 
   <script>
@@ -41,6 +45,36 @@
     const sel = document.getElementById("dateSel");
     const box = document.getElementById("brief");
     const WD = "일월화수목금토";
+
+    // ---- 개인 순서: 링크(?o=) 우선, 없으면 이 기기에 저장된 순서
+    const ORDER_KEY = "brief_order_v1";
+    const decodeOrder = code => {
+      try {
+        const b = atob(code.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((code.length + 3) % 4));
+        const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+        return Array.isArray(v) ? v.map(String) : null;
+      } catch (e) { return null; }
+    };
+    let myOrder = null;
+    (() => {
+      const code = new URLSearchParams(location.search).get("o");
+      if (code) { myOrder = decodeOrder(code); if (myOrder) try { localStorage.setItem(ORDER_KEY, JSON.stringify(myOrder)); } catch (e) {} }
+      if (!myOrder) try { myOrder = JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) { myOrder = null; }
+    })();
+    function applyOrder() {
+      document.getElementById("mine").style.display = myOrder && myOrder.length ? "block" : "none";
+      if (!myOrder || !myOrder.length) return;
+      const rank = n => { const i = myOrder.indexOf(n); return i < 0 ? 1000 : i; };
+      for (const [boxSel, itemSel] of [["#secs", ".sec"], ["#toc", "a[data-name]"]]) {
+        const box = document.querySelector(boxSel); if (!box) continue;
+        const items = [...box.querySelectorAll(":scope > " + itemSel)];
+        items.map((el, i) => [el, rank(el.dataset.name), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).forEach(([el]) => box.appendChild(el));
+      }
+    }
+    document.getElementById("resetOrder").onclick = e => {
+      e.preventDefault(); try { localStorage.removeItem(ORDER_KEY); } catch (x) {}
+      const u = new URL(location.href); u.searchParams.delete("o"); location.href = u.toString();
+    };
 
     function label(d) { const w = new Date(d + "T00:00:00+09:00").getDay(); return `${d} (${WD[w]})`; }
 
@@ -51,12 +85,14 @@
       sel.value = d;
       document.getElementById("prev").disabled = i >= dates.length - 1;
       document.getElementById("next").disabled = i <= 0;
-      history.replaceState(null, "", `?d=${d}`);
+      const qs = new URLSearchParams(location.search); qs.set("d", d);
+      history.replaceState(null, "", "?" + qs.toString());
       document.title = `프로본부 모닝 브리프 ${label(d)}`;
       try {
         const res = await fetch(`brief/${d}.html?t=${Date.now()}`);
         if (!res.ok) throw new Error(res.status);
         box.innerHTML = await res.text();   // 저장소에서 생성한 HTML(제목 등은 생성 시 이스케이프됨)
+        applyOrder();
         box.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
         window.scrollTo(0, 0);
       } catch (e) {

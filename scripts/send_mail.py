@@ -14,6 +14,7 @@ import json
 import os
 import smtplib
 import sys
+import time
 from email.message import EmailMessage
 from email.utils import formataddr
 from pathlib import Path
@@ -23,7 +24,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import render_brief  # noqa: E402
 
 
-def load_recipients() -> list[str]:
+def load_recipients() -> list[dict]:
     enc_path = ROOT / "config" / "recipients.enc"
     key_b64 = os.environ.get("RECIPIENTS_KEY", "").strip()
     if not enc_path.exists():
@@ -36,7 +37,12 @@ def load_recipients() -> list[str]:
     blob = json.loads(enc_path.read_text(encoding="utf-8"))
     raw = AESGCM(base64.b64decode(key_b64)).decrypt(
         base64.b64decode(blob["iv"]), base64.b64decode(blob["data"]), None)
-    return [e.strip() for e in json.loads(raw.decode("utf-8")) if "@" in e]
+    out = []
+    for x in json.loads(raw.decode("utf-8")):
+        r = {"email": x, "name": "", "order": []} if isinstance(x, str) else x
+        if "@" in r.get("email", ""):
+            out.append({"email": r["email"].strip(), "name": r.get("name", ""), "order": r.get("order") or []})
+    return out
 
 
 def main() -> None:
@@ -55,26 +61,45 @@ def main() -> None:
     title = cfg["brief"]["title"]
     site = cfg["brief"].get("site_url", "")
 
-    bcc = [] if args.test else load_recipients()
-    if not args.test and not bcc:
+    rcpts = [] if args.test else load_recipients()
+    if not args.test and not rcpts:
         print("[WARN] 수신자가 없어 보내는 사람에게만 발송합니다.")
-
-    msg = EmailMessage()
     prefix = "[테스트] " if args.test else ""
-    msg["Subject"] = f"{prefix}[{title}] {p['date']} ({p['weekday']})"
-    msg["From"] = formataddr((title, user))
-    msg["To"] = user
-    if bcc:
-        msg["Bcc"] = ", ".join(bcc)
-    msg.set_content(f"{title} {p['date']} — HTML 메일을 지원하는 프로그램에서 보거나 웹에서 확인하세요: {site}?d={p['date']}")
-    body = render_brief.render(p, for_email=True, site_url=site)
-    msg.add_alternative(f'<!doctype html><html><body style="margin:0;">{body}</body></html>', subtype="html")
+    subject = f"{prefix}[{title}] {p['date']} ({p['weekday']})"
 
+    def build(to: str, bcc: list[str], order: list[str] | None) -> EmailMessage:
+        msg = EmailMessage()
+        msg["Subject"] = subject
+        msg["From"] = formataddr((title, user))
+        msg["To"] = to
+        if bcc:
+            msg["Bcc"] = ", ".join(bcc)
+        code = render_brief.order_code(order)
+        link = f"{site}?d={p['date']}" + (f"&o={code}" if code else "")
+        msg.set_content(f"{title} {p['date']} — HTML 메일을 지원하는 프로그램에서 보거나 웹에서 확인하세요: {link}")
+        body = render_brief.render(p, for_email=True, site_url=site, order=order)
+        msg.add_alternative(f'<!doctype html><html><body style="margin:0;">{body}</body></html>', subtype="html")
+        return msg
+
+    default = [r["email"] for r in rcpts if not r["order"]]
+    custom = [r for r in rcpts if r["order"]]
+    messages = [build(user, default, None)]                       # 기본 순서: 한 통 (나 + 숨은참조)
+    messages += [build(r["email"], [], r["order"]) for r in custom]  # 맞춤 순서: 각자 한 통
+
+    sent, failed = 0, []
     with smtplib.SMTP("smtp.naver.com", 587, timeout=30) as s:
         s.starttls()
         s.login(user, pw)
-        s.send_message(msg)
-    print(f"[DONE] 발송 완료: 받는 사람 {user} + 숨은참조 {len(bcc)}명")
+        for m in messages:
+            try:
+                s.send_message(m)
+                sent += 1
+                time.sleep(1)
+            except smtplib.SMTPException as exc:
+                failed.append(f"{m['To']}: {exc}")
+    print(f"[DONE] 기본 순서 1통(받는 사람 {user} + 숨은참조 {len(default)}명), 맞춤 순서 {len(custom)}통 중 {sent}통 발송")
+    if failed:
+        sys.exit("[ERROR] 일부 실패: " + " / ".join(failed))
 
 
 if __name__ == "__main__":

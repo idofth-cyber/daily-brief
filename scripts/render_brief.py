@@ -4,6 +4,7 @@ python scripts/render_brief.py 2026-12-14   # docs/brief/2026-12-14.html 생성
 """
 from __future__ import annotations
 
+import base64
 import json
 import sys
 from html import escape
@@ -29,8 +30,24 @@ def _dir_color(d: str) -> str:
     return {"up": UP, "down": DOWN}.get(d, GRAY)
 
 
-def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
-    secs = p.get("sections", [])
+def order_code(order: list[str] | None) -> str:
+    if not order:
+        return ""
+    raw = json.dumps(order, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+
+
+def apply_order(secs: list[dict], order: list[str] | None) -> list[dict]:
+    """개인 순서: 지정한 이름 먼저, 나머지는 원래 순서대로"""
+    if not order:
+        return secs
+    by = {s["name"]: s for s in secs}
+    first = [by[n] for n in order if n in by]
+    return first + [s for s in secs if s["name"] not in order]
+
+
+def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[str] | None = None) -> str:
+    secs = apply_order(p.get("sections", []), order)
     out = []
     a = out.append
     a(f'<table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f6f5;font-family:'
@@ -45,16 +62,17 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
     a(f'<div style="font-size:13px;color:#e6f4f3;margin-top:8px;">{escape(p["date"])} ({escape(p.get("weekday", ""))}) · '
       f'수집 기간 {escape(p["window"]["label"])} · 총 {p.get("total", 0)}건</div>')
     if for_email and site_url:
-        a(f'<div style="margin-top:10px;"><a href="{_safe_url(site_url)}?d={escape(p["date"])}" '
+        oc = order_code(order)
+        a(f'<div style="margin-top:10px;"><a href="{_safe_url(site_url)}?d={escape(p["date"])}{"&amp;o=" + oc if oc else ""}" '
           f'style="color:#ffffff;font-size:12px;text-decoration:underline;">웹에서 보기 · 지난 브리프 →</a></div>')
     a('</td></tr>')
 
     # 목차
-    a('<tr><td style="padding:16px 26px 0;">')
+    a('<tr><td id="toc" style="padding:16px 26px 0;">')
     for i, s in enumerate(secs):
         n = len(s["items"])
         color = TEAL if n else "#aaaaaa"
-        a(f'<a href="#kw{i}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #d9eae8;'
+        a(f'<a href="#kw{i}" data-name="{escape(s["name"])}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #d9eae8;'
           f'border-radius:12px;font-size:12px;color:#333333;text-decoration:none;">{escape(s["name"])} '
           f'<b style="color:{color};">{n}</b></a>')
     a('</td></tr>')
@@ -85,8 +103,9 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
       '국내: 한국은행 ECOS · 미국: FRED. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교. 지표명·수치를 누르면 시세 페이지로 이동.</div>')
 
     # 키워드별 기사
+    a('<div id="secs">')
     for i, s in enumerate(secs):
-        a(f'<a name="kw{i}" id="kw{i}"></a>')
+        a(f'<div class="sec" data-name="{escape(s["name"])}"><a name="kw{i}" id="kw{i}"></a>')
         a(_section_head(s["name"], f'{len(s["items"])}건'))
         if s.get("error"):
             a(f'<div style="font-size:13px;color:{UP};padding:8px 0;">{escape(s["error"])}</div>')
@@ -105,6 +124,8 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
                   f'<div style="font-size:12px;color:#888888;margin-top:3px;padding-left:20px;">'
                   f'{escape(it.get("outlet") or "")} · {escape(it.get("published_label", ""))}{multi}</div></td></tr>')
             a('</table>')
+        a('</div>')
+    a('</div>')
 
     a('</td></tr>')
     a(f'<tr><td style="padding:22px 26px;font-size:11px;color:#999999;border-top:1px solid {LINE};">'

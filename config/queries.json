@@ -3,7 +3,8 @@
     "title": "프로본부 모닝 브리프",
     "subtitle": "부동산 · 시장 리서치",
     "site_url": "https://idofth-cyber.github.io/daily-brief/",
-    "timezone": "Asia/Seoul"
+    "timezone": "Asia/Seoul",
+    "request_email": ""
   },
   "schedule": {
     "auto_send": true,
@@ -16,7 +17,7 @@
     "workflow_file": "brief.yml"
   },
   "collector": {
-    "default_max_items": 10,
+    "default_max_items": 6,
     "max_per_outlet": 2,
     "similarity_threshold": 0.35,
     "request_timeout_sec": 20,
@@ -102,7 +103,25 @@
     "하우징헤럴드",
     "한국주택경제",
     "부동산R114",
-    "땅집고"
+    "땅집고",
+    "에너지타임즈",
+    "전기신문",
+    "이투뉴스",
+    "가스신문",
+    "에너지신문",
+    "투데이에너지",
+    "에너지경제",
+    "에너지데일리",
+    "일렉트릭파워",
+    "energytimes.kr",
+    "electimes.com",
+    "e2news.com",
+    "gasnews.com",
+    "energy-news.co.kr",
+    "todayenergy.kr",
+    "ekn.kr",
+    "energydaily.co.kr",
+    "epj.co.kr"
   ],
   "keywords": [
     {
@@ -194,7 +213,8 @@
       "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지",
       "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사",
       "outlet_mode": "all",
-      "allowed_outlets": []
+      "allowed_outlets": [],
+      "max_items": 15
     },
     {
       "name": "민투사업",
