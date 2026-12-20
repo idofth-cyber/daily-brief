@@ -107,7 +107,12 @@
         <div id="kwList" style="margin-top:10px;"></div>
         <button id="kwAdd">+ 키워드 추가</button>
       </div>
-      <div class="row"><button class="primary" id="kwSave" style="flex:0 0 auto;">저장 (다음 수집부터 반영)</button></div>
+      <div class="row">
+        <button class="primary" id="kwSave" style="flex:0 0 auto;">저장 (다음 수집부터 반영)</button>
+        <button id="kwExportCsv" style="flex:0 0 auto;">검색어 내보내기 (엑셀용 CSV)</button>
+        <button id="kwExportJson" style="flex:0 0 auto;">설정 백업 (JSON)</button>
+      </div>
+      <div class="hint">내보내기는 <b>현재 화면에 입력된 내용</b> 기준입니다 (저장 전 수정분 포함). CSV에는 조건식이 실제로 펼쳐진 구글 검색어도 함께 들어갑니다.</div>
       <div class="msg" id="kwMsg"></div>
     </section>
 
@@ -478,6 +483,39 @@
     await saveCfg("admin: update keywords", "kwMsg");
     renderKw();
   };
+  // ---------- 검색어 내보내기
+  function download(name, text, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+  const csvCell = v => { const t = String(v ?? ""); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const MODE = { major: "공통 화이트리스트만", all: "전체 언론사", custom: "지정한 언론사만" };
+  $("kwExportCsv").onclick = () => {
+    const list = readKwForm(), def = +$("defMax").value || 10;
+    const head = ["순서", "카테고리", "최대 건수", "검색 조건", "실제 구글 검색어", "검색어 수", "제목 조건", "언론사 범위", "지정 언론사", "전문지", "전문지 최소 자리"];
+    const rows = list.map((k, i) => {
+      let qs = []; try { qs = BX.toGoogleQueries(k.search || k.name); } catch (e) { qs = ["(조건식 오류) " + e.message]; }
+      return [i + 1, k.name, k.max_items || def, k.search, qs.join(" | "), qs.length, k.title_filter, MODE[k.outlet_mode || "major"],
+              (k.allowed_outlets || []).join(", "), (k.specialist_outlets || []).join(", "), (k.specialist_outlets || []).length ? (k.specialist_min ?? 3) : ""];
+    });
+    rows.push([]);
+    rows.push(["", "공통 화이트리스트", "", $("majors").value]);
+    rows.push(["", "한 키워드 안 같은 언론사 최대", "", $("perOutlet").value]);
+    const csv = "\ufeff" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+    download(`모닝브리프_검색어_${today()}.csv`, csv, "text/csv;charset=utf-8");
+    say("kwMsg", `${list.length}개 카테고리를 CSV로 내보냈습니다.`);
+  };
+  $("kwExportJson").onclick = () => {
+    const cfg = JSON.parse(JSON.stringify(S.cfg));
+    cfg.keywords = readKwForm();
+    cfg.major_outlets = $("majors").value.split(",").map(x => x.trim()).filter(Boolean);
+    download(`모닝브리프_설정백업_${today()}.json`, JSON.stringify(cfg, null, 2), "application/json");
+    say("kwMsg", "설정 전체를 JSON으로 백업했습니다.");
+  };
+
   async function saveCfg(message, msgId) {
     try {
       S.cfgSha = await putFile(CFG_PATH, JSON.stringify(S.cfg, null, 2) + "\n", S.cfgSha, message);
