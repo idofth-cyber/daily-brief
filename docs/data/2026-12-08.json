@@ -139,6 +139,48 @@
    "source": "FRED",
    "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield",
    "yoy_date": "2025-12-08"
+  },
+  {
+   "label": "두바이유",
+   "kind": "index",
+   "value": "84.10",
+   "value_date": null,
+   "change": "▼1.60 (-1.87%)",
+   "change_dir": "down",
+   "yoy": "▲19.72 (+30.63%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://www.opinet.co.kr/glopcoilSelect.do",
+   "yoy_date": "2025-12-08",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "WTI",
+   "kind": "index",
+   "value": "82.29",
+   "value_date": null,
+   "change": "▲0.70 (+0.86%)",
+   "change_dir": "up",
+   "yoy": "▲23.41 (+39.76%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://kr.investing.com/commodities/crude-oil",
+   "yoy_date": "2025-12-08",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "SMP(육지 가중평균)",
+   "kind": "index",
+   "value": "161.72",
+   "value_date": null,
+   "change": "▲7.54 (+4.89%)",
+   "change_dir": "up",
+   "yoy": "▲62.87 (+63.60%)",
+   "yoy_dir": "up",
+   "source": "전력거래소",
+   "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc",
+   "yoy_date": "2025-12-08",
+   "unit": "원/kWh"
   }
  ],
  "market_errors": [],
@@ -152,71 +194,17 @@
      "outlet": "머니투데이",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 6
-    },
-    {
-     "title": "부동산PF 부당 연대보증에 하도급업체 ‘줄도산 위기’ 피해구제 입법 추진",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XVVZoSldCaGRxN18yZkhaT2l2andUUDFnbmZ6b18xdWZ5U19aN0lsVFFDdzJLOGFwWnByeDBsb0MxV0pmQVpKOEQwWUQzSkV1R3pWR29oZnJ3LUo5T0JtRHRTbDMzc2hLZVVN0gFvQVVfeXFMTmdrN0N0MFg2TmNremU1M0h6WS1PemQ4cmVfS1JxSll6MWFkdFhFeEZibHBmQ3BhOGJpcXBXODc3aEJIVnZibFpWRkFRWXBJeG4wcWYtXzZKUVVld0RVMzhWcC1yOG1hZTExSjZrRWhj?oc=5",
-     "outlet": "한스경제",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 6,
+     "specialist": false
     },
     {
      "title": "[기자메모]PF 연대보증 기업 구제 못하는 금융당국",
      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85bUlCRlR0VWVoQzBRWHpKaDA1YjV0ckdIX2R6MlZmRVJ4V3FrWnRucE5PMElfdU9Zd3RRcFZUaVV5VS1qOUJsYlJPenhpN0RXTVZ6R0FIbFdUdw?oc=5",
      "outlet": "경향신문",
-     "published": "2026-12-08T20:25+09:00",
-     "published_label": "12-08 20:25",
-     "outlet_count": 1
-    },
-    {
-     "title": "PF 줄였지만 부실 불씨…고금리에 캐피탈 부담 지속",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8xVUJNXzZFRUhxX09qMzctUlRJcng4YU9kdm1XRVMzb0I3M2todnBYMzRHelhDUnNzak1ldFdTQnVIUThPc3FMNzUyNkpMUGdnRXloaGcweHR0LThDQVRsWQ?oc=5",
-     "outlet": "뉴스토마토",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "지속되는 건설 불황…폐업신고 연간 5000건 돌파하나",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQ2NQdmItN2paampIYXB3eF8zUDd2MDRTZElUMXdzR0NHdUhCSlgzNUlWaTYxSU5fZGpFUExwb1RvOEg2Vmh4MVpDdWxiWERuNDRGSmxxMTNGVFNxSlczRnFLTzNMN19qNndOZXg2c2ZId2N2RXVUYlJLVlMxMXhoUG5uYTE?oc=5",
-     "outlet": "글로벌이코노믹",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "조지훈 전주시장과 공무원들은 ‘전주(全州) 신드롬’을 만드려는가?",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HcXVIQXN0dmZMaDRHaUpZNlFSUmZ1NElhaTE1QmZsTjdvQ21ZT1JXUXRLbXBuM3c5Z3ItOC1OR3FyZ1E5dlJZc3dhYTNNWENnSEJqREFyTVhFSkVXcV80b3Flb2FWR0k?oc=5",
-     "outlet": "전북의소리",
-     "published": "2026-12-08T10:30+09:00",
-     "published_label": "12-08 10:30",
-     "outlet_count": 1
-    },
-    {
-     "title": "「아동수당법」 등 법률안 79건 의결, 보건복지위",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NOXVZd2JqbEEybmQtNTJkWWkzcDNUdTVDdEVmVzNhOEY5LXpfZEMxZkxDbmRnZHBUVHppVGxJdjBZUkwtenVqazhFZ2ZFbWNPNnFIUktjRDRDMEVE?oc=5",
-     "outlet": "선데이뉴스신문",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "구영미 연수구의원, 공원 음수대 예산 10배 오기 확인…생활시설 정비 산출 근거 집중 점검",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Sc1VqRk9yVFpLV0hqNWpWblhLb3J2WWpRaFhCM0hLYzVobnhoYU1oeWQtd01zRVBoanRZZ2VhdVFXTEtMdi1KaEVpQmVGUFBBaktKVjd0RUp1Qks4eE1V?oc=5",
-     "outlet": "자치의정브리핑",
-     "published": "2026-12-08T18:58+09:00",
-     "published_label": "12-08 18:58",
-     "outlet_count": 1
-    },
-    {
-     "title": "부평구 22개 동 통장들, 2028 G20 정상회의 인천 유치 지지 선언",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE84ZHFhcC10ZkcxRVpmLUw5R21sZ3FUUTdpVzZyMTVMYlF6ZHE2M0xtSjJqVldCck4wNjlTRE1Ib3dVZjlNZjktUEU4bE1PcFJRNm92bEN0VU1SSklwLXFR?oc=5",
-     "outlet": "자치의정브리핑",
-     "published": "2026-12-08T18:58+09:00",
-     "published_label": "12-08 18:58",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -226,20 +214,13 @@
    "name": "시행사",
    "items": [
     {
-     "title": "서울중수청, 현대건설 압수수색…힐튼호텔 부지 개발 탈세 의혹",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwU0hPOUF0XzNHM3JYYUVUTThLSmgxdlc4TnQ0Wmh6eGhUdmZWTDlpRTM5WVNLaENZdUV3VnM1cUx2OV9USWtfdlBkWndER0V3QVVhNUJxdDB4Zk9NOVVuUDdHYThoZFltcEZob1dn?oc=5",
-     "outlet": "아시아투데이",
-     "published": "2026-12-08T07:10+09:00",
-     "published_label": "12-08 07:10",
-     "outlet_count": 6
-    },
-    {
-     "title": "'재계 65위' 디벨로퍼 성공신화 문주현 회장…8조 엠디엠 경영권 승계 본격화",
-     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBkUnh1RDRxN2dJR2tPYy1rSWdsMjk1dHNPQmRJZmNqbDF3MEVlVXh4ZW5zaHoySDBjX1NWYUVMLUN6WlNPbXI3RTdWLXpBanEtTmpVVlZleWtCeFBlOUtPT1lNd3ZMYkJHb1dLWEVWNi1FV01HOHdWUmUtSFozLWPSAXNBVV95cUxQb3J5MW5Ic01DdGxCeHdoZ1RPaXBUWDV0b2xaWGdGSDV1NC1pV2I0QmlQSnVQei1vTEhqczN6VWtETFJlckR2N2FCVkpQaHcwdENqN2stLTBTNHh6Z3NsMHFCWHpNX2trLV9DZEhhTFN5M2ow?oc=5",
-     "outlet": "땅집고",
+     "title": "중수청, 힐튼 부지 개발 의혹 현대건설 등 압수수색",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43UU04UkpUQk5PWTNtb3VwMDE5Y081ZnBabjlyYVBxOUJ4ZGx1VHBJTWx3UGdJUWhlOE5kQjVCN2gzVEprWFBjc1hNanFibmprNjc2dDh1N2otMnhKY3ZqanprU0xEVjc5Uk41Qi1CejU5NVY5VkHSAWZBVV95cUxOYnA1UkpvWE4xbFZiZ3JKcktoWjdseVQxMURUellyUG1hSlFqSm1ydDk5VXczbHM5c01zWEZMT19KUlZVbmVZT2RQOXpRTHB6RkUwTmpIOEF2MDNYVlRhSnNoMUsyVHc?oc=5",
+     "outlet": "동아일보",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 6,
+     "specialist": false
     },
     {
      "title": "문주장학재단, 첫 '미래디벨로퍼상'…종합대상에 부경대 '복합장묘시설'",
@@ -247,7 +228,17 @@
      "outlet": "한국경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 3,
+     "specialist": false
+    },
+    {
+     "title": "'재계 65위' 디벨로퍼 성공신화 문주현 회장…8조 엠디엠 경영권 승계 본격화",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBkUnh1RDRxN2dJR2tPYy1rSWdsMjk1dHNPQmRJZmNqbDF3MEVlVXh4ZW5zaHoySDBjX1NWYUVMLUN6WlNPbXI3RTdWLXpBanEtTmpVVlZleWtCeFBlOUtPT1lNd3ZMYkJHb1dLWEVWNi1FV01HOHdWUmUtSFozLWPSAXNBVV95cUxQb3J5MW5Ic01DdGxCeHdoZ1RPaXBUWDV0b2xaWGdGSDV1NC1pV2I0QmlQSnVQei1vTEhqczN6VWtETFJlckR2N2FCVkpQaHcwdENqN2stLTBTNHh6Z3NsMHFCWHpNX2trLV9DZEhhTFN5M2ow?oc=5",
+     "outlet": "땅집고",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "옥상 글램핑·호텔급 수영장 품은 여의도 오피스텔 새강자 [디벨로퍼 리그]",
@@ -255,7 +246,8 @@
      "outlet": "파이낸셜뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "\"미래 디벨로퍼 키워 좋은도시 만들죠\"",
@@ -263,31 +255,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "김해 장유여객터미널, 운영권 분쟁 끝 이달 말 개장",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE54U1hENElyWFFaVjh3N2l2bWpLT25OYW5KVzVmM0JIbGpZbzNFY3ZIRnJrcUFEOHpNbjl0ZVlDQjZZN2JOaXlib216eV9sdTlkU0tKMUJHSXk1aS1oZTdLb2xlcm4tSzFqNU5WbEpHU1VwcFByRWdjdXJkdw?oc=5",
-     "outlet": "부산일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "1조원대 공사비 그냥 먹고 투자 수익, 자문료까지 ···현대건설의 ‘일석삼조’(?)",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xZnppd0c5QXZoTkNING9RLVhaa0JVWVZYOXpCNEsyUGt4OVhrT2Z4NXZxVk1wYTMyYjhvQ0F4aGdxUVNORFRGVVNrcm5vWDN6UlZiR1pqd1djTjkzXzZROFNXbThoOWVCTmFR?oc=5",
-     "outlet": "https://www.the-today.com/",
-     "published": "2026-12-08T14:30+09:00",
-     "published_label": "12-08 14:30",
-     "outlet_count": 1
-    },
-    {
-     "title": "‘주거 불가’라던 평택시…포승2산단 오피스텔 전환, 무엇이 달라졌나",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE03XzBpU1h0ZkxVQ25oVWJ4SWROMldIM2NMTHJ4OUNMNGZ0ZU90bDR0ZTFDVVB5RzZMSURxLWhmWW5QOG4tUXFFZVgxbk05WkNfYXFhek10MXA5X2V0Q09sMFUxUi1BYTUzdnc?oc=5",
-     "outlet": "OBC 뉴스",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -297,52 +266,13 @@
    "name": "시공사",
    "items": [
     {
-     "title": "호반그룹, 사내 AI 에이전트 공모전 개최…회계·설계 우수작 7건 선정",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xdXVvTDFyS2JDVzkwT1lsSGVGSnJiSHB3a2EzQzNMc0dWSjVyU09YV25mLTNWdnJUUWdtS190WDlpY2owdXJMWUliWC05al95WXg1RlBENkp3Z0o1?oc=5",
-     "outlet": "뉴스핌",
-     "published": "2026-12-08T13:33+09:00",
-     "published_label": "12-08 13:33",
-     "outlet_count": 23
-    },
-    {
      "title": "삼성물산 패션 르메르, 한남 플래그십에 '롤랑 토포르' 특별전",
      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9saXBlUlNzUG1NWEhIWHd6bnI1MC1lcFNRZDg0dXZZMWp2dU9XT1hmWTd6WWlIUmp1TW02QkxnX0swbkhXdDdsbHpZUVJmZmxfNFBKbXFpSERZWW_SAWBBVV95cUxOM0JJY3B1dk40c182U2t0SHNmSW5LYnZjVU55NlFScjJ4OGdpSjBXNkFTeUdnbW1TV0tSTGIyT0FnbkJnZkN1VjFtTEltb0xRTmRSLUMtVUJPUWxjUmpqQkM?oc=5",
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 7
-    },
-    {
-     "title": "에버랜드, 오는 15일 쌍둥이 판다 ‘루이·후이바오’ 환송식 열어",
-     "link": "https://news.google.com/rss/articles/CBMiwwNBVV95cUxPTEVmeWFpeXBTelY0Z0pRbFBDUVdldkFLOWVoYjRiSElwVjQ2a29DbU9nMnJRSERPbnMtVWRFZVR3aFJDV0RUYmxjWVRxTEx3Z2tPdG5ZMkRMYUphMmVHOF9wZV8xNXRWZ1lrU19PTHhNcGJxLTQ0Z1B4LThabjV6NGwtZkhDLTNmYjVFd3p4Q2hyQVZaWURXYktQUFl1a01PZXRvN3dtNnI2VXQzMDU1X3RwQlpPZzVEUHBHLUcwbjgyQ3RMelNyb1RBT3hOdU5HN280QXhTVDNZZ0t3UFAxcjA0LWxMT2RITXJsX0Z5cFFvaTFJYUZ3ZmJmSUVyNDMtaUMzNFRBTC04cU42NW5PbFAwRnM4c3ZiTVdOaExEbUQ2WEp3bEVSN25XcThUclJ4ZnVJR3VSQ2piM0w4YlVuS0h1MWQ3M3NsbjNHTGtwY2daeUJmd0F2N1BIWFd4MzZMMjhuZFJUNUozTU1pLWxRNmNpQ1I3T2JGQUdBMS0wZWsyT2VTWGVfUUdwY1VXWURuejd2dHdjUFdVeVk1TlJTMHZfbU44dktDY3ZsSno4U1lLckRKM2RFSzFlTUh4YVR6ZUhB?oc=5",
-     "outlet": "삼성물산 뉴스룸",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 6
-    },
-    {
-     "title": "GS건설, 여수그린에너지 발전소 공사 우선협상대상자 선정",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94N3g4RDRvaElZVU82RG5UX0hQdmJLem5tYlloQk42YzlvN181aEpndzNwSDlrQXNkdTAtOEQyLUJvUGRueUtmaUZnaE54VXFiZ09uNDMxZXBTUQ?oc=5",
-     "outlet": "파이낸셜뉴스",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 3
-    },
-    {
-     "title": "[장중수급포착] 삼성물산, 기관 6일 연속 순매수행진... 주가 +2.45%",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMmpKVmdNWlRiLVNZbXo0Nm9HcUhSVGRaUzYxZU1uVFR0Zm5FbUdiaElrR3gxWlNVQ1ZhMUotbFl4aVpnNnhXajl6dXlpRjYtT2ZuaWpSYlltREVF?oc=5",
-     "outlet": "뉴스핌",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 3
-    },
-    {
-     "title": "현대건설·삼성물산·GS건설, 도시정비 수주 나란히 역대 최대",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5CY25JRG5fbHNEOUIyNWV5LVJNTkRoYmpEX1B1VElRMWo1TXUxblJlbnAzc1pFTGgweVRoMjVzVGdfalZGdmhtbTVjbEEwZ3o0cEZaM2FiVnJCZDJoTE1wWWNyczJiZ3lxanJLUXdDMUF2WDJj?oc=5",
-     "outlet": "파이낸셜포스트",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 3
+     "outlet_count": 7,
+     "specialist": false
     },
     {
      "title": "\"저도 인간CCTV였어요\"‥박사·변호사도 발령",
@@ -350,15 +280,17 @@
      "outlet": "MBC 뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 2,
+     "specialist": false
     },
     {
-     "title": "[IB토마토](크레딧시그널)포스코이앤씨, 흑자전환에도…매출채권 4.3조 '복병'",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1pNEVmNnpMVzhUTmlKV055VDVPNWtlalZ2OVR6ZWVkbTJmcDBOVklhTUNzREZaSi1GLVhza2x0bnNnS204VGJvMWZac0JNbzlITDczbFpMRkhOTDVyTEU0aA?oc=5",
-     "outlet": "뉴스토마토",
+     "title": "GS건설, 여수그린에너지 발전소 공사 우선협상대상자 선정",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94N3g4RDRvaElZVU82RG5UX0hQdmJLem5tYlloQk42YzlvN181aEpndzNwSDlrQXNkdTAtOEQyLUJvUGRueUtmaUZnaE54VXFiZ09uNDMxZXBTUQ?oc=5",
+     "outlet": "파이낸셜뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 2,
+     "specialist": false
     },
     {
      "title": "10년 만에 또 회장님 갑질 의혹...DL이앤씨 블라인드 평판 분석 [여기잇슈]",
@@ -366,7 +298,8 @@
      "outlet": "YTN",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "포커스에이아이, 삼성물산과 AI 지게차 안전기술 고도화…SCX2026서 시연",
@@ -374,11 +307,59 @@
      "outlet": "이데일리",
      "published": "2026-12-08T11:03+09:00",
      "published_label": "12-08 11:03",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "[장중수급포착] 삼성물산, 기관 6일 연속 순매수행진... 주가 +2.45%",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMmpKVmdNWlRiLVNZbXo0Nm9HcUhSVGRaUzYxZU1uVFR0Zm5FbUdiaElrR3gxWlNVQ1ZhMUotbFl4aVpnNnhXajl6dXlpRjYtT2ZuaWpSYlltREVF?oc=5",
+     "outlet": "뉴스핌",
+     "published": "2026-12-08T10:16+09:00",
+     "published_label": "12-08 10:16",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "[오늘Who] GS건설 올해 도시정비 수주 '10조' 눈앞, 허윤홍 공공·민간 투트랙으로 선두권 경쟁 가세",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBOVEwR3JsaG5UNUtkcXNuV0pIZWxmeXptU0NqY09wY3FPMl9maWxYS0NTNkMxNExqM0ZRUnlORXg4VlNfVE1KZmtfdlM0YUFzbWFnVHo5Z1JwZ01sa29DdU81UFhZM2pZdnc5ejFkd1lVNUk?oc=5",
+     "outlet": "비즈니스포스트",
+     "published": "2026-12-08T16:12+09:00",
+     "published_label": "12-08 16:12",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "정비사업 61조 돌파에도...서울 핵심 '압여목성'엔 3사 쏠림",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORFY3V2d1YzJmT01CckZpeS1VdGZEVl9pZGdhQzRQOTkyOGNkbU9JWk5YSWxTcW1xOGExRnlUQmtidmI0eHpoLW5BOXlfM3RKaW93bFVfWEtMeUt2elg4NHAwbURvZDdaeVNPeVJ4ZlBkT1ZvVzlqODg2bGRsLWNjXw?oc=5",
+     "outlet": "이데일리",
+     "published": "2026-12-08T17:43+09:00",
+     "published_label": "12-08 17:43",
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "현대건설, 대단지 오피스텔 ‘힐스테이트 송파더그리드’ 공급",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA4b2ZsMl9IUkNMSlZoMWg3d3l4b0NzREMybmlrRWh3N3Ewa1o1OTJJT0J1M0VXekl5WENJY1JVWE5tWFN1NDJ6QXIyeGM3WlNtTEg2VGdHS1lrMjBrQ1ZSc29YN05FdWdxVWVfQ0xOQmFtbW8?oc=5",
+     "outlet": "대한경제",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "[클릭 e종목]\"AIDC·재무구조 개선으로 실적 날개 달 GS 건설\"",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9weUFxZ1hRUHEyMlNtRGwtX1QtOFV3R0hVemZIdlJtcV8zVld3YmJZejYxR0tpTE1KOXBOYnpjbmJNU3JEbG1WVXE1ZkJNQm45VHVVX1J5V2E2akJaY3FtZFN3?oc=5",
+     "outlet": "아시아경제",
+     "published": "2026-12-08T07:30+09:00",
+     "published_label": "12-08 07:30",
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
-   "warnings": []
+   "warnings": [
+    "'호반건설' 수집 실패: HTTPError: HTTP Error 429: Too Many Requests"
+   ]
   },
   {
    "name": "자산운용사",
@@ -389,7 +370,8 @@
      "outlet": "조선일보",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "[단독] 국민연금, 3조원대 역삼 센터필드 당분간 안 판다",
@@ -397,23 +379,8 @@
      "outlet": "한국경제",
      "published": "2026-12-08T15:18+09:00",
      "published_label": "12-08 15:18",
-     "outlet_count": 1
-    },
-    {
-     "title": "LF, 가산 데이터센터 '9개월 254억 적자'에도 하남에 200억 또 베팅",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1nNFoyLXpBU2dGNWNpWXQ4ZE1XUXZjYm5ZbjZqWWNKVzB1ZERPVHdZakg4U2hYQkZDWl9NVmczaHFmMUlsUWR3U1ZPajBuLW1DblY5UW9FaWFSd2pOOXljVDJvTDZLalJw0gFsQVVfeXFMTTJqZl9XYVBMRVdXWmdSMjl0LTlFS2tudXM3YmtrMFpmODZ6Mjh1WjMyRXRzdExjb0x0Mk5kb1d6QkJlR0hCQ094WHZ2WUpGUGtDM1BRU1NuV0Y5cHFHUExleFo4b0UwdFpDLUo1?oc=5",
-     "outlet": "필드뉴스",
-     "published": "2026-12-08T08:30+09:00",
-     "published_label": "12-08 08:30",
-     "outlet_count": 1
-    },
-    {
-     "title": "코람코자산신탁, 올해 물류센터 1.15조원 매입···지난해 4.6배",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB2Sks2bC1JTG9faDFxaHlDbE5oUDNwcUVQZlBLZWl3MlFWdEZzU1doUFNCaWdMWnlwdThRWDVJMTZJbjViaTczU1NYSDlfRVVDWEwzVEVDSE1lM3lMbjBVdjh0MVdBbmhURHBKU0VnWDg1QdIBdkFVX3lxTFBZc1ZVeTFLM3dxbjhLSWsyRmlIbHY3ako3OW5mR3lPZ3ptTmF1LUFhYVVNN1NMc0ItR2FHZHhKWXA0UDc3cldIYTVLR0pNVFJ3Yk9jb01TT0JGMERBVUwxb0xmQ2hRbnN6UEJ1SktFbkdIRzNEWlE?oc=5",
-     "outlet": "증권경제신문",
-     "published": "2026-12-08T08:33+09:00",
-     "published_label": "12-08 08:33",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -428,15 +395,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T11:03+09:00",
      "published_label": "12-08 11:03",
-     "outlet_count": 1
-    },
-    {
-     "title": "노후계획도시정비법의 조합설립인가 요건(2026. 4월 기준)",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1YzNxSGZZYmZkcXoyZXZ2bkJwQVNvcWJHY3MzZFk2TzRkeXV3MFNNWU9leGU0NnBPVVJtcU51cFQ2T01reDh1Q1Y1QmZXVmxsd3F0Vi1xUmZtMUJ5LUpGREpBekFDUmZrSHJRYjJB0gFyQVVfeXFMTXdsbXJfWWZMODRONm90N1hIbTZpLTQwSHdHRkNqTjB5UnRMY2doS1FFdGx5UUs4T0lGTUZfVTh5X2pWNVU2RTVuYmNFVmRteDZqMTE3bE43U19TSmFPX1hDQWNvV2FZeUdzM1FGVG1KUnJB?oc=5",
-     "outlet": "도시정비",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -451,7 +411,8 @@
      "outlet": "매일경제 마켓",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "[장중수급포착] 이지스밸류플러스리츠, 외국인/기관 동시 순매수… 주가 +6.06%",
@@ -459,7 +420,8 @@
      "outlet": "뉴스핌",
      "published": "2026-12-08T11:30+09:00",
      "published_label": "12-08 11:30",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "제이알리츠, 채권자 고비 넘자 주주와 '표 대결'",
@@ -467,39 +429,8 @@
      "outlet": "아시아경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "제이알글로벌리츠 주주연대, 이사회 과반 확보 추진…운용사 교체 재시도",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wT0h2VkFVVDBtQUxvZ0QySGF0RV9sRTdVZzMtZ2RWUkRXRlJFYUd5V3hmUF9oYW85MnhyaUZpTEk1NTE2M0I2TkxvMm56cGQ4WVpfLXpBNnktWTRnTkFPdkZR?oc=5",
-     "outlet": "디지털데일리",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "신한글로벌액티브리츠, 美 부동산펀드 한 분기 만에 수익률 급락…USGB 집중 부담",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2U0FzdTBLRjQ2SE1KWVFYeHQyRmtOai14bGU3UEotUUJNQl8tTmp4UkVtcWpXeVQwU3JyOWV1R21CZHpuMGFHeEtWcnd2cVlDQS1Eb3FxQVJCTmJkMVFiRzBJVdIBbEFVX3lxTE9XQ3NSYzhGQk53M1h1ZktYVGRZYXl4UFE4SG85aDJ5VmVucDNidUVJV3IwNzcxRWgyZ0VtVnRKRW1kYldtZE5OQWFFSlBFbnM5bkI2c2xUeWlOQnByRWtweXJtMjZXVmVOSW1rcA?oc=5",
-     "outlet": "소셜밸류",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "[오늘의 증시일정] 대한조선·신한알파리츠·세나테크놀로지 등",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMdWg2QmtpZXQ1bTUxV2t0NTlIMHo2anZZT3hqWmRFSmpjTmd2Q3hvTjRJcGhLR21odDh6UXVqRlBkWjhMcE14NDlkdGtTcmFFdklLNw?oc=5",
-     "outlet": "이투데이",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "마스턴 SBS 등촌동 공개홀 부지 엣지데이터센터 개발 위해 리츠 설립신고서 제출",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA3TnQwMEw5d19OQW5QUzV3UG5jbUdWVjN5MmxtSGJOUVhJTDlLTndXbm1fY0I0RGNraWpQR1dXaUlPMnBSazhrTWJoNEhuRnFn?oc=5",
-     "outlet": "코어비트",
-     "published": "2026-12-08T12:27+09:00",
-     "published_label": "12-08 12:27",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "천안시, 민선 9기 일자리창출 종합계획 최종보고회",
@@ -507,7 +438,8 @@
      "outlet": "서울경제TV",
      "published": "2026-12-08T13:25+09:00",
      "published_label": "12-08 13:25",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "판타지오, 콘텐츠 제작·매니지먼트 부문 잇단 수상",
@@ -515,15 +447,8 @@
      "outlet": "서울경제TV",
      "published": "2026-12-08T11:09+09:00",
      "published_label": "12-08 11:09",
-     "outlet_count": 1
-    },
-    {
-     "title": "코람코, 롯데덕평물류센터 2600억에 품었다…물류시장 반등에 베팅",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93cUp5ZVBxby1PRklTa0FXS2FKWGFRdVU4ZEVwYlU4a3Q0Q3MwYy1iQVNkR205MVE0UEY2X29EcnllMHVPbDNjX0NhNFlyTUdOcE1GYmc2ZkYzeWtrbmJmeEtWbWxlcVhf?oc=5",
-     "outlet": "www.ebn.co.kr",
-     "published": "2026-12-08T12:15+09:00",
-     "published_label": "12-08 12:15",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -538,7 +463,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 6
+     "outlet_count": 6,
+     "specialist": false
     },
     {
      "title": "경실련 \"정비사업 활성화 정책 원점재검토 촉구\"",
@@ -546,7 +472,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T11:11+09:00",
      "published_label": "12-08 11:11",
-     "outlet_count": 4
+     "outlet_count": 4,
+     "specialist": false
     },
     {
      "title": "대전 중구, ‘재건축사업 추진절차 안내문’ 배포",
@@ -554,7 +481,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T12:05+09:00",
      "published_label": "12-08 12:05",
-     "outlet_count": 4
+     "outlet_count": 4,
+     "specialist": false
     },
     {
      "title": "“재건축 부담금 폐지하라”…재초환 폐지 청원 5만명 동의",
@@ -562,39 +490,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 3
-    },
-    {
-     "title": "李 \"과태료 5백만 원에 물러나겠나\"‥재개발 '알박기' 제재 강화 주문",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9rSF8xYVVXMmMxYkJvVGlDaGFxV1Q0ZXpyc0dhUzVoTWd5ZUNKdk44akFwei1WRzREenNmVExlYkh4YkxFaHZzcTlmVS1XOGwxZ3BNUG9IblJOa01jT0pnejRNalE1M1JKbTkwYmpqU1JZdEdZUUZTS9IBeEFVX3lxTE5VWjJ0eFp0a29xbm9scFlGT25YR0s4alJqVTh1SS1fWWdkcmJ6WERDVHJyTEMtUS1SNnBBdGJJUWlGOVZnM1FFRjIzN1ZwMi1MQmhpT0xTQzdsTVVZUXJkUE12U2RUaFRTRmIyWlVGQ2ZUUHZHeW1vMg?oc=5",
-     "outlet": "MBC 뉴스",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
-    },
-    {
-     "title": "서울시 정비사업 세입자 전월세불안 실태분석 기자회견",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBiQWRaekJmcUxxWERxbkhVLUdqZ3Vxb0FyNm0xWjZoNEcxV2o5c1NKbnJwc3ctY1NJaVFKWlFKcWRvY1IzY0FOcWlTR04wSXc5cjhmNVdHSE9xdlRCSGhTdA?oc=5",
-     "outlet": "뉴시스",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
-    },
-    {
-     "title": "[도시정비시장 풍향계] IPARK현대산업개발, 강변강서 재건축에 ‘원타워’ 설계 제안",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8ta1dWb19SaV8ydWwtbEl6OXo5NktLemlvdlF1Q0J6MG5WTVd0UkI1c3FPRHJYWnFJNWc0NXhfdGE3M3NrQm52UE5EeXRxTFNOYXZrVTM4TlM2bF9lcm9yNjlja212QS1hRFJIdnQ0TGdORnc?oc=5",
-     "outlet": "대한경제",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
-    },
-    {
-     "title": "12월 재개발·재건축 시공자 선정 동향(2026.11.23.~2026.12.20.)",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBNancwUDh1V3c1ZURXZkVSazF0dnltX0pGbl9TT0pkSDJhTmRNODlUd2dNVk9Xd1dzVEFscjNJbFZyZ1NDUzhZM3k1Rkt4NFdOTzFSaUkxWVFYQzBiMl9pSmtrN3FSbEhxRF9fWTdEeHF0Uzg?oc=5",
-     "outlet": "하우징헤럴드",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 3,
+     "specialist": false
     },
     {
      "title": "수원 111-3구역 재개발조합 임대주택 포괄양수자 선정",
@@ -602,7 +499,44 @@
      "outlet": "하우징헤럴드",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "李 \"과태료 5백만 원에 물러나겠나\"‥재개발 '알박기' 제재 강화 주문",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9rSF8xYVVXMmMxYkJvVGlDaGFxV1Q0ZXpyc0dhUzVoTWd5ZUNKdk44akFwei1WRzREenNmVExlYkh4YkxFaHZzcTlmVS1XOGwxZ3BNUG9IblJOa01jT0pnejRNalE1M1JKbTkwYmpqU1JZdEdZUUZTS9IBeEFVX3lxTE5VWjJ0eFp0a29xbm9scFlGT25YR0s4alJqVTh1SS1fWWdkcmJ6WERDVHJyTEMtUS1SNnBBdGJJUWlGOVZnM1FFRjIzN1ZwMi1MQmhpT0xTQzdsTVVZUXJkUE12U2RUaFRTRmIyWlVGQ2ZUUHZHeW1vMg?oc=5",
+     "outlet": "MBC 뉴스",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "서울시 정비사업 세입자 전월세불안 실태분석 기자회견",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBiQWRaekJmcUxxWERxbkhVLUdqZ3Vxb0FyNm0xWjZoNEcxV2o5c1NKbnJwc3ctY1NJaVFKWlFKcWRvY1IzY0FOcWlTR04wSXc5cjhmNVdHSE9xdlRCSGhTdA?oc=5",
+     "outlet": "뉴시스",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "[도시정비시장 풍향계] IPARK현대산업개발, 강변강서 재건축에 ‘원타워’ 설계 제안",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8ta1dWb19SaV8ydWwtbEl6OXo5NktLemlvdlF1Q0J6MG5WTVd0UkI1c3FPRHJYWnFJNWc0NXhfdGE3M3NrQm52UE5EeXRxTFNOYXZrVTM4TlM2bF9lcm9yNjlja212QS1hRFJIdnQ0TGdORnc?oc=5",
+     "outlet": "대한경제",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "12월 재개발·재건축 시공자 선정 동향(2026.11.23.~2026.12.20.)",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBNancwUDh1V3c1ZURXZkVSazF0dnltX0pGbl9TT0pkSDJhTmRNODlUd2dNVk9Xd1dzVEFscjNJbFZyZ1NDUzhZM3k1Rkt4NFdOTzFSaUkxWVFYQzBiMl9pSmtrN3FSbEhxRF9fWTdEeHF0Uzg?oc=5",
+     "outlet": "하우징헤럴드",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "여의도 재건축 잇단 이주…신축 주거지 '인기'",
@@ -610,7 +544,8 @@
      "outlet": "한국경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -620,60 +555,13 @@
    "name": "HUG",
    "items": [
     {
-     "title": "허그(HUG), BIFC 입주기관과 임직원 물품 기부 캠페인",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5fejVJakplWUxxWlpMdWdsaGpySS1UdC1GaWx2c3ZFSmNNTk9wRmNjQ3c2NE1DbUlTam5iRFQyMzAtNXJBdlhjcjVmVnM0N2tBYm4yQ0ptR1BzNHlzQWlIZU00RlhMRnE5X1Jn?oc=5",
-     "outlet": "BBS",
-     "published": "2026-12-08T15:32+09:00",
-     "published_label": "12-08 15:32",
-     "outlet_count": 2
-    },
-    {
-     "title": "LGU+, 강남 '틈'서 영 프레임즈 전시 진행",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KS1V4YVlDdkhKdlhNbXhsREVYYlJyLW9JQkczYzh6d2JVNEpwNUhIVkpESThaZ2NWVlBveDRnUWdmYVREcjhfWFl3Z0pwMnlTaWF6U1JB?oc=5",
-     "outlet": "지디넷코리아",
+     "title": "CCIM한국협회, ‘2026년 핀수여식’ 성료…상업용 부동산 전문가 39명 배출",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtSnl5ZTJCMVlPQjAtNkVGdlBIbHo0akhoRjZ6QXY4dTlkNW53VTNRUTRMX3pCQWlXNmpTeHRMbklBcmdDbWVXVEtOMFU4X1lJbU5RTWxJX2FsUQ?oc=5",
+     "outlet": "한국경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 4
-    },
-    {
-     "title": "주택도시보증공사, 기후위기 대비 취약계층 주거환경개선 지원",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Tbk83SXFCdE5SSzhTZzIxV2ZITkR3dl9QSFNDa0RydTdFc1hnbXNvbWV6N0VrUWZ5Z1lwTU5ibUZyaDJsNjhBV1p5eUVpN2R2Sm4xYkZEZm52OFp4MjBJemhB?oc=5",
-     "outlet": "국토일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "HUG, 천안·거제 미분양 급증에 대응…신규 사업장 보증 사전심사",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSi00SkJETy1BLTd5b0M0QktkUlZITDJXdkhMNjRvYnVFSGFWenRPUUVDTFFXb0tFeENteDZObnZ4MXd4UDE0Zm12bnNZbkhPd2xLRDZ6NEdjX21SNk5yRm1FNGNtUm5WN003ckdzcHYxbUdxM1pVOWxnRE5Kam5mS2ZCWnI?oc=5",
-     "outlet": "글로벌이코노믹",
-     "published": "2026-12-08T11:19+09:00",
-     "published_label": "12-08 11:19",
-     "outlet_count": 1
-    },
-    {
-     "title": "이명원 HUG 감사, 부경대에 감사 전문 석사과정 개설 추진",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBUOFY5SHRoSFQtd0tlYVdUd3pRMFRGRWQ0bjFoSURxTlhfbnJNVGp1bnN0OGp0dlNhN0Y1QVFaSnhrMUxWT2NHV3JYLTg5YmZUbWZBVHZOTDhjQXZnaXpPeFBMcmI3Z0NO?oc=5",
-     "outlet": "더쎈뉴스",
-     "published": "2026-12-08T11:34+09:00",
-     "published_label": "12-08 11:34",
-     "outlet_count": 1
-    },
-    {
-     "title": "[속보] \"아파트 자꾸 짓는다 싶더니 끝내\"...거제시, 5년만에 또 '미분양관리지역' 지정",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5qMWVCYWtxdW1KcFJzM1hIbVRjbEtNOXI0UXpILVJfZmptTjlxcjUwNlNiZGZVUTZPUG9maU1IQ3N1Y2VyZTdWSFdHdVJUR2xsUklXX1pGdVZGSXJYSHZDSEtsTno3TEVEOGpmTEtzS012T2s?oc=5",
-     "outlet": "거제저널",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
-    },
-    {
-     "title": "LGU+, 일상비일상틈에서 청년 아티스트 두번째 전시회 개최",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8tY0d6Z3RFSWVJWGJaMUlFc1oyX2hjQjFmdm9wdzFETVdQb0NIRkVRMUZNbmpvNkVKX1ktall5VlctVDVRdEd4eXJhbzhjZw?oc=5",
-     "outlet": "전자신문",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "통합 원광대, 생명산업 글로벌 거점대학 도약 본격화",
@@ -681,23 +569,17 @@
      "outlet": "한국일보",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
-     "title": "CCIM한국협회, ‘2026년 핀수여식’ 성료…상업용 부동산 전문가 39명 배출",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtSnl5ZTJCMVlPQjAtNkVGdlBIbHo0akhoRjZ6QXY4dTlkNW53VTNRUTRMX3pCQWlXNmpTeHRMbklBcmdDbWVXVEtOMFU4X1lJbU5RTWxJX2FsUQ?oc=5",
-     "outlet": "한국경제",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "전세 계약 전 확인하세요…수성구, 25일 ‘찾아가는 상담소’",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4T0ZyXzk2RjV3ZDAyejFINjZtWnNGak9ITFM3UmFCTzJlQ1p2V1hKbVdlUGVLQXJFc3l3SGxkeTlMMmI3VjZTRHMyRUdZQUct?oc=5",
-     "outlet": "경남포스트",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "title": "李, 법무장관에 이용철 지명…국세청장 안덕수·정무수석 최인호",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE95Q25mcUpmTHVUTm5KenhUMVE2TTRlRDYzWGhob3pKTG5IX25JbnlPc0VpWGJ6WFhZXzQyZE0tRldxT1Ffc082OGQ1MWU4MUxXZFZVM0tmSmFXZWg2QXlFaHZtQ1dqYVhUdFA0YUJpcTZsa3hrWnZoMU1WajU?oc=5",
+     "outlet": "이데일리TV",
+     "published": "2026-12-08T08:40+09:00",
+     "published_label": "12-08 08:40",
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -712,23 +594,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "[성남시] 중원노인종합복지관, 한국주택금융공사 서울남부지사에 후원금 100만원 전달받아",
-     "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5jRlA5Uy0zLVZ0V205Tm5kQUpyX2UwSVNPWFJzb2t2V0Z2N1VodnBoM0dBbGRVZmpsREJ6NE45SUJuYUk?oc=5",
-     "outlet": "성남포커스",
-     "published": "2026-12-08T19:31+09:00",
-     "published_label": "12-08 19:31",
-     "outlet_count": 1
-    },
-    {
-     "title": "금리 매력 '뚝'…5% 보금자리론, 실수요자도 '외면'",
-     "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPMldJczhOekQ4bld0NGJyc1pKZWZCbGt4LUhTYWNRdE1Md0Y0Y2NQalQ3SjVnSUg2NnNwZ19SUkZvcjNzZ3VHUmFnZDdIcHBLcTVBWlRlVXY0akQxODdWRmRGcDJkRmdZWWg5MlR6bmNreUdBMjdTS29IVS1YLUZ4TFFVa2txRURhNGRtTWw5bG1sbzh4VFhoWXBEcnBKSUR6cEgzN0ZfSmpWQ2xFS0diWmY0bEVDUHBxQW95RjFaNXZNbXV0Tmo5MTYyV0gzZFMyaHVlWEE2WmFtbEdHU1o4ZnhPZDhrQVVxUDlOWTNWVHM1cGk3NHNkSlc3aEdPN3FiRmNQMUROaEZZRV9DM3F1QzVHTkgtWjM2?oc=5",
-     "outlet": "데일리안",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "신용 1등급자도 정책 대출 못 갚아… 연체자 수 3년새 2.5배로 급증",
@@ -736,7 +603,8 @@
      "outlet": "조선일보",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "기업 특정 사업 투자금도 토큰으로…자금조달 길 넓어진다",
@@ -744,15 +612,8 @@
      "outlet": "한국경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "HUG 등 BIFC 10개 기관, 물품 849점 굿윌스토어에 기부",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5MZERFSWNaVDQ0RUpadVRreGtmZU9NM0FSbldhVnVCZ19MNVlMQnVaLWpGaFgtU1VaN0R6Mzg2X1ZzQVktS1AyTlFqVElSd3piZ2tTWmF4TExhdw?oc=5",
-     "outlet": "파이낸셜뉴스",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "“집값 80% 대출” 믿었던 청년들 '초비상'…국회에 발목 잡혔다",
@@ -760,7 +621,8 @@
      "outlet": "이데일리",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "부산 16개 구·군 일자리 평가…수영구 최우수",
@@ -768,7 +630,8 @@
      "outlet": "KBS 뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "AI 자금조달 급증…미국 회사채 발행물량 40년만에 MBS 추월",
@@ -776,7 +639,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "KBS부산 시청자위 “관광 활성화 방안 모색해야”",
@@ -784,7 +648,8 @@
      "outlet": "KBS 뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -799,7 +664,8 @@
      "outlet": "한겨레",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 6
+     "outlet_count": 6,
+     "specialist": false
     },
     {
      "title": "\"집값 폭등 원인, 규제·수요 억제\"…역대 정권 부동산정책 분석",
@@ -807,7 +673,8 @@
      "outlet": "뉴스1",
      "published": "2026-12-08T08:29+09:00",
      "published_label": "12-08 08:29",
-     "outlet_count": 2
+     "outlet_count": 2,
+     "specialist": false
     },
     {
      "title": "李대통령 \"부동산 투기 비호에 통계 왜곡도…팩트 기초한 의견은 존중해야\"",
@@ -815,7 +682,8 @@
      "outlet": "연합인포맥스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 4
+     "outlet_count": 4,
+     "specialist": false
     },
     {
      "title": "부모님 집 물려받으니 어느새 '환갑'…달라진 부동산 상속",
@@ -823,7 +691,8 @@
      "outlet": "한국경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "부동산마케팅협회, 343개사 참여 프롭테크포럼과 AI 전환 협약",
@@ -831,7 +700,8 @@
      "outlet": "한국경제",
      "published": "2026-12-08T11:12+09:00",
      "published_label": "12-08 11:12",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "압구정 18억 ‘뚝’ 남산타운 19억 신고가 … 94주 상승 멈춘 서울 집값 [손품브리핑]",
@@ -839,7 +709,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "[영상] 대한민국 부동산 시장전망 및 서울수도권 재개발",
@@ -847,31 +718,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "국민의힘 \"李, 국민 고통에 비아냥…전세난 키운 규제 남발 전면 재검토해야\"",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4yTjkxOU10WlhHSHVkblVfbDA3d1NVaGU0SmtFNWhnelBuTjJscEdXWms3ZmszTUVvMW0xRVQxbHJpaW80THc2SnJQM2ZGNWRXTENrRmdlc3JlajhMV3h3OXRaOWFhRDhfMGtDTFBSZw?oc=5",
-     "outlet": "프리진뉴스",
-     "published": "2026-12-08T10:54+09:00",
-     "published_label": "12-08 10:54",
-     "outlet_count": 1
-    },
-    {
-     "title": "[칼럼] 집값 잡겠다더니 세입자 월세만 올랐다…공급 없는 조세정책의 역설",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41X1E4dHZZb3FiUzRENHZ6Q1pIZHJIejZLSDRoRzlrdjR2TldKNllYbnZNdzB6bFpHSjhIOGdubEdVNmxRdUpfWFFXRkxFd0lQUVNSVl9WSENPbmJYYmxTaThHdENNMzJncFRvUQ?oc=5",
-     "outlet": "프리진경제",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "아이 낳아도 맡길 곳이 없다! 부동산 규제·저출산에 가정어린이집 줄폐원",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE02TDFmZktjaUVYM3dJWHhHY1kwVE91V3dLYkhRUEVrNGRiRlZ4cW9VUkJFYnN6NGQ5amk0aE9pZ2o1VzV5YnFNaFJzSzdVdU5UXzJpU2EwZndHSWpUR2ZIN0VHRjJoaDluSUdVYWpn?oc=5",
-     "outlet": "트루스데일리",
-     "published": "2026-12-08T03:15+09:00",
-     "published_label": "12-08 03:15",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -886,7 +734,8 @@
      "outlet": "머니투데이",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "서천특화시장, 잿더미 3년 만에 재건축 착공…2028년 11월 개장",
@@ -894,7 +743,8 @@
      "outlet": "연합뉴스TV",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "강변강서 재건축 공사비 123억 차이…현산·자이에스앤디 맞붙었다",
@@ -902,7 +752,8 @@
      "outlet": "땅집고",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "여의도 미성아파트, 상가 ‘아일렉스’ 분리 재건축 의결",
@@ -910,7 +761,8 @@
      "outlet": "하우징헤럴드",
      "published": "2026-12-08T11:22+09:00",
      "published_label": "12-08 11:22",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "7조원 여의도 재건축 ‘4파전’ 재편…시공사 정해졌지만 재초환·세금에 관망세",
@@ -918,7 +770,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "[네트] 서천특화시장 1.5배 더 크게 재건축...2028년 준공",
@@ -926,7 +779,8 @@
      "outlet": "YTN",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "목동 재건축에 초·중교 207개 교실 부족… 학교용지 확보 ‘비상’",
@@ -934,7 +788,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "궁전맨션 재건축조합 세무회계업체 선정 입찰공고",
@@ -942,23 +797,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T10:43+09:00",
      "published_label": "12-08 10:43",
-     "outlet_count": 1
-    },
-    {
-     "title": "목동신시가지 재건축 14개 단지...\"6개 단지 '무혈' 입성, 나머지는 '조건' 싸움?\"",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4zOGdXcWM3NkhRbTdOZE1UZEk5XzBad0dPUWtnUUVEdVRaeVdGRmgzX25Kd0NhWFpUb01zd1ZrdzhjaTVlWjJmYmxjaWRYLUZsYlZVQW1Ta0NPclcwSFlJUDl6RHdBRDBmbHBwbUtuaFbSAXRBVV95cUxOOFNNRnRYUTlka0RSQ3d2LUJNYUZ1c21IaDRzQlZwdUNIUnFhYXVBNVo3bXZIQjFuaFI4NjhzWml0bG8zZV9jM0doLURfSXVlMWlxQ01yQjctZHRyZF9jOTdlemE4RVBpdmFSTmlvem9NU1FwQw?oc=5",
-     "outlet": "주간한국",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "양천구, 재건축·재개발 속도 높이고 내실 다졌다…서울시 정비사업 종합평가 ‘장려상’",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1BOU0zT0VRQ0laWkdvVFJWZnVFeWZiZFg3aGRlUzE2ZGZSVE1hWGhINkt2U1A5YlNyMXA1ZFJKNWkxT3dFZktualhHcUQwVmdfSUNiTkw4bWxZQkRkVTZvQ3RLV3I?oc=5",
-     "outlet": "매일일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -973,7 +813,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T11:11+09:00",
      "published_label": "12-08 11:11",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "신림5구역 주택정비형 재개발사업 지적측량 업체 선정",
@@ -981,7 +822,8 @@
      "outlet": "하우징헤럴드",
      "published": "2026-12-08T11:37+09:00",
      "published_label": "12-08 11:37",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "경주 동천동 북천마을, 재개발 정비구역 지정",
@@ -989,7 +831,8 @@
      "outlet": "한국주택경제신문",
      "published": "2026-12-08T16:30+09:00",
      "published_label": "12-08 16:30",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "홍제4구역 재개발, 구역 지정 1년 만에 조합설립인가",
@@ -997,55 +840,8 @@
      "outlet": "하우징헤럴드",
      "published": "2026-12-08T12:30+09:00",
      "published_label": "12-08 12:30",
-     "outlet_count": 1
-    },
-    {
-     "title": "고현항 재개발 '문화공원·지하주차장'은 언제쯤 준공할 것인가",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE01eUlubzY0bTQ2eHZOelRqeDdDb2M3Z1BOX1VpR295a2FYZlN5UUxLWGpENnpDY01rai1BOXFQbEJYOWpGZmctU09EbkhfMVkzQTV2cEdJUTVZNGRScjVFaWt30gFmQVVfeXFMTmVPb1JCNDlhTmdOMFQ3NXJ0WkhMTnU0SzVJMGhIOUx6eFhpQ3NvZjM5NkhvNGdsV3VqckVkYmNxZ19FZjQ4cHZNS0ZNLS1WMy0tcHBjdmo4eWhCSEZXWU1oY3hQdzJB?oc=5",
-     "outlet": "거제인터넷신문",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "과천 5개 마을 재개발 주민들 “재산권과 정당한 사업 추진 존중해야”",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5INWhEVjJrbHpQLU9rbHdQUmFJM2h2R05YN3hsN21TbTl1MFJsTmowTGVZdjl2SjZLYUtCMEtPanF4eVYwcmFYcGt2TDZwaUpkdUFvLWRHaUlCclE?oc=5",
-     "outlet": "경기일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "[반론보도] 광명3구역 공공·민간재개발 인터뷰 관련 광명시 입장",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ZdkhFMTlBRjFsLVkyMHZ6bVhWX3JMeDgyYWx2dEtCdTRJNFZ3RnhGNy1MclZsbXdkM3NZZFVyMmt5dnZzQnBRZFFHVUVwZWRzVGlHX1hEUDBkeFVlaEFqMGR1SVZ1Qlg3ekE?oc=5",
-     "outlet": "뉴스팜",
-     "published": "2026-12-08T16:54+09:00",
-     "published_label": "12-08 16:54",
-     "outlet_count": 1
-    },
-    {
-     "title": "인천내항 재개발 판 커지나…2·6부두, 국가 계획 첫 명시",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LM01ibzQ3VzJwbk80a1ZDQUNra3h5WnQ2S2hsT3dtdlhUS2NHYW91Wm45VlE3Z3NKYUhNenZuOE52WUlkaXpVWmFtRzNqWWdMbTVhT0ZSYk91NUlUMU93Nk1PcVFIVkJxenh0NmoyUkc?oc=5",
-     "outlet": "인천일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "레디포스트 '총회원스탑', 재개발·재건축 온라인 총회 누적 52회 달성",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyYWp5R2daOThJRTZaa0NkVFptZUpiQzBtdHotNldKTG90UXJWcnNab0dBa2N2Mzhxekd6dTVCTjQzMnk2d2ZiMElab3Y5V0NfT19TUllIQ1hmaEZ6cWljX0xyMDA?oc=5",
-     "outlet": "국토일보",
-     "published": "2026-12-08T10:01+09:00",
-     "published_label": "12-08 10:01",
-     "outlet_count": 1
-    },
-    {
-     "title": "종교시설은 왜 재개발 폭탄이 됐나",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBrRlBvMTNiRzM1azdGLXNSMWZJTE5zbVdEVEo1eExxRFVPeVJrcHVxMVB2RExJTDJ2aFhqUFhsMGpLUm94Y18yNDhudm5TMVFnWnc?oc=5",
-     "outlet": "네이버페이 머니스토리",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -1060,7 +856,8 @@
      "outlet": "MBC 뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 21
+     "outlet_count": 22,
+     "specialist": false
     },
     {
      "title": "동서발전, 주요 철도역 주차장에 전기차 양방향 충전 기반 구축",
@@ -1068,15 +865,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 13
-    },
-    {
-     "title": "남해군, 해상풍력 민관협의회 출범…3조700억 원 규모 해상풍력발전사업과 관련",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbUUtdXVYUEhDWFFqeHJJdFdQYWlWTU9iV3Izd0tXRjZhdDEwNDNXUzQ4U09KSUhWZ0RScFBxRDg0WXJxTlBFTkZoYzR3MGRHRkJCQmhqZUhIYklhU3Jwc0ZQM181Z1d4aW11YnFUdXJvVm0wMVI3U3kzN1dUdXM4ZjlxMFhJWXBXTjJPYXhn?oc=5",
-     "outlet": "국제신문",
-     "published": "2026-12-08T11:30+09:00",
-     "published_label": "12-08 11:30",
-     "outlet_count": 11
+     "outlet_count": 13,
+     "specialist": false
     },
     {
      "title": "한수원, 겨울철 전력수급 대비 원전 안전점검",
@@ -1084,15 +874,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 10
-    },
-    {
-     "title": "SK오션플랜트, 해상풍력 기술혁신 세미나 17일 개최",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94aVlaVzA5RzRreHNSMmZLMG00MndaS01ubGJrVlBlTDRadUpkYkhLVEZtRThNM3FNOWthWkV2dG5MWWhuNGp6ZXVYYWNEMVFHWTl0RTBSNy1zTzZGRnFhTG56RlJpQThKSG9hQ1FB0gFzQVVfeXFMT2Z2anlfMDJHNGxoVHpLbzJzNHd0ZFYzV2Noa3E0LWZJRDNhb0FsT2JWZnBHWWdiNk1Ubkx6ZHdZUFFSTVdaVXRORkNUZV9DamF6c3MyMWVZYTU3M21pVmlYRGR0UDRoSU9pb1RmRzZsREhZTQ?oc=5",
-     "outlet": "한국일보",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 9
+     "outlet_count": 10,
+     "specialist": false
     },
     {
      "title": "“업무 편의성 제고 기대”…남부발전, 전 직원 데이터 활용 플랫폼 ‘다봄’ 개시",
@@ -1100,23 +883,17 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 8
+     "outlet_count": 9,
+     "specialist": false
     },
     {
-     "title": "남동발전, 배려·이해·존중 조직문화 실천 사례 10건 공유",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5neFl3ZFRTd3lRMzVrWTRTM2luanRIN2pXVkVhNkFsU2VMbkllOXBUbFRZSEFIck0zbklPRjNObXROMFFPaUNlVXhNSVlUVlREdUYxWg?oc=5",
-     "outlet": "뉴스1",
-     "published": "2026-12-08T09:18+09:00",
-     "published_label": "12-08 09:18",
-     "outlet_count": 7
-    },
-    {
-     "title": "군산항 '해상풍력 지원항만' 민자 개발 시동",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Nbnl3aHp5bWJvRkZHaEZnUUY4LUJUZ1J2azgxVlpxVDRBd0NLYlhoaGlEajR3d2o0U3NLWGNqdU9ibGlZcC1xZ1dyQnRGaU5LUFdvXzhkaFBFWWYzX1h0RNIBeEFVX3lxTE56bGk1UDBsYmFOdGlyYmdpY3Jla3ZCSUs2WFdUbVkxaEFKYllWMUU5N3psNDJqcldVYUNSdlRNZ1ZJNmowekU2T1pHY1Btd01yQ0J0aDUxeDFmNDZrMVZ3eUZrRzZ5eHVNdGF1X0tCTFgwQ1psZHhWZg?oc=5",
-     "outlet": "뉴시스",
+     "title": "SK오션플랜트, 해상풍력 기술혁신 세미나 17일 개최",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94aVlaVzA5RzRreHNSMmZLMG00MndaS01ubGJrVlBlTDRadUpkYkhLVEZtRThNM3FNOWthWkV2dG5MWWhuNGp6ZXVYYWNEMVFHWTl0RTBSNy1zTzZGRnFhTG56RlJpQThKSG9hQ1FB0gFzQVVfeXFMT2Z2anlfMDJHNGxoVHpLbzJzNHd0ZFYzV2Noa3E0LWZJRDNhb0FsT2JWZnBHWWdiNk1Ubkx6ZHdZUFFSTVdaVXRORkNUZV9DamF6c3MyMWVZYTU3M21pVmlYRGR0UDRoSU9pb1RmRzZsREhZTQ?oc=5",
+     "outlet": "한국일보",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 7
+     "outlet_count": 9,
+     "specialist": false
     },
     {
      "title": "한국동서발전, 진안군에 1800억원 투입해 BESS 구축",
@@ -1124,15 +901,44 @@
      "outlet": "뉴스1",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 6
+     "outlet_count": 7,
+     "specialist": false
     },
     {
-     "title": "서부발전, '한국 ESG 대상' 공공기관 종합평가 대상",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE01U3Y2ZFZkSVhTMDhMU0pPeGNJb0RjT3J3eFdHYWQ5a1VJTERKR1JYNFNpMm5kcHBmNHo5TzdmREpTcWk3eWc5bEs3Ylk5M0EtTDVqUWhDdWc5Vm5SX25vdVRmMTZieF90LXVCcTNfRFlMemEycXp30gF0QVVfeXFMTk94VmdjSVlqLTNtcmotbkZQTjlnX09CQzFUaUVoRDk2VHUwUllIZWtRMDNFSHU2QXBkSzFSbXRFajlrYms4cEtPa0ctckFQZE1XTXVCeVhCTmtyWFdzY21iUnhPaHdGLTFMLTRGRGN3X1Y1RjE?oc=5",
-     "outlet": "OhmyNews",
+     "title": "남동발전, 배려·이해·존중 조직문화 실천 사례 10건 공유",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5neFl3ZFRTd3lRMzVrWTRTM2luanRIN2pXVkVhNkFsU2VMbkllOXBUbFRZSEFIck0zbklPRjNObXROMFFPaUNlVXhNSVlUVlREdUYxWg?oc=5",
+     "outlet": "뉴스1",
+     "published": "2026-12-08T09:18+09:00",
+     "published_label": "12-08 09:18",
+     "outlet_count": 7,
+     "specialist": false
+    },
+    {
+     "title": "“정부가 요구한 해상풍력 내수 조사에 ‘우회 조사·안보 우려’ 멍에...설계부터 막힐 판”",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kdjFiMWNxdnBCazQzYTRWeF9SQ3lMeXZNQzVzdXRmRUcySDhpdVgtcXdUSDViSm9ETTY3am5ibEhwS1duOWVKZXJvc1NQcjhiSFFPaVJuOUpvTFRYNTBFZExUWlFNZlR2VEE0aNIBcEFVX3lxTFBZdUFUdzluamMwUDFkZVAtZUdoRXpsbWE4T3FseFFXUG5udndGQXJ5MHFhRW5KRWxPaDlaSXF4ejVSdWUtajM2aXgwcGVkU3NXUDEyNmdWQ1BIY0dkMExLcGxLQnR1Y0VYeWJDUGNzcV8?oc=5",
+     "outlet": "전기신문",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 6
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "햇빛·바람 이익, 주민 소득으로…‘재생에너지 이익공유제’ 해법 모색",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE12N1NkdFhWdWdlNjR4MTBJNms2a2lrcDd4cUdGUjNqeDF3Mzd2WjFmZ1dsb3paYi1vd21rZldXUmVRQkY3XzV2TXNJNmhnaE1Cb3h6WlhjSU5FRzFUTDlQN0Rkdm9NM1hUWGN3RNIBcEFVX3lxTE1YUmNHZFhNWC1FdjdMc1pLdzI4QUVMSmY5dTQ5Xzhhekx2dnM5NmxNV0V3VlIxcTRCUnZTVndrZFhIdE55MGlkTWNSUEVNaVZNWUVOUjM2X3lfN3hPWkdiSWFRbE5iai1oeDU2Ty1IX00?oc=5",
+     "outlet": "전기신문",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "“에너지바우처 지원 금액 14만7000원 늘린다”",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NdUhhQ2hjWUZ2Nk5pbE1wVVdvVDh6MjZhX1pTc0ZmdUNUWndWS2w0M0Z2T0NaWUxzSE1pdFJ4UHhlUVR6aVBxc0xoQzhxMk9NVGwwbFJTWXI5VkpzeWlPUWtrUkRlcmgzR09sZ3VveHZGdw?oc=5",
+     "outlet": "에너지데일리",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": true
     }
    ],
    "error": null,
@@ -1147,15 +953,8 @@
      "outlet": "뉴시스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 2
-    },
-    {
-     "title": "이상일 용인시장 \"경강선 연장·JTX ‘투트랙’ 추진하겠다\"…처인구 철도망 확충",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE01bFdnb0dGNHRwRnFKaGhLODY3UjFMa2d6VFVDMmhER3ZvQWM4STVLNmVLczhpMEplOXhubEdjOGtqX0lSSTlEUVVfVDJzMmZra2dpa29WSFpFQS1Jak5xSG1DQUZJTGxJaTJfSnNMQVktZw?oc=5",
-     "outlet": "https://www.newscenterkorea.com/",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 2,
+     "specialist": false
     },
     {
      "title": "돈줄 마른 전주시, 빚 갚으려 대형사업도 복지도 줄인다",
@@ -1163,7 +962,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "\"발전 기대\" vs \"환경 우려\"…전남 곳곳 AI 데이터센터 갈등",
@@ -1171,7 +971,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "군산항, 해상풍력 산업 전진기지로 변화",
@@ -1179,15 +980,8 @@
      "outlet": "아시아경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "김덕현 연천군수 \"안보 희생의 땅에서 수도권 북부 성장 거점으로\"",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBTdmxReW1ydHlhZXJhTVNLSDhZUlhhemJ3aVB6QUFKeEZqWUgtTnl0aUpIQjNmU1NiT05jUXFpNlZwazV2aEttUWdUWjlzckZpSjI0anF0SnNpdw?oc=5",
-     "outlet": "한국경제",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "47년 묵은 상수원 규제 풀어 … 안성 서남부 개발 물꼬",
@@ -1195,31 +989,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
-    },
-    {
-     "title": "광주순환도로, 서구에 ‘사랑의 김장김치’ 77박스 전달",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43Y20zVTE3T0EzMGduQjZrdHA5TV9icFFsMFNPcDZfNkh0a29PNFBrcXM2Ym5CNnFvQ0dHM2hNV2lYSHpLb2pndDlLZ1VwRFlQeWtEQmREbG5lM3pacy1wOU5mRkFQdDlaY21XQ29WSQ?oc=5",
-     "outlet": "전남일보|진일보",
-     "published": "2026-12-08T11:22+09:00",
-     "published_label": "12-08 11:22",
-     "outlet_count": 1
-    },
-    {
-     "title": "환경 훼손 비판 '인천 봉오~경명대로 건설사업', 묘역 갈등까지 ‘첩첩산중’",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBQV3RMSjJ4ZHBubFo0SzZweHJEVXlHWWUyQTQtYmptQ29vQXl3bUpsME0zRjc3WGFmYWFBaDh2N0VtZ0V0N1U4M3VMYnBNMEVUVFJ5OUVKWnFkMm5QTURJM1doUlZDOV9LbVRqSm5wTUQ?oc=5",
-     "outlet": "인천투데이",
-     "published": "2026-12-08T15:54+09:00",
-     "published_label": "12-08 15:54",
-     "outlet_count": 1
-    },
-    {
-     "title": "[서울시 팩트브리핑] 서부선의 원활한 민자사업 추진을 위해 사업성을 대폭 보완하여 재공고한 것으로, 유찰 시 조속히 재정전환 절차를 진행할 예정입니다",
-     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5HeEMxTVJGZ0ViUXM3MHJWbGY2UGlxbUIxNDRYY3lySVlkZ0lJVEd6eHhFTjAtbC16b3l1X24wM2N4SnczZW9PYndoV2ZhZmo0N016cUliS28?oc=5",
-     "outlet": "서울특별시",
-     "published": "2026-12-08T17:00+09:00",
-     "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
@@ -1234,7 +1005,8 @@
      "outlet": "아주경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 17
+     "outlet_count": 17,
+     "specialist": false
     },
     {
      "title": "대전투자금융 2대 대표에 강태희 전 하나금융지주 전무",
@@ -1242,31 +1014,17 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 7
+     "outlet_count": 7,
+     "specialist": false
     },
     {
-     "title": "홈플러스 전단채 피해구제 압박…하나증권, 선지급 딜레마",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5vQUduOHdRdVVWT3hHc3BoTHJPejU5NHota0V2WklqTlJnQjZkZEY1MEtrMHVfLUsySlAtdHVXSEs4Y1Jfejh2dy15YUthNU1TTWUzM0lVMXRuWmIteVg1S1oyenV1RkRrRUxVNUhnMy1qT05Ka2E5VUQ1N18?oc=5",
-     "outlet": "한국금융신문",
+     "title": "하나은행, 경기도 외국인투자기업 퇴직연금 정착 지원",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ycVhEdk9VQ2NxSnI4LW5lYXNSZE9MVldIOVlJRXBNSmR1ODF1dFI0ak1UQXN0MGFoaDY0YXhocXJEelRDLUdTWjRJbzc0RTk5MGE1TFVqQ0hzUQ?oc=5",
+     "outlet": "파이낸셜뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 5
-    },
-    {
-     "title": "[오늘의 카드] 하나카드·KB국민카드·우리카드",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ZemdtUXRYVFpjYVdUaGZzLWVJODN3aXA0djBJVlBRSndUX2RndUNjTm1WaFJ4LUdGUGFGYWJ0Rm9wWS1Jd0ZzV2NId2lVWGFZQ1BDTVB2d3dvMFpzMmlGQzAzekJwRWVmNUpUVVhCZV84WHBlZUE?oc=5",
-     "outlet": "파이낸셜리뷰",
-     "published": "2026-12-08T15:25+09:00",
-     "published_label": "12-08 15:25",
-     "outlet_count": 4
-    },
-    {
-     "title": "“외투기업 퇴직연금 사각지대 없앤다”… 하나은행·경기도경제과학진흥원, 맞춤형 현장 지원 본격 가동",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPTHM5T2tYeE8wbmhPRklSYjJUd0pMYnhJMHdYSEJ6aEFPOGJpNjhUS282eEMyMkhoNEdiTnJUbjdOaTVjS3E4YkZ6R25COW92cG54R29NWnp6bDlKcnpIMXV0SXJPcGRBV3dZVWRrRQ?oc=5",
-     "outlet": "스마트경제",
-     "published": "2026-12-08T15:31+09:00",
-     "published_label": "12-08 15:31",
-     "outlet_count": 4
+     "outlet_count": 5,
+     "specialist": false
     },
     {
      "title": "마포구 구금고 내년부터 하나은행…\"82년 만에 교체\"",
@@ -1274,7 +1032,8 @@
      "outlet": "연합뉴스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 2
+     "outlet_count": 2,
+     "specialist": false
     },
     {
      "title": "하나은행 본점 외벽 가득 채운 환율 데이터",
@@ -1282,7 +1041,8 @@
      "outlet": "연합인포맥스",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "하나증권 “SKT, 2027년 주가 상승 여력 커…통신 본업 회복 주목”",
@@ -1290,7 +1050,8 @@
      "outlet": "매일경제",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
      "title": "[리포트 브리핑]SK텔레콤, '업사이드 리스크가 훨씬 더 큰 시점' 목표가 140,000원 - 하나증권",
@@ -1298,21 +1059,41 @@
      "outlet": "뉴스핌",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
     },
     {
-     "title": "하나증권, WM에 별도 대표까지 둔 이유",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlTGM2MFFVei0yMVdUdmtVVHlQR0RtTndKdDluRlhlc2p1djFldTZuZzBQc0xmeFZSZEUyT2F3WEhJZm5MOENZLUFCcHVxMFN3Y01Ba3NsZ21lQjJObXlFM0Z2U3hCekdZSlczWNIBcEFVX3lxTFBNc19pLXZsc1ZzMGxWODRVb0pvQ0FmV2p1cmtKbHpSdzNlY1NMY2h4akZyVzVvc2duM1FXeDVwelUwRnlleVBQLUZkNWZNZnJsbE5peEpUbE5VaE50TXFhdktNM2o3U2xsOGJNNE1sTUk?oc=5",
-     "outlet": "DFT 대한금융신문",
+     "title": "[모닝 리포트] \"SK텔레콤, 통신 본업 회복 기대에 최선호주\"",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAxMDk4SzQ4d0l2d0NPNktIdUlDaHJ3WlBNeGJaUnM2LVp6eXVQTWVsVkV5NGZSU3YxWjQxRmFsbUxQZklWTHpXNzdiVUMyNE9UTFZwaW90NjYyWThI?oc=5",
+     "outlet": "뉴스핌",
+     "published": "2026-12-08T08:58+09:00",
+     "published_label": "12-08 08:58",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "이상대, 퍼펙트큐 달성...PBA 역대 3위 기록으로 64강 진출",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQT3JPUW9ld1diRmkwWmRlU0xpX0syVXBIU0hXZW90TkFQang1aFBhTy1aOXFXRExjS05MLTljWjV2cy1zZl93aWxSNzVKSzVramtfbTQ2OWJHUFFXVDRGdXlSWTNTbVZ6QUhuZTFGQUpSbUdxYVVRMDE2cEhHdkl1MA?oc=5",
+     "outlet": "이데일리",
      "published": "2026-12-08T17:00+09:00",
      "published_label": "12-08",
-     "outlet_count": 1
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "내년부터 4대 금융지주 모두 비과세 배당",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CMWhnSFNrU3RQR1IwcDVWNnpzeG9LZnJBRXBTN21lWFJTbDIzYTBYRWlqa2wteWc0R3lER2puSmc0VkJOTlZHeVdCVkZiaENzc0I2c1JWeGtQSkdmaUM3MUttdk9tVEtJclQ40gFwQVVfeXFMUEwyYkt3QWNyRWwyclpNUE1TbnZyNTVBakxUd05nRXhENlp1U3RmUmx2OHV1VFl5N19EN1AtVFVFRVlaVzJlb3ZBdnRScmVHcjh3VHZQZGMybGtGdVV1aDNNeWhMWEhDZnppZWEzYWdwQg?oc=5",
+     "outlet": "머니투데이",
+     "published": "2026-12-08T17:00+09:00",
+     "published_label": "12-08",
+     "outlet_count": 1,
+     "specialist": false
     }
    ],
    "error": null,
    "warnings": []
   }
  ],
- "total": 133,
- "generated_at": "2026-12-20T21:45+09:00"
+ "total": 89,
+ "generated_at": "2026-12-20T22:31+09:00"
 }
