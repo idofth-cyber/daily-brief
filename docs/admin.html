@@ -5,83 +5,149 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daily Brief - 관리자 설정</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; background: #f8fafc; color: #0f172a; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
-    h1 { margin: 0; font-size: 20px; }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-    small { color: #64748b; display: block; margin-bottom: 8px; }
-    textarea, input[type="number"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
-    textarea { min-height: 90px; resize: vertical; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 24px 16px; background: #f1f6f5; color: #111827; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; background: linear-gradient(135deg, #005b5c, #008485); color: #fff; padding: 16px 20px; border-radius: 8px; }
+    h1 { margin: 0; font-size: 18px; }
+    .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #005b5c; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    .cat-card { border: 1px solid #e2eceb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fcfc; }
+    .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    button, a.btn { padding: 10px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
-    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    #msg { font-size: 13px; color: #059669; margin-top: 8px; min-height: 18px; }
+    button, a.btn { padding: 9px 15px; border-radius: 6px; border: 1px solid #008485; background: #fff; color: #005b5c; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    button.primary { background: #008485; color: #fff; }
+    .hidden { display: none; }
+    #msg { font-size: 13px; margin-top: 10px; font-weight: 700; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Query 조건 관리자 설정</h1>
-    <a class="btn" href="index.html">← 브리프로 돌아가기</a>
+    <h1>카테고리별 Query · 최대 ITEM(상한 5) 관리자</h1>
+    <a class="btn" style="color:#fff;border-color:rgba(255,255,255,.5);background:transparent;" href="index.html">← 브리프로 돌아가기</a>
   </header>
 
-  <div class="panel">
-    <label for="keywords">수집 키워드 (줄바꿈으로 구분)</label>
-    <small>여기에 넣은 단어별로 네이버 API와 Google News RSS를 검색합니다.</small>
-    <textarea id="keywords"></textarea>
+  <div id="gatePanel" class="panel">
+    <label for="patInput">관리자 인증 (GitHub Fine-grained PAT — Contents: Read & Write)</label>
+    <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+    <div class="actions">
+      <button class="primary" id="authBtn">인증 및 카테고리 불러오기</button>
+    </div>
+    <div id="gateMsg" style="font-size:12px;color:#d63031;margin-top:8px;"></div>
   </div>
 
-  <div class="panel">
-    <label for="boost">우선순위 강조 단어 (쉼표로 구분)</label>
-    <small>제목에 포함될수록 상단에 배치됩니다.</small>
-    <textarea id="boost" style="min-height:60px;"></textarea>
-  </div>
+  <div id="editorPanel" class="hidden">
+    <div class="panel">
+      <label for="globalCap">카테고리당 최대 ITEM 수 (1 ~ 5)</label>
+      <input id="globalCap" type="number" min="1" max="5" value="5" style="width:120px;" />
+    </div>
 
-  <div class="panel">
-    <label for="exclude">제외 단어 (쉼표로 구분)</label>
-    <small>제목에 포함된 기사는 브리프에서 걸러냅니다.</small>
-    <textarea id="exclude" style="min-height:60px;"></textarea>
-  </div>
+    <div id="catList" class="panel"></div>
 
-  <div class="panel">
-    <label for="limit">키워드당 수집 개수</label>
-    <input id="limit" type="number" min="1" max="20" value="3" style="width:120px;" />
+    <div class="actions">
+      <button class="primary" id="saveBtn">GitHub에 즉시 저장(Commit)</button>
+      <button id="lockBtn">잠금</button>
+    </div>
+    <div id="msg"></div>
   </div>
-
-  <div class="actions">
-    <button class="primary" id="copyBtn">설정 JSON 복사하기</button>
-    <a class="btn" href="https://github.com/idofth-cyber/daily-brief/edit/main/config/queries.json" target="_blank" rel="noopener">GitHub에서 queries.json 열기 ↗</a>
-  </div>
-  <div id="msg"></div>
 
   <script>
-    const RAW_URL = "https://raw.githubusercontent.com/idofth-cyber/daily-brief/main/config/queries.json";
+    const OWNER = "idofth-cyber";
+    const REPO = "daily-brief";
+    const PATH = "config/queries.json";
+    let sessionToken = "";
+    let fileSha = "";
+    let currentCfg = {};
+    let categories = [];
 
-    async function loadCurrent() {
-      try {
-        const res = await fetch(`${RAW_URL}?t=${Date.now()}`);
-        const cfg = await res.json();
-        document.getElementById("keywords").value = (cfg.keywords || []).join("\n");
-        document.getElementById("boost").value = (cfg.boost_words || []).join(", ");
-        document.getElementById("exclude").value = (cfg.exclude_words || []).join(", ");
-        document.getElementById("limit").value = cfg.limit_per_keyword || 3;
-      } catch (e) {
-        document.getElementById("msg").textContent = "현재 설정을 불러오지 못했습니다. config/queries.json 파일을 확인해 주세요.";
-      }
+    function renderCategories() {
+      const cap = Math.min(Math.max(Number(document.getElementById("globalCap").value) || 5, 1), 5);
+      const wrap = document.getElementById("catList");
+      wrap.innerHTML = `<label>카테고리별 Query 조건 (${categories.length}개)</label>` + categories.map((c, idx) => {
+        const itemCap = Math.min(Math.max(Number(c.max_items ?? cap), 1), cap);
+        return `
+          <div class="cat-card" data-idx="${idx}">
+            <div class="cat-head">
+              <b>${c.name}</b>
+              <label style="margin:0;display:flex;align-items:center;gap:6px;">
+                최대 ITEM
+                <input type="number" class="c-max" min="1" max="${cap}" value="${itemCap}" style="width:70px;" />
+              </label>
+            </div>
+            <div class="grid-2">
+              <div>
+                <small>검색 Query</small>
+                <input type="text" class="c-query" value="${(c.query || c.name).replace(/"/g, """)}" />
+              </div>
+              <div>
+                <small>강조 단어 (쉼표 구분)</small>
+                <input type="text" class="c-boost" value="${(c.boost_words || []).join(", ")}" />
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <small>제외 단어 (쉼표 구분)</small>
+              <input type="text" class="c-exclude" value="${(c.exclude_words || []).join(", ")}" />
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    document.getElementById("copyBtn").onclick = async () => {
-      const cfg = {
-        keywords: document.getElementById("keywords").value.split("\n").map(s => s.trim()).filter(Boolean),
-        boost_words: document.getElementById("boost").value.split(",").map(s => s.trim()).filter(Boolean),
-        exclude_words: document.getElementById("exclude").value.split(",").map(s => s.trim()).filter(Boolean),
-        limit_per_keyword: Number(document.getElementById("limit").value) || 3
-      };
-      await navigator.clipboard.writeText(JSON.stringify(cfg, null, 2));
-      document.getElementById("msg").textContent = "복사 완료! 옆의 [GitHub에서 queries.json 열기] 버튼을 눌러 붙여넣고 Commit 하시면 다음 수집부터 반영됩니다.";
+    document.getElementById("globalCap").onchange = renderCategories;
+
+    document.getElementById("authBtn").onclick = async () => {
+      const token = document.getElementById("patInput").value.trim();
+      const gateMsg = document.getElementById("gateMsg");
+      if (!token) { gateMsg.textContent = "토큰을 입력해 주세요."; return; }
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) { gateMsg.textContent = "인증 실패 또는 권한 없음"; return; }
+      const data = await res.json();
+      fileSha = data.sha;
+      currentCfg = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, "")))));
+      categories = currentCfg.categories || [];
+      sessionToken = token;
+      document.getElementById("patInput").value = "";
+      document.getElementById("globalCap").value = Math.min(Number(currentCfg.max_items_limit || 5), 5);
+      document.getElementById("gatePanel").classList.add("hidden");
+      document.getElementById("editorPanel").classList.remove("hidden");
+      renderCategories();
     };
 
-    loadCurrent();
+    document.getElementById("lockBtn").onclick = () => {
+      sessionToken = ""; fileSha = "";
+      document.getElementById("editorPanel").classList.add("hidden");
+      document.getElementById("gatePanel").classList.remove("hidden");
+    };
+
+    document.getElementById("saveBtn").onclick = async () => {
+      const msgEl = document.getElementById("msg");
+      const cap = Math.min(Math.max(Number(document.getElementById("globalCap").value) || 5, 1), 5);
+      const cards = [...document.querySelectorAll(".cat-card")];
+      const nextCats = cards.map((card, i) => ({
+        name: categories[i].name,
+        query: card.querySelector(".c-query").value.trim() || categories[i].name,
+        max_items: Math.min(Math.max(Number(card.querySelector(".c-max").value) || cap, 1), cap),
+        boost_words: card.querySelector(".c-boost").value.split(",").map(s => s.trim()).filter(Boolean),
+        exclude_words: card.querySelector(".c-exclude").value.split(",").map(s => s.trim()).filter(Boolean)
+      }));
+
+      const nextCfg = { ...currentCfg, max_items_limit: cap, categories: nextCats };
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(nextCfg, null, 2) + "\n")));
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${sessionToken}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "chore: update 14 category queries", content: b64, sha: fileSha })
+      });
+      if (!res.ok) { msgEl.style.color = "#d63031"; msgEl.textContent = `저장 실패: HTTP ${res.status}`; return; }
+      const updated = await res.json();
+      fileSha = updated.content.sha;
+      currentCfg = nextCfg;
+      categories = nextCats;
+      msgEl.style.color = "#008485";
+      msgEl.textContent = "저장 완료! Actions에서 Daily Brief Collector를 실행하면 반영됩니다.";
+    };
   </script>
 </body>
 </html>
