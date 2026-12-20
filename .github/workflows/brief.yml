@@ -35,7 +35,6 @@ jobs:
           git push
 
       - name: Send email digest (optional)
-        if: ${{ secrets.SMTP_HOST != '' && secrets.MAIL_TO != '' }}
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
@@ -48,6 +47,10 @@ jobs:
           from email.message import EmailMessage
           from pathlib import Path
           from zoneinfo import ZoneInfo
+
+          if not os.environ.get("SMTP_HOST") or not os.environ.get("MAIL_TO"):
+              print("[SKIP] SMTP 설정이 없어 메일 발송을 건너뜁니다.")
+              raise SystemExit(0)
 
           today = dt.datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d")
           json_path = Path(f"docs/data/{today}.json")
@@ -62,7 +65,7 @@ jobs:
           msg["Subject"] = f"[Daily Brief] {today} 주요 브리핑"
           msg["From"] = os.environ["SMTP_USER"]
           msg["To"] = os.environ["MAIL_TO"]
-          msg.set_content(f"오늘 브리핑 보기: https://idofth-cyber.github.io/daily-brief/")
+          msg.set_content("오늘 브리핑 보기: https://idofth-cyber.github.io/daily-brief/")
           msg.add_alternative(body_html, subtype="html")
 
           port = int(os.environ.get("SMTP_PORT", "587"))
