@@ -3,94 +3,252 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daily Brief</title>
+  <title>부동산·인프라 데일리 브리프</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px; background: #f8fafc; color: #0f172a; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px; }
-    h1 { margin: 0; font-size: 22px; }
-    .controls { display: flex; align-items: center; gap: 8px; }
-    select, .btn { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 14px; color: #0f172a; text-decoration: none; cursor: pointer; }
-    .btn-admin { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
-    .m-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
-    .m-label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
-    .m-value { font-size: 17px; font-weight: 700; }
-    .m-change { font-size: 12px; margin-top: 2px; font-weight: 600; }
-    .up { color: #dc2626; } .down { color: #2563eb; } .flat { color: #64748b; }
-    section { margin-bottom: 26px; }
-    h2 { font-size: 16px; margin: 0 0 10px; padding-left: 10px; border-left: 4px solid #0f172a; display: flex; justify-content: space-between; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px 14px; margin-bottom: 8px; }
-    .meta { font-size: 12px; color: #64748b; margin-bottom: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
-    .badge { background: #e0f2fe; color: #0369a1; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .outlet { background: #f1f5f9; color: #334155; padding: 1px 6px; border-radius: 4px; }
-    a.title { font-size: 15px; font-weight: 600; color: #0f172a; text-decoration: none; }
-    a.title:hover { text-decoration: underline; color: #2563eb; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background: #f3f5f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: #111111;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(11, 46, 89, 0.08);
+    }
+    .header {
+      background: #0b2e59;
+      color: #ffffff;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .header-sub { font-size: 12px; opacity: 0.78; }
+    .header-title { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .header-meta { font-size: 13px; opacity: 0.88; margin-top: 8px; }
+    .toolbar { display: flex; gap: 8px; align-items: center; }
+    .toolbar select, .toolbar a {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar select option { color: #111; background: #fff; }
+    .chips {
+      padding: 18px 26px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid #dde3ea;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #333;
+      text-decoration: none;
+      background: #fff;
+    }
+    .chip b { color: #1a5fb4; margin-left: 3px; }
+    .content { padding: 0 26px 24px; }
+    .sec-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0b2e59;
+      border-left: 4px solid #1a5fb4;
+      padding-left: 9px;
+      margin: 24px 0 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .sec-count { font-size: 12px; font-weight: 400; color: #888; }
+    table.mkt {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    table.mkt th {
+      padding: 7px 6px;
+      font-size: 12px;
+      color: #555;
+      font-weight: 600;
+      border-bottom: 2px solid #0b2e59;
+      text-align: right;
+    }
+    table.mkt th:first-child, table.mkt td:first-child { text-align: left; }
+    table.mkt td {
+      padding: 7px 6px;
+      font-size: 13px;
+      border-bottom: 1px solid #eef1f4;
+      text-align: right;
+      color: #111;
+    }
+    .up { color: #d63031; font-weight: 600; }
+    .down { color: #1a5fb4; font-weight: 600; }
+    .flat { color: #888888; }
+    .mkt-note { font-size: 11px; color: #999; margin-top: 6px; }
+    .item {
+      padding: 9px 0;
+      border-bottom: 1px solid #eef1f4;
+    }
+    .item-line {
+      font-size: 15px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .item-num { color: #999; min-width: 18px; }
+    .item-title { color: #111; text-decoration: none; font-weight: 500; }
+    .item-title:hover { color: #1a5fb4; text-decoration: underline; }
+    .item-meta {
+      font-size: 12px;
+      color: #888;
+      margin-top: 3px;
+      padding-left: 24px;
+    }
+    .item-meta .dup { color: #1a5fb4; font-weight: 600; }
+    .footer {
+      padding: 18px 26px;
+      font-size: 11px;
+      color: #999;
+      border-top: 1px solid #eef1f4;
+      background: #fafbfc;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Daily Brief</h1>
-      <small id="status" style="color:#64748b;">불러오는 중...</small>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="header-sub">부동산 · 인프라 · 시장 리서치</div>
+        <div class="header-title">데일리 브리프</div>
+        <div class="header-meta" id="metaText">불러오는 중...</div>
+      </div>
+      <div class="toolbar">
+        <select id="dateSelect"></select>
+        <a href="admin.html">관리자 설정</a>
+      </div>
     </div>
-    <div class="controls">
-      <select id="dateSelect"></select>
-      <a class="btn btn-admin" href="admin.html">관리자 설정</a>
-    </div>
-  </header>
 
-  <div id="markets" class="markets"></div>
-  <main id="sections"></main>
+    <div class="chips" id="chipBar"></div>
+
+    <div class="content">
+      <div id="marketBlock"></div>
+      <div id="sectionsBlock"></div>
+    </div>
+
+    <div class="footer" id="footerText">
+      출처: Google News RSS · Naver Search API · Yahoo Finance / ECOS (선택)
+    </div>
+  </div>
 
   <script>
     const dateSelect = document.getElementById("dateSelect");
-    const marketsEl = document.getElementById("markets");
-    const sectionsEl = document.getElementById("sections");
-    const statusEl = document.getElementById("status");
+    const metaText = document.getElementById("metaText");
+    const chipBar = document.getElementById("chipBar");
+    const marketBlock = document.getElementById("marketBlock");
+    const sectionsBlock = document.getElementById("sectionsBlock");
+    const footerText = document.getElementById("footerText");
 
-    async function loadDates() {
-      const res = await fetch(`data/dates.json?t=${Date.now()}`);
-      const dates = await res.json();
-      dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
-      dateSelect.onchange = () => loadBrief(dateSelect.value);
-      loadBrief(dates[0]);
+    async function init() {
+      try {
+        const res = await fetch(`data/dates.json?t=${Date.now()}`);
+        const dates = await res.json();
+        dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
+        dateSelect.onchange = () => loadBrief(dateSelect.value);
+        loadBrief(dates[0]);
+      } catch (e) {
+        metaText.textContent = "아직 생성된 브리프 데이터가 없습니다.";
+        sectionsBlock.innerHTML = `<div class="item" style="color:#888;padding:24px 0;">Actions 탭에서 <b>Daily Brief Collector</b>를 실행하면 당일 브리프가 표시됩니다.</div>`;
+      }
+    }
+
+    function dirClass(dir) {
+      if (dir === "up") return "up";
+      if (dir === "down") return "down";
+      return "flat";
     }
 
     async function loadBrief(date) {
       const res = await fetch(`data/${date}.json?t=${Date.now()}`);
       const data = await res.json();
-
+      const sections = data.sections || [];
       const markets = data.markets || [];
-      marketsEl.innerHTML = markets.map(m => `
-        <div class="m-card">
-          <div class="m-label">${m.label}</div>
-          <div class="m-value">${m.value}</div>
-          <div class="m-change ${m.dir}">${m.change}</div>
-        </div>
+      const total = sections.reduce((acc, s) => acc + (s.items || []).length, 0);
+
+      metaText.textContent = `기준일 ${date} · 총 ${total}건`;
+      footerText.textContent = `출처: Google News RSS · Naver Search API · Yahoo Finance · 생성 ${data.updated_at || date}`;
+
+      // 키워드/카테고리 배지 바
+      chipBar.innerHTML = sections.map((s, idx) => `
+        <a class="chip" href="#sec-${idx}">${s.name}<b>${(s.items || []).length}</b></a>
       `).join("");
 
-      const sections = data.sections || [];
-      const total = sections.reduce((acc, s) => acc + (s.items || []).length, 0);
-      statusEl.textContent = `${date} · 업데이트: ${data.updated_at || ""} · 총 ${total}건`;
+      // 주요 금리·증시·환율 4열 테이블
+      if (markets.length) {
+        marketBlock.innerHTML = `
+          <div class="sec-title">주요 금융지표 현황 <span class="sec-count">(${date} 기준)</span></div>
+          <table class="mkt">
+            <thead>
+              <tr>
+                <th>주요 지표</th>
+                <th>수치/종가</th>
+                <th>전일 대비</th>
+                <th>비고/등락률</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${markets.map(m => `
+                <tr>
+                  <td>${m.label}</td>
+                  <td><b>${m.value}</b></td>
+                  <td class="${dirClass(m.dir)}">${m.change_abs || m.change || "-"}</td>
+                  <td class="${dirClass(m.dir)}">${m.change_pct || "-"}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <div class="mkt-note">기준일 이전 가장 최근 종가 기준. 상승(▲)·하락(▼)·보합 표시.</div>
+        `;
+      } else {
+        marketBlock.innerHTML = "";
+      }
 
-      sectionsEl.innerHTML = sections.map(s => `
-        <section>
-          <h2><span>${s.name}</span><small style="color:#64748b;font-weight:400;">${s.items.length}건</small></h2>
-          ${s.items.map(it => `
-            <div class="card">
-              <div class="meta">
-                <span class="badge">${it.source}</span>
-                ${it.outlet ? `<span class="outlet">${it.outlet}</span>` : ""}
-                <span class="outlet">${it.keyword}</span>
+      // 주제별 스크랩 리스트
+      sectionsBlock.innerHTML = sections.map((s, idx) => `
+        <div id="sec-${idx}">
+          <div class="sec-title">${s.name} <span class="sec-count">${(s.items || []).length}건</span></div>
+          ${(s.items || []).map((it, i) => `
+            <div class="item">
+              <div class="item-line">
+                <span class="item-num">${i + 1}.</span>
+                <a class="item-title" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
               </div>
-              <a class="title" href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
+              <div class="item-meta">
+                ${it.outlet ? `${it.outlet} · ` : `${it.source} · `}${it.date || ""}${it.dup_count > 1 ? ` · <span class="dup">${it.dup_count}건 언론 보도</span>` : ""}
+              </div>
             </div>
-          `).join("") || `<div class="card" style="color:#64748b;">수집된 기사 없음</div>`}
-        </section>
+          `).join("") || `<div class="item" style="color:#888;">수집된 기사 없음</div>`}
+        </div>
       `).join("");
     }
 
-    loadDates();
+    init();
   </script>
 </body>
 </html>
