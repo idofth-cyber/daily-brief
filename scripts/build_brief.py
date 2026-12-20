@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_config() -> dict:
-    cfg_path = ROOT / "config" / "queries.json"
-    with cfg_path.open("r", encoding="utf-8") as f:
+    with (ROOT / "config" / "queries.json").open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -24,20 +23,58 @@ def clean_text(text: str) -> str:
     return html.unescape(text).strip()
 
 
-def fetch_naver_news(keyword: str, limit: int) -> list[dict]:
-    client_id = os.getenv("NAVER_CLIENT_ID", "").strip()
-    client_secret = os.getenv("NAVER_CLIENT_SECRET", "").strip()
-    if not client_id or not client_secret:
+def extract_outlet(title: str) -> tuple[str, str]:
+    """Google RSS 제목 끝의 ' - 언론사' 형태를 분리합니다."""
+    m = re.match(r"^(.*)\s+-\s+([^-]+)$", title.strip())
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return title.strip(), ""
+
+
+def fetch_market_indicator(ind: dict) -> dict:
+    symbol = urllib.parse.quote(ind["symbol"])
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=5d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        result = data["chart"]["result"][0]
+        closes = [c for c in result["indicators"]["quote"][0]["close"] if c is not None]
+        if len(closes) >= 2:
+            prev, curr = closes[-2], closes[-1]
+        elif closes:
+            prev = curr = closes[-1]
+        else:
+            return {"label": ind["label"], "value": "-", "change": "-", "dir": "flat"}
+
+        mult = float(ind.get("multiplier", 1))
+        curr_v = curr * mult
+        prev_v = prev * mult
+        diff = curr_v - prev_v
+        pct = (diff / prev_v * 100) if prev_v else 0.0
+        direction = "up" if diff > 0 else ("down" if diff < 0 else "flat")
+        unit = ind.get("unit", "")
+        return {
+            "label": ind["label"],
+            "value": f"{curr_v:,.2f}{unit}",
+            "change": f"{diff:+,.2f} ({pct:+.2f}%)",
+            "dir": direction,
+        }
+    except Exception as exc:
+        print(f"[WARN] Market fetch failed ({ind['symbol']}): {exc}")
+        return {"label": ind["label"], "value": "-", "change": "-", "dir": "flat"}
+
+
+def fetch_naver_news(keyword: str, category: str, limit: int) -> list[dict]:
+    cid = os.getenv("NAVER_CLIENT_ID", "").strip()
+    csec = os.getenv("NAVER_CLIENT_SECRET", "").strip()
+    if not cid or not csec:
         return []
 
-    query = urllib.parse.quote(keyword)
-    url = f"https://openapi.naver.com/v1/search/news.json?query={query}&display={limit}&sort=date"
+    q = urllib.parse.quote(keyword)
+    url = f"https://openapi.naver.com/v1/search/news.json?query={q}&display={limit}&sort=date"
     req = urllib.request.Request(
-        url,
-        headers={
-            "X-Naver-Client-Id": client_id,
-            "X-Naver-Client-Secret": client_secret,
-        },
+        url, headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": csec}
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -50,101 +87,113 @@ def fetch_naver_news(keyword: str, limit: int) -> list[dict]:
     for row in data.get("items", []):
         title = clean_text(row.get("title", ""))
         link = row.get("originallink") or row.get("link") or "#"
-        pub_date = row.get("pubDate", "")
         if title:
             items.append({
                 "source": "Naver",
+                "outlet": "",
+                "category": category,
                 "keyword": keyword,
                 "title": title,
                 "link": link,
-                "date": pub_date,
+                "date": row.get("pubDate", ""),
             })
     return items
 
 
-def fetch_google_rss(keyword: str, limit: int) -> list[dict]:
-    query = urllib.parse.quote(f"{keyword} when:1d")
-    url = f"https://news.google.com/rss/search?q={query}&hl=ko&gl=KR&ceid=KR:ko"
+def fetch_google_rss(keyword: str, category: str, limit: int) -> list[dict]:
+    q = urllib.parse.quote(f"{keyword} when:1d")
+    url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            xml_bytes = resp.read()
-        root = ET.fromstring(xml_bytes)
+            root = ET.fromstring(resp.read())
     except Exception as exc:
         print(f"[WARN] Google RSS failed ({keyword}): {exc}")
         return []
 
     items = []
     for node in root.findall(".//item")[:limit]:
-        title = clean_text(node.findtext("title", ""))
+        raw_title = clean_text(node.findtext("title", ""))
+        title, outlet = extract_outlet(raw_title)
         link = (node.findtext("link") or "#").strip()
-        pub_date = (node.findtext("pubDate") or "").strip()
         if title:
             items.append({
                 "source": "GoogleRSS",
+                "outlet": outlet,
+                "category": category,
                 "keyword": keyword,
                 "title": title,
                 "link": link,
-                "date": pub_date,
+                "date": (node.findtext("pubDate") or "").strip(),
             })
     return items
 
 
 def normalize_title(title: str) -> str:
-    # 언론사 꼬리표/특수문자 제거 후 중복 비교
-    base = re.sub(r"\s*[-–|]\s*[^-–|]+$", "", title)
-    return re.sub(r"[^0-9a-zA-Z가-힣]", "", base).lower()
+    return re.sub(r"[^0-9a-zA-Z가-힣]", "", title).lower()
 
 
 def main() -> None:
     cfg = load_config()
-    keywords = [k.strip() for k in cfg.get("keywords", []) if k.strip()]
     boost_words = [w.strip().lower() for w in cfg.get("boost_words", []) if w.strip()]
     exclude_words = [w.strip().lower() for w in cfg.get("exclude_words", []) if w.strip()]
+    whitelist = [w.strip().lower() for w in cfg.get("whitelist_outlets", []) if w.strip()]
     limit = int(cfg.get("limit_per_keyword", 3))
 
-    raw_items = []
-    for kw in keywords:
-        raw_items.extend(fetch_naver_news(kw, limit))
-        raw_items.extend(fetch_google_rss(kw, limit))
+    # 1. 금융 지표 수집
+    markets = [fetch_market_indicator(ind) for ind in cfg.get("market_indicators", [])]
 
+    # 2. 카테고리별 뉴스 수집
     seen = set()
-    scored = []
-    for item in raw_items:
-        title_low = item["title"].lower()
-        if any(ex in title_low for ex in exclude_words):
-            continue
+    sections = []
+    for cat in cfg.get("categories", []):
+        cat_name = cat.get("name", "기타")
+        raw_items = []
+        for kw in cat.get("keywords", []):
+            raw_items.extend(fetch_naver_news(kw, cat_name, limit))
+            raw_items.extend(fetch_google_rss(kw, cat_name, limit))
 
-        norm = normalize_title(item["title"])
-        if not norm or norm in seen:
-            continue
-        seen.add(norm)
+        scored = []
+        for item in raw_items:
+            t_low = item["title"].lower()
+            if any(ex in t_low for ex in exclude_words):
+                continue
+            if whitelist and item["outlet"]:
+                if not any(w in item["outlet"].lower() for w in whitelist):
+                    continue
+            norm = normalize_title(item["title"])
+            if not norm or norm in seen:
+                continue
+            seen.add(norm)
+            score = sum(1 for bw in boost_words if bw in t_low)
+            scored.append((score, item))
 
-        score = sum(1 for bw in boost_words if bw in title_low)
-        scored.append((score, item))
-
-    scored.sort(key=lambda x: x[0], reverse=True)
-    final_items = [item for _, item in scored]
+        scored.sort(key=lambda x: x[0], reverse=True)
+        sections.append({"name": cat_name, "items": [it for _, it in scored]})
 
     today = dt.datetime.now(KST).strftime("%Y-%m-%d")
+    payload = {
+        "date": today,
+        "updated_at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "markets": markets,
+        "sections": sections,
+    }
+
     data_dir = ROOT / "docs" / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
-
-    today_path = data_dir / f"{today}.json"
-    today_path.write_text(json.dumps(final_items, ensure_ascii=False, indent=2), encoding="utf-8")
+    (data_dir / f"{today}.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     dates_path = data_dir / "dates.json"
-    if dates_path.exists():
-        dates = json.loads(dates_path.read_text(encoding="utf-8"))
-    else:
-        dates = []
-
+    dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.exists() else []
     if today not in dates:
         dates.append(today)
-    dates = sorted(set(dates), reverse=True)  # 항상 최신 날짜가 0번
+    dates = sorted(set(dates), reverse=True)
     dates_path.write_text(json.dumps(dates, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"[OK] Saved {len(final_items)} items to {today_path}")
+    total = sum(len(s["items"]) for s in sections)
+    print(f"[OK] Saved {total} items across {len(sections)} sections + {len(markets)} market indicators.")
 
 
 if __name__ == "__main__":
