@@ -1,55 +1,79 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-20 14:22 KST",
+  "updated_at": "2026-12-20 17:29 KST",
   "markets": [
     {
       "label": "원/달러 환율",
       "value": "1,347.00원",
-      "change": "+8.20 (+0.61%)",
+      "change_abs": "▲ 8.20",
+      "change_pct": "+0.61%",
       "dir": "up"
     },
     {
-      "label": "원/엔 환율(100엔)",
-      "value": "829.05원",
-      "change": "-5.34 (-0.64%)",
-      "dir": "down"
+      "label": "국고채 3년",
+      "value": "3.549%",
+      "change_abs": "보도참고",
+      "change_pct": "-",
+      "dir": "flat"
     },
     {
-      "label": "미국 10년물 국채",
-      "value": "4.98%",
-      "change": "+0.01 (+0.16%)",
-      "dir": "up"
+      "label": "국고채 10년",
+      "value": "3.5%",
+      "change_abs": "보도참고",
+      "change_pct": "-",
+      "dir": "flat"
+    },
+    {
+      "label": "CD 91일",
+      "value": "-",
+      "change_abs": "-",
+      "change_pct": "-",
+      "dir": "flat"
     },
     {
       "label": "코스피",
       "value": "5,150.48pt",
-      "change": "-3.18 (-0.06%)",
+      "change_abs": "▼ 3.18",
+      "change_pct": "-0.06%",
       "dir": "down"
     },
     {
-      "label": "WTI 유가",
-      "value": "80.69$",
-      "change": "-0.82 (-1.01%)",
-      "dir": "down"
+      "label": "코스닥",
+      "value": "746.92pt",
+      "change_abs": "▲ 3.46",
+      "change_pct": "+0.47%",
+      "dir": "up"
+    },
+    {
+      "label": "나스닥",
+      "value": "24,888.18pt",
+      "change_abs": "▲ 468.00",
+      "change_pct": "+1.92%",
+      "dir": "up"
+    },
+    {
+      "label": "다우",
+      "value": "49,574.63pt",
+      "change_abs": "▲ 600.84",
+      "change_pct": "+1.23%",
+      "dir": "up"
     }
   ],
   "sections": [
     {
-      "name": "부동산·PF·건설",
+      "name": "전체 스크랩",
       "items": [
         {
           "source": "GoogleRSS",
-          "outlet": "웹이코노미",
-          "category": "부동산·PF·건설",
-          "keyword": "HF",
-          "title": "한국주택금융공사·신용보증기금, 지역 인재 육성·중소기업 성장 지원",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Eclh4RXJBcHo5dW1GMTVZQUtQSDByQ2NrR2ZIaDVnbl9CcW5VaW1XZ2JVcERCZi1keUNmaFhCY2pMdmhuek9ycUtuZHNSVXdzLXJZUHVZOXM2Q01ycFZQQ0xva19lMnE1VFQwZHc2WUhmZw?oc=5",
-          "date": "Sat, 19 Dec 2026 07:46:54 GMT"
+          "outlet": "영남신문",
+          "keyword": "HUG",
+          "title": "주택도시보증공사(HUG), 8개 대학과 도시재생 전문인력 양성 업무협약 체결",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBGUVZZWjZpMU5KY2E0aWhPdUEzZktIRGxULUdnSUh6blVVY1BFRlpzcUhUZXB5SjRvcU1YWllxZW9UaUZrZTBDcC1yUC04Z3JBRFVWZmR2NldIWG1UeWg5clBQUFBkZTB6VWNyZmVR?oc=5",
+          "date": "Sun, 20 Dec 2026 06:55:50 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "매일일보",
-          "category": "부동산·PF·건설",
           "keyword": "부동산PF",
           "title": "새해부터 전 증권사 ‘신(新)유동성 규제’ 시행…중소형사 조달·PF 영업 비상",
           "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96clE2UklidlVSTEdLeUt5M1hLQ29ZLVlhOEhfbkEzSkFNZGJ3ME1YcmRmUE9fWlR1M21tTV9zX0lXazJYTmQ3amJ0dXRrUVJNek1NWjctXzdWVUJvRFVnLTgxQUo?oc=5",
@@ -57,8 +81,15 @@
         },
         {
           "source": "GoogleRSS",
+          "outlet": "Naver Blog",
+          "keyword": "부동산PF",
+          "title": "금감원, 디지털금융보안국·포용금융실 신설…민생특사경 출범 준비 TF도 설치 : 네이버 블로그",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaDV1VTUwOFEwNDM3WFZVdjdKbkRfT0p2RHVLWS1aNmc0YTFrQ1RwRjJaYUZqVElCUEdQYXdoRVVOV1BoZllkaXU1bG1XU2hmd2NCSUtKQURNOU12X1F5alBpVXY1NFQxZUV4ODVmNlBuMGhKcXZrUlhnTEFZYThqU2RvaU53X2J3OEg5aTRsWQ?oc=5",
+          "date": "Sat, 19 Dec 2026 14:21:16 GMT"
+        },
+        {
+          "source": "GoogleRSS",
           "outlet": "법치뉴스",
-          "category": "부동산·PF·건설",
           "keyword": "신탁사",
           "title": "“신탁사에 상가 임대보증금 반환 요구…신의칙 위반 아냐”",
           "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5kNzlHejJibkZrdDNlRHZsdmFFMV9qcDF1OG03YXdjTEVhTHVoZGJaemV0Ny1pZUJ5REpHb3V2ZkhIS3gzQ1BQSFpxQlAzSzVGNDI5dVIwdzBuZ2o0cmo4WTF0UDTSAWhBVV95cUxOYmpOUXdYYzNYekFpcUE4RVJUeTFaX0pKeE9BZ1IwNDlEUmZ4X29MR0cySFBPUnJTT0pOVEQzTkgtNjZ6NzJ3RE9zekEwR0xVUHRRS3BkSng2QWJ4MDNFSGhfWnktOVlTdg?oc=5",
@@ -66,8 +97,15 @@
         },
         {
           "source": "GoogleRSS",
+          "outlet": "브런치",
+          "keyword": "리츠",
+          "title": "프로젝트 리츠, PF 대안되나…개발 패러다임 바꿀까",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ORVh2Ny1OYkRmVWNSaHVyNUVnTEY1VmY1eXplT3BmRXctdlJVWGc1WGNRY1dicHN0OHdwWm1fMEFHeV9FNEs1ODlDb3l5M2RYQ0E?oc=5",
+          "date": "Sat, 19 Dec 2026 23:23:35 GMT"
+        },
+        {
+          "source": "GoogleRSS",
           "outlet": "인더스트리뉴스",
-          "category": "부동산·PF·건설",
           "keyword": "HUG",
           "title": "HUG, 보증금 걱정 없는 임대차 시대 연다…안심신탁 첫 결실",
           "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5uZEhoNlRNTzNvMzk5eWdNbEVrVDUxOHJhX3hnaF93MVJET0lwY082ZHBsdlpfQWYyU3ZIVGZpWHRsbDFPeHhTSzFDVlpCTkxYa01lTktYT1lHbnFoRFNKZ09IcU56bFRBT2dSZGUtUkFPZw?oc=5",
@@ -76,7 +114,6 @@
         {
           "source": "GoogleRSS",
           "outlet": "영남신문",
-          "category": "부동산·PF·건설",
           "keyword": "HF",
           "title": "주택금융공사, 부산지역 아동의 꿈과 성장을 지원합니다",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4tem5sMWVXUk15cTc0amkxQXpyRWwtVWw3Z3Z2cG5JVWxMZHh1ckctelVLcF9QdGpYMUk3UzgxUEpTeGxKbnQwdmlSeHotcWhVYmZKTHN6ZFFHZnpmWWVkQWxtNElIWm5Wdi1xWndn?oc=5",
@@ -84,8 +121,31 @@
         },
         {
           "source": "GoogleRSS",
+          "outlet": "한겨레",
+          "keyword": "하나금융",
+          "title": "한은 꼭 서울에 있어야 하나…금융중심지론 vs 균형발전론 ‘팽팽’",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1EX0VtZ0poWGZBR2N6b2U2N0JsNVdNNzN3UFYtM1hDWTVjT0kxWkZ6Tmw4Z3VpbS1jX1pxQUFFendSZWVKT2swcEZyWXlvVm1fUjliM3d3VXpGU0RJQk9SSm9fOERQZ0hpaUlBdnViSWlaQQ?oc=5",
+          "date": "Sun, 20 Dec 2026 07:22:00 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "파이낸셜뉴스",
+          "keyword": "하나금융",
+          "title": "\"신입부터 퇴직 직원까지 한마음\"...하나금융, 행복상자 제작",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uVTZiWnRLUXlTM19qMFdGa1hJSG1JTDVsTU8xZWdhdm1KMFd2R0tDM1QxTDd4X2R2Q0J5QnpGaUdyWWlVOFFDRFhPRVVUYW9qZHFza2NKMlFtZw?oc=5",
+          "date": "Sun, 20 Dec 2026 06:36:32 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "연합뉴스TV",
+          "keyword": "하나금융",
+          "title": "하나금융, 취약계층 아동에 크리스마스 행복상자 전달",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9iNWZmaDkxR1ZsdEVELWRPaERZWEJNdHoyakpKMndaRDV4SXNJWVhCVHQ0WkpuWDR1bnVIRS1aZGJvdFhIT1loWk1ESjRUX3V0THB3NGJGTml4ZWV1UFZBVmlIZHhNZUU?oc=5",
+          "date": "Sat, 19 Dec 2026 23:41:00 GMT"
+        },
+        {
+          "source": "GoogleRSS",
           "outlet": "로톡",
-          "category": "부동산·PF·건설",
           "keyword": "부동산PF",
           "title": "285억 위약벌 약속, 법원은 70%만 인정했다",
           "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0tMC1wVXhMRkhEaXBuRVYtTlhtZzFpUElpSmJ2REFGX1F1SFU2c3BrZ2Y5TGRVYVprNFdDRDRmSUx1STFyZzBGYm5OREh3a2xfZ1l6MTZ3?oc=5",
@@ -93,53 +153,47 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "뉴스티앤티",
-          "category": "부동산·PF·건설",
-          "keyword": "부동산PF",
-          "title": "강준현 의원, 세종시 축 국가도로망 확충사업 신규 반영",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1CbVB5eTJ3Y2FWaFliZW5IR1lKVkVVcjEtUzc4UTBWWVBwbWNzcW0za2VJZEZzYTFTM1hUeXRwZmNYWWhaZGY4RURNWU1pMWpUeUpGeFZPZDhjdU1aQzhqTU5venR1bDJFSnc?oc=5",
-          "date": "Sat, 19 Dec 2026 07:30:00 GMT"
+          "outlet": "로톡",
+          "keyword": "시행사",
+          "title": "분양계약 해제 시행사 미이행, 공시송달로 분양대금 반환 판결 받는 순서",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzb1ZkSTk0dVl2OWg0S1NQa1ZnRWVscjBEa25aWnEtSjQ4cG1QX25LWUs2NFU5aWRCQl9qYzlMZWcxNi0yRGh3bGlEZ0JOeTQ?oc=5",
+          "date": "Sun, 20 Dec 2026 06:40:33 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "전자신문",
-          "category": "부동산·PF·건설",
           "keyword": "시행사",
-          "title": "인허가도 안 받고 '마감임박'…민간임대아파트 시행사 4곳 제재",
-          "link": "https://news.google.com/rss/articles/CBMisgZBVV95cUxPVXZqRzdxSmZGc2c2ZUJJZ3NiLTNqMTJiNThJYmNyeXFTNERlTmlINlJYUkU0YmR0LUZIR2NxQnRVTG9ZU0pRQ1R6U0hIX3htT2V1NEg0clp3Y0N5RE5NRmNTU0tvRlRZQUltWjE1U191TVpRQ0M1REdhaVEzbFJSX0haT3dqZ0ExWTRwUVVmNzdOTWN0Q0pQc21CUk44UFo3YXBwMDIxa0ZTc0NEOTV0YWpzQUJpUl9WUU1WOGtlS3dQcHFYWUdGeXdsd3U3ZjB3Z0hmQzM3SW9jRkEweWM2T3UyaWRtMjRjTzNmeHNidUx4di1xYXFDQ3QtMHMtaHkzSmRmenA1SjVIcFNlejhscGREWHU1aE4yV2hoR3BIT1QtQ3AwTzd0QXBmdjV0YWZhNEw4S0pDa2FXdVlJcFB5eFZHMmt6WWpiYlRUbjlSamlzcWZIOXU0R0tNejVvcjV5bk9BVE1BLXM3ZTNpMW83TXRoSVozcEhLcVY2MW5kV1FNZG42cDNzTEFrY2VDM1JkM1FJYmVQRGJPZzV3ZjlHeVBQdGRGMVRUWDRiM1dxWnhDdVo1UzZoUi00QktxdDVaREhoNFRZcnR5Vy1mal8yT1RNMm1FcVhyS3J2QXN6U0pKdGpZYzdTdUNwUkRnckN3X2k3dGN1NjNGZVpQbDVuQ3g3cld0eWF1RVR2MW1xODIxYk5VTDFmUWhqU2tOWmRzd2pSN2c0d3Y2bE0wbXRMTUNjck5FRFY0Q3F1bk1zV1ZJZGN1cjRqTS1ab1U5ZE5JUlpZQktEOFE3Y21DMkdJNy1iaGRaczNqeGZFa2p6amhwSERGVWliUloxd0d2aXVTTmZTLW9Kc2ROdUFaNF94RXJvNnhyQzNJdU40clNldU54VU92RlhXaUlhS1N5M3RjS21oRDBhQW9kbnEteDJaQm9paUo0RXVhTzJ4SDZzaWl4RHUwRmdzMFN5MzI1S2JRUExhendTYlBNVTZEaEpVN2hVV3gwN3V1dkR3enRrWEJIYjRVOUR0a2Y5S25valBta1hDOHc4RUxvRXRFeXZ2LWU4WmVxNGUzaDJ0V015UjdZQQ?oc=5",
-          "date": "Sat, 19 Dec 2026 07:30:56 GMT"
+          "title": "예보, 캄코시티 자산 매각 계약…14년 만에 2132억원 회수",
+          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQQ1JjcG5DblpsajBtenNoRVJhUlJEZVFSdzUydnFiYTJkUXZHZkUtNVVkOVk2d3lQQ1Y5ZHl0RGtHRndYcGN5d3p1QTMydw?oc=5",
+          "date": "Sun, 20 Dec 2026 03:29:06 GMT"
         },
         {
           "source": "GoogleRSS",
-          "outlet": "저스트 이코노믹스",
-          "category": "부동산·PF·건설",
+          "outlet": "한국보험신문",
           "keyword": "시행사",
-          "title": "[WHO뉴스] \"부동산 먹튀 아니다\" 홈플러스 인수 선언한 신철승 더와이즈 회장은?",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAwNWRmUW1LNGRnQk5NbXVIMkJSNTg3bTlkWVNJRTlrTndyZTNaSy1oVVZuTnpfaG1NQzRqWVpFVFFiSkhYMlA4dG5UY0RVSWVUbDBRM0cwUnBobXBuMTNN?oc=5",
-          "date": "Sat, 19 Dec 2026 20:44:00 GMT"
+          "title": "예금보험공사, 캄코시티 자산 매각… 14년 만에 2132억원 회수",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ZYnAtSlJOTHVQVmVTYkwxY0k0bXlxeDZhRkxFckM1SVhyYWtYYVJfTjJSb2RtcmZOS1RGSjJmT2JULXhXYzNNd3ZYZkxKbFpuTG9kVkU5MWd6cEZ3UHBkcnZhWHRSLWFTa09B0gFvQVVfeXFMTjFfVHQwQ3BhRnBpeXNSNmNTa0dQVmRsRldpaVQ3bEZIYzNYRWh6SFQ5T3V2ejBPeE1rTzNXYmQwWW9wNkJWenRTU1ZOZjZidklFMWxTc3M0a2ZmSEdSQWhVSjA2Rm0yc2I0dllZRXJF?oc=5",
+          "date": "Sun, 20 Dec 2026 02:38:56 GMT"
         },
         {
           "source": "GoogleRSS",
-          "outlet": "SeattleN",
-          "category": "부동산·PF·건설",
-          "keyword": "시행사",
-          "title": "서울 3.3㎡당 분양가 6253만원 '고공행진'…전국 평균 3배 > 뉴스포커스",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tUTZBS0hWbnZoSmwwUm1RdHlmQVE0dWZ3eU43MUs3V2JYUVZ0TGlVUXlNWUN5aHJDbm9mS0ltTENIMTVCNVJyUEpxbkg?oc=5",
-          "date": "Sat, 19 Dec 2026 06:15:43 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "더구루",
-          "category": "부동산·PF·건설",
+          "outlet": "토목신문",
           "keyword": "시공사",
-          "title": "진주·삼부·광장 등 여의도 재건축 아파트 속도...현대건설·GS건설 관심",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TRGxZczlOcC0tQ28wMTE0Y0hEempYNElmWWl6cGJ4WjAyS0xPdFNPMnpONlp6RGxzbkJaT3ZjdXFlN2o5bUd1OWoxZS1SVTFxRWJmaEpMT3hxcjZabl9TVnp3bw?oc=5",
-          "date": "Sat, 19 Dec 2026 15:00:07 GMT"
+          "title": "LH, 1,762억원 규모 세종 스마트 국가산단 1공구 시공사 선정 나서",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xV2xGdVFrLUR2NFZlZnRvRVN1eU1kUDFvVVN5M0g4VmRhek9uZXRPNTZwME5OTnpnS0FSSUh3azQtamZpRHhoY1hxbGl4Ym9xWlo2XzVrb2RVMi1pQnZvbDFiV3RKNzZlSEE?oc=5",
+          "date": "Sun, 20 Dec 2026 06:26:07 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "디벨로퍼뉴스",
+          "keyword": "시공사",
+          "title": "GTX금정역 역세권1구역, 대우건설 시공사 선정…협력업체 라인업도 ‘완성’",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA3ZDB4Q2pGLXJhRXNrV0FoS0l3dnBGSWJDbF8tNjNyVTE4aFhGLWFKM1NGbnBYT3lBNUNJZi10Z2l1Z0Q5Y3BXM3JVVHI5a1JZbXZvY0FpQm1WdklKaEJuVUw2RXFSYTAz?oc=5",
+          "date": "Sun, 20 Dec 2026 05:55:43 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "땅집고",
-          "category": "부동산·PF·건설",
           "keyword": "시공사",
           "title": "입주 3개월 앞두고 공사 중단…\"대출금부터 갚아\" 45층 아파트의 악몽",
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE44UWEtYUNmVlk3TUpwRUFYOU9DUG84OExSSExoTTBMOVFnb3JUNHM5Nl9ja1pyLUZWSEJQdThrUmhCR21YSDZPM01JUmhJdWdfMXp3MVdpeTRxS2pFdDN5QVJfaTUwY25pUzNyc1pZRF9XemtXSWl3TlVsTmhtWlHSAXNBVV95cUxQV2ZBUGZ0Z3NzM051YS1naDlyTC1IRWxvZm5QRUpHei15bEdDdzVDMlFoSkFSNUlHZmFMNWVRTHBQcERYNFdvVnZKTnl3akdycTZmZFRSa0czdkdPeGUwNDN6V3JweFQtWWpVczg2Q3BsbGZN?oc=5",
@@ -147,17 +201,7 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "뉴스프리존",
-          "category": "부동산·PF·건설",
-          "keyword": "시공사",
-          "title": "실트론 인수·체코 원전 재편···두산, ‘수주·공급망’ 새 판 열린다",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB3TU1TVkRvcGRCd2taQ05yU3RYLVNWaE9uTk5mek40TkRMUExzcFFScjhwVGxjUDgzV2JkTWcyNmNqVVF3T1MzcnNBV3JUbzJYQy10b3VTaThsMUUwc2VEaEpFU3k1dkNPZWNyZV9rdU9PSlHSAXdBVV95cUxPSF9FZ0VpRE9FSUtpbk1JY2s2Y3hEdC1YY05hRmJCei14TUZ2X2NuRDJvUW9VVlB6X296bHl2Q0dFeDBwd05LNENnLUtEbncxVXN1cVpNMWpzeDN0RzZQOV8xSnh4X08wZk56OWltM2dLNTlYTjJITQ?oc=5",
-          "date": "Sun, 20 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
           "outlet": "조선일보",
-          "category": "부동산·PF·건설",
           "keyword": "자산운용사",
           "title": "연금 4% 수익률, 어떻게 만들까… 6개 운용사의 실전 처방",
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQc2F3bXNTMVNrSFNuX2RFaGpIVGc0ck9BLWlyT2p1MlFicTZQczVOTmROUkwzaXRMNTBFZ2Zsbk50a0xiWFg0d1R0dXdiLUkxMmFRRWJwX1UtNlVKTm1GWFVmaHZidmxJakZhajRRNDBwSFZCa0x0TUFjWXpjM2hFWE5KX0VVSXpwNGhFMEFn?oc=5",
@@ -166,7 +210,6 @@
         {
           "source": "GoogleRSS",
           "outlet": "이데일리",
-          "category": "부동산·PF·건설",
           "keyword": "자산운용사",
           "title": "“반도체·AI 옥석 가리고 현금 챙겨라”…국내외 운용사가 꼽은 2027년 투자 공식",
           "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeFRseFhCMUlidUZXX1NLdEVfVHBGbFpNTmxFbm1kdi1rbGRSMFZFWWt6REFERzdPemt0SlVxSHZBYVB6MWxUSVF0c3h4YUlGclRlQWhzZ3pfVUNaSUNfTmRJSVhOVW1xeVVlb1F6WFJaQWNEV3IyVjBoUlJFVmN0VA?oc=5",
@@ -174,26 +217,23 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "머니투데이",
-          "category": "부동산·PF·건설",
+          "outlet": "제민일보",
           "keyword": "자산운용사",
-          "title": "VIP자산운용, 대원산업 회계장부 들여다본다…법원 가처분 일부 인용",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9BdWFVQ0FMcUtQRGcybkttYTc4RERydHBQenlmbWlBa3RVa2dEZUpfeWpfZ1JtLU4xcTdLX2lZeU9Jb3JBbFl5S05LNlNmcHlwT1dEWDN4LTVaOVJSUjdOeVFyQzhjMGp20gFuQVVfeXFMTk1WdGtjTlVHSU1WSFVzZWFXNlpOVXBoa2FtaFJjOHprZ1JNRENXTmNNbW04bkMzYkVkTXdVaWV3WVZyRlNuZXQtWjlNNDVtSkpueGt2MEk5MVYwQlNNdXZJZExSdnVzbTF1c2tjdkE?oc=5",
-          "date": "Sun, 20 Dec 2026 00:34:14 GMT"
+          "title": "블랙록 비트코인 ETF 공매도 5,130만 주 돌파…한 달 새 123% 급증",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBSMk1aalY0SExYOW1mSlNHS0dxcTA4QVdJREpjbHFjbXdydUJzRHBWQkRNbjVZenhkNk1HWFkybTNRTE9FTHZ6U21HOGtBcFNTNFZiZGo0aWswM0l6RVlWbl84a1dQZXc?oc=5",
+          "date": "Sun, 20 Dec 2026 07:39:20 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "로톡",
-          "category": "부동산·PF·건설",
           "keyword": "신탁사",
-          "title": "주월장산 지역주택조합 계약취소·분담금 반환 승소와 집행까지 김변",
-          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE52QjRldG90ZkhuSlRSaWxUekU5TzczWUlUQzBqQjU3ZE1BeGs4TmpGeWZrY0xiMW9ONS1KckFPOHF2eVIyblFVX01FZGhJWHc?oc=5",
-          "date": "Sat, 19 Dec 2026 11:44:55 GMT"
+          "title": "일산역 더넥스트 민간임대 계약취소·분담금 반환 승소와 집행까지!",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1qTVhOOGRrbm9faS0tdmxfek9UMnF5V1dxY05xWHBzTlJPQWpUcm5YbkxvbHNubjhPWkZQNEFiUFpZMUw4WjBwb0FjeWZSNmM?oc=5",
+          "date": "Sat, 19 Dec 2026 11:45:10 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "딜북뉴스",
-          "category": "부동산·PF·건설",
           "keyword": "리츠",
           "title": "우선주 쇼핑 나선 신한글로벌액티브리츠, 케이트윈타워 투자",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUEhBbGN2cFBLNXRyaEdVVFBNVjJvS2dpeklZX3JWOUxseWhXUS1XUWNEQmlpZm9KYXRDQ1hiZmo2WDNZVlEycm9RTE45MjZsc2NMLVg1eDRuNkxYS3d3M3E0dXZ4ZnZQakRpMmZuX0gwd3RsNFVvYXMwMlc0TGxfUVdYMFpCdkZ5ZWlzUmtZb2NuenpiTEp6RmZUcWo1WmF6UEE?oc=5",
@@ -201,62 +241,39 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "BBS불교방송",
-          "category": "부동산·PF·건설",
+          "outlet": "아시아투데이",
           "keyword": "리츠",
-          "title": "제물포역 도심복합사업, 주택 건설 첫 착공…3천497호 공급",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBtUXdDLWcwNV9ENlVuYU51TTFPQmF1Z2FyWGdaX0J5WXQyTlhxR192MkZXUTJNMjN6LTZOc09BdmVTc2h0bnVEWDhsdkR1YXNpYmdSWWlwQ29CN08zN1Y4clZLanV0dWRLQ2hN?oc=5",
-          "date": "Sun, 20 Dec 2026 02:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "아시아경제",
-          "category": "부동산·PF·건설",
-          "keyword": "리츠",
-          "title": "60년간 포장지에 '가짜 파이' 요리법 써붙인 이 과자…왜? [맛있는 이야기]",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBoZTFybXJib2dqRGtEZEtzU0VYOEZtWWlnSHZBQWJNNUppUFdKYkt1bkdvM0xFc2tCZzN4WGpRang1RTVJUTVoY3ZVZHBWalFlZnBwekNJWGd2MkxJcjl2RQ?oc=5",
-          "date": "Sat, 19 Dec 2026 22:54:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "매일일보",
-          "category": "부동산·PF·건설",
-          "keyword": "정비사업",
-          "title": "[정비사업탐방] 노량진뉴타운 최대어 ‘1구역’ 이주 막바지…49층·3103가구 재개발 시동",
-          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB6YkM0ZzlDb1NIQm41TnRqTm5qSFl1WG83V3NZalpCOVhfMXl4ZE50b2R0S0RTX2F5ZWRMWmdsRy0yMnFzajJoZmdwQnJGdUZYQWNvXzIwdXRuUkVoS0tIcTZjbnU?oc=5",
-          "date": "Sun, 20 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "경남신문",
-          "category": "부동산·PF·건설",
-          "keyword": "정비사업",
-          "title": "밀양시, 농업생산기반시설 정비 성과…재해 대응부터 미래 영농기반 확충까지",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQUzV5MjZqYU9OQWJmamZLOVpzNlRPNEZXbUxlb21oY0l1UGxXQjNTa1dvUUI3NkxJazlSZk9vSVM5MFR0RWktb05kaExKc2NjMkZOYjRIekxTZw?oc=5",
-          "date": "Sun, 20 Dec 2026 05:15:39 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "매일경제 마켓",
-          "category": "부동산·PF·건설",
-          "keyword": "정비사업",
-          "title": "인천 제물포역 도심복합사업 착공…3천497가구 공급",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TM3JTWEZrYzlXZXVWaVdxR3ZwTFV4NlRiR240Um1lTDhCeER5SGFvT21aNzkxUG41U1NqY2NXUXRzWVVUOFg2VVFpQVJ6bXIwS0E?oc=5",
-          "date": "Sun, 20 Dec 2026 02:00:02 GMT"
+          "title": "왕년 1위·91세 노익장…PNC 챔피언십, 듀발 우승 기회",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VR2VyaF9KOGljeFJ0UGtSTmNNOTdicFZpRzJYbWFfU2N4WVFNaDhqTi1vNkxhQm82WlBpbi04cVJRT0FOWDFDalZMZ0ZETWxSNEhmc0llZWJQNm5mMWV2MGE2c1A3d1lIME9adUxR?oc=5",
+          "date": "Sun, 20 Dec 2026 00:31:15 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "머니투데이",
-          "category": "부동산·PF·건설",
-          "keyword": "HUG",
-          "title": "HUG, 2026년 종합청렴도 3등급 달성…1계단 상승",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81QWtycGwwd3NwSnRwLTVyanh2eFhTRXV2b3lfSmg0SXVrVFdGbW1FdU1jSkhJQ1FrLW1pTGFPRDI0bHhieUxzVXJ2QmhnYWFsVW9meVlUZ2hfeXI5V0NwcDZTWnNUREZtM1HSAW9BVV95cUxNaVU1ZWk1eFhRYWtUTVhsMzNwMkkwX2k4ZF9CQmRtS1hoRGh6dFdjN3ZSVGoyWW80NGV6ai1DMkxyMHZHUTNrY3VJWTVNRlB1OU95TWpENUFNWUl2MVptOEpJUHhXcjRVMndaSk1XRGs?oc=5",
-          "date": "Sat, 19 Dec 2026 06:03:30 GMT"
+          "keyword": "정비사업",
+          "title": "서울시, 신속통합기획 매뉴얼 발간…5년간 정비사업 노하우 공유",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9OaVRvNjQyVkVRQVY1em5BaTdBUFotT2xocnEtb1p5eElKVU16b2JmblYzMUM0UDBuNnRmcUJOWGJzaWlxcjBUNDRnSWVEbFQ2U1pyQmdBWXpkWFBaVEpXa3ZtWEJ6a0JCeUHSAW9BVV95cUxPb3oxX015NGM2ZnFWTEw2WTRQa0VTYVduWV8zbmJfeFVTRktOa0JPSlZJZFV0NGs2UmdTdVBwS0tpYzYxaHJtTVdGVF92TzNCLTVjZ2U2ZVdkZ3A0NmVHRmpCWHgyOE54MUl5c0NnMTQ?oc=5",
+          "date": "Sun, 20 Dec 2026 06:30:25 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "에너지경제신문",
-          "category": "부동산·PF·건설",
+          "keyword": "정비사업",
+          "title": "DL이앤씨, 부천 중동역서측 7595억원 수주… 도시정비 5조원 눈앞",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQcDNlc2Z3RGdZNVdHTlF2Z0hUMm9Nd3FsVHJZMjN4ZW1MN2pWSEUzOHM3blR2OTg5cFV2elMyeXhkR3dYcmhXZHk5dUZrcENuUHBONGZGUm9GQ2N3RHhVYlJpbw?oc=5",
+          "date": "Sun, 20 Dec 2026 06:14:35 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "매일경제",
+          "keyword": "정비사업",
+          "title": "건설사 역대급 수주에도 … 지방 정비사업은 찬바람",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB1NUdsYnFuZ1hFMGQzZVJ2UGZmdjBpMmFtUkxoa1RHRkZybTVYNXdNaUpFRkhBcnhtWGNlNlh6RGpvRHRKU3M3Uk5TOW1WZ0dsdm1jeXFPdkg?oc=5",
+          "date": "Sun, 20 Dec 2026 08:24:29 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "에너지경제신문",
           "keyword": "HUG",
           "title": "‘1000원의 행복’ 서울광장 스케이트장 개장…올해는 빙판 위서 새해맞이",
           "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzd2JIVWJCaFdwc1Zialh6T1NmRXoxcHVUcndnU3FELW9LMllEcExFRTAyU3B1bW9aMUZLRFFhZWVPZjhxcEZ4cXR4VVZ5ZE05ZW9NSmhCc1gwTEk?oc=5",
@@ -265,7 +282,6 @@
         {
           "source": "GoogleRSS",
           "outlet": "AP신문",
-          "category": "부동산·PF·건설",
           "keyword": "HF",
           "title": "주금공, ‘꿈자람 멘토링’에 5000만원…부산 초중생 학습 돕는다",
           "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBsMmRXOXFCSDdQU0dCVWM4UWIySlJQVnlGczMzSWdfdHVpT3NBRnp6V2FiZW9faFZZRmstSFlfVHIwQ2RwRldSTVlkMk1PNGhxaWZXMjVBNGVldEpqdDNTbjZ4ZWhZcW840gFsQVVfeXFMT01fSk8wMmdnRTYxZnd1WEZWQmNzeFFyeElleklQb0YzVzNMT1NjTGFmXzQtR2ppcGdGWjNBY0FXUDNVanBDd29HM2Z3RTJLVjBkWm5Vd0psMmZTWm1tbWl4MVRSa0Q0eGR4TThY?oc=5",
@@ -273,17 +289,23 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "한국경제",
-          "category": "부동산·PF·건설",
+          "outlet": "매일경제",
           "keyword": "부동산 정책",
-          "title": "\"집값 좀 떨어지나 했더니\"…3년 뒤 서울 아파트 '경고등' [얼어붙은 공사판 下]",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IQTV5ZFZ5dlhGd1A2aVBnUm1TWUVQMzY4a3ZIZDF4bkVCYjc0REt6Nkw5UjlOWW9raHVsQ3BQMTJ5X2o2VEozSnB6UTJ5LWdlTFhHTjBBWmhBZw?oc=5",
-          "date": "Sun, 20 Dec 2026 04:05:00 GMT"
+          "title": "5년 전 2%대 대출 역풍 … 영끌족 ‘눈물의 아파트 손절’",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE82MzdjbXdKZUhianluTWx0QWF1TzNTUTlTbTZRNXg0cGo3OTlib0pfaTdfS3FDWmU5UXVPREZZd2ZlenFTVTJCZzFVTUdIWkZVYkFuamhrODc?oc=5",
+          "date": "Sun, 20 Dec 2026 06:54:55 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "한국경제",
+          "keyword": "부동산 정책",
+          "title": "\"실거주 혜택\" 내세운 세제개편, 종부세 5년간 '5조→10조' 2배 껑충",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LdkR3ZWxpVi0wMFh0SHM0X29lSnA3LWZpZmYtd3FnVldRVkxCME5reVRVblpveURWNjR0dmZRWXFLclZ5TFgybGJHNlFKMXNuNi1aNjYtSU9tQQ?oc=5",
+          "date": "Sun, 20 Dec 2026 00:46:01 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "산경투데이",
-          "category": "부동산·PF·건설",
           "keyword": "부동산 정책",
           "title": "집값 하락·대출 수요 둔화…내년 가계대출 규제 완화되나",
           "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FcmtQcFdlMlpSTzJuVFA1N1laaFFxNm5iVUZJZ2RCc0xib2FkRnA0QWczbTdWcFFRQjYwQmo5OEMyQ0NFQ1lZTTNkZ2hpNlJkS2wySFJ5c012aW01Wm5fOXJmR1V1N2NELWF3ZEk0elPSAXRBVV95cUxPLUtrRE94RjdZXzZ2REtGOEVHX0FIR0piVVFEVXVJeTRDTXhvUGlyTklENjBQazEyRVJsbUVoMm1WMkY4NnI4YmQzS3Q3NnNqak5mQ3VXbXpjYmpSLWxlYV9iY0RObnlWV2RXdmtiVFY3WFJnNA?oc=5",
@@ -291,17 +313,23 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "뉴시스",
-          "category": "부동산·PF·건설",
-          "keyword": "부동산 정책",
-          "title": "\"내년까지 부동산 거래 절벽 이어질 것…2028년 반등 가능성 커\"",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1HSHhuaWdVYmMxR2FNb3BvdG5LWHNYa1FQUzd4M3FEcm5nMFR3R0YyV1VLYktOdU95dVdGX3V5eXFDelZTekRsd2lxS3EzNkt6SG82bnhCM3VWQ2xvRGRXR9IBeEFVX3lxTE5XRE9JOGVuVFZwRW5xSURzVEpveG9YQ1U5c0xDbUp2RjBXd21hLTNYcmNLbmI0QXk0M0NRVE0xUUl4M3hWYUwtRjZvQVpaNUtfS3piQXhVUTFUbktWRi1PTC1qVERYQkRndlZ1YzNSTEZxdUJLQ3Flcw?oc=5",
-          "date": "Sun, 20 Dec 2026 00:50:00 GMT"
+          "outlet": "한국주택경제신문",
+          "keyword": "재건축",
+          "title": "GS건설, 1조3,781억원 규모 하안12단지 재건축 시공권 확보",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40dDFiVkJsdDNKWEd4emtMeWJzZWtQMGpfUFRyQld6dWtpYkxWWnF4eU1tS3hpTTFTTjU0Z01seUFjN1RXOG5yUTI1MWt3M0hySy0xbXdXMUR4NmpwTEZUYjZQTm11amRO?oc=5",
+          "date": "Sun, 20 Dec 2026 07:07:03 GMT"
+        },
+        {
+          "source": "GoogleRSS",
+          "outlet": "고양신문",
+          "keyword": "재건축",
+          "title": "일산 첫 특별정비구역 확정…백송마을 4개단지 재건축 속도",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBUOVhVbjA5Q2tHbDVwYzA2Q3hYREx4TS1kTG5ISTBDOGdveEd1TklqcHoyS0hKTGhIa1VIUmxrQWl3ZnpsRzFTRl9XSUtVWmlfMnA3NEtLZUVfaUF0RVJVRmxJQlk0QU8tUFE?oc=5",
+          "date": "Sun, 20 Dec 2026 08:12:40 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "뉴시스",
-          "category": "부동산·PF·건설",
           "keyword": "재건축",
           "title": "재건축 공식 '더 많이' 대신 '더 고급'…공급 위축 우려[재초환 부과 초읽기③]",
           "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9DaFZiSE9oWExRN1FqVnBlSWRyaTBZN0d3UTRMV2hGZDB6OWd4czhXeVpWWWpUb0dnSFJSdmEzbWo1Yzl0bk5wajZ5dnlYWTJFMU5ZRGN1Qi1KWHM0N2RhRNIBeEFVX3lxTFBvSV9NNFJCUldNa2ZxSU9Wd1NBT1pFNEF1RUVMa1BaY0QwUEVNUTNGMEh3R1R6TzNSYkpzRDhTUElrV2paWjNRRHJfazFoNWRvNnBVS3ZoRllXdGJoTnRScm1sclpDOWc0MGUxbjNzZ282YjFWV093eA?oc=5",
@@ -309,94 +337,31 @@
         },
         {
           "source": "GoogleRSS",
-          "outlet": "하우징타임즈",
-          "category": "부동산·PF·건설",
-          "keyword": "재건축",
-          "title": "[단독]분당 31개 재건축 추진 주체 한자리에… ‘사단법인 분당도시정비협회’ 출범",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zSUFBTEVFaHJFSnhDMEFlNFN6Ym5PYWg5UjN4ZEZaMi1rQ2Nkcmw2Q1JmVC0wa2h5bVMxTnV3RkwtOUFBTERUT3hldnVTbW5HNGhtZGR0a2p0OGFQbHhIUUQzbFVQMkp3bmEwWTBMZWw?oc=5",
-          "date": "Sun, 20 Dec 2026 04:33:35 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "KBS 뉴스",
-          "category": "부동산·PF·건설",
-          "keyword": "재건축",
-          "title": "창원시, 재개발·재건축 점검 강화…“비리 방지”",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5tTDdxcUplX3UtaEd6dVJpeTRuaExYWUpaaEF2NnVkS3phRVh5Mkpkb3dPRjJoNjUtZDJvYXRNcXhHSjBZTEEyTXEzQno5XzYzdWxCMlB3YkRSME0?oc=5",
-          "date": "Sat, 19 Dec 2026 12:28:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "머니투데이",
-          "category": "부동산·PF·건설",
+          "outlet": "시사저널",
           "keyword": "재개발",
-          "title": "장위13구역, 해제 12년 만에 재개발…최고 39층·5971가구 조성",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE91aWViQ2ZRTXpuT2N0VTVtajh3UmlIN2lidURRQ0hmc081ZkhEMGpkU2hDbXdYdndiQ2NNQ0N5RVRmOV9Xc2xmNEhiUGlpMHFNT3Y4NkJVOURiTUpCSy1wNTJHYjg2N1BRUnfSAW9BVV95cUxQTkpkOXVNSjV0U28xX0tuc0dxcjdDbHZ2bGFFWndKdUZUbjJKYVJuZEJWUUFFakxiQ3N6dUZWblZtaVZqb19YMG5PckNzb1VLN1R1ZGViWFlReFV2YTVlb0oyYmNXMExkVDJWdlJoOTQ?oc=5",
-          "date": "Sun, 20 Dec 2026 02:17:09 GMT"
+          "title": "“재개발 급매물, 다물권자 리스크 때문에 포기해야 할까요?” [사이다 부동산]",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBiV3hITElEOXBFZmNrb2FWSEtDdFZsajBsTUZESHRKQjlvU1EwUkQxdVZCWVpUZmVkYWF2b2s1V1JZVTNkWGVXRHc5RGxNeTFNQV9BLXJyczdwcHh4aVU4ejkzanQ0UExfWkdERk5Wa9IBc0FVX3lxTE9nRzVRcDJPM2JhZWlfYlFCY3FFNEdXQWVJUDNPbkdFdHNfNjNPM2stYjZUN09CTE9Md1ZLQjdBSUpoOU1MVkhtVVRiQXBXX0duTm5QSk9vZzAxMFpEbERRSlprVEt1dGNIRnpxaUgzWE1BTTA?oc=5",
+          "date": "Sun, 20 Dec 2026 07:00:00 GMT"
         },
         {
           "source": "GoogleRSS",
-          "outlet": "Chosunbiz",
-          "category": "부동산·PF·건설",
+          "outlet": "한국주택경제신문",
           "keyword": "재개발",
-          "title": "장위13구역, 해제 12년 만에 재개발… 최고 39층 5971가구 탈바꿈",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaFNydW5tNlhHZXpybHFsSmdROHpDdHkycUtLODZKNWJQckFCY19hT3RVcTBpcjRnWU5KNndOMlFYQTA4MmtueE02bTY0SmRCOW13UE8ta1JWbkVkZGsxTUJGclFsWWkxdmI0aDVaMjMwbFpBMEdQY1VWT3poZFZJLW1PWkVBNVR5LW4zUmFKUTNlZVBIdVd1NtIBrAFBVV95cUxPUHNWdGR1RVVKeUNTR1BQUHZTd3p2LVktODRIZEJHM0hyRENOXzJiMTM1UWhFNmgzc0tVM0JDQkZ5UXdaUXdnRE05bUtLYUpIVmk5Y3MyTW04aW1tMWxyNzdEZk0tb3JWUTd1dVJsc2xrUlNBdHRvLVRtcTRlX20zVk5XVDl3VUFFdHVWRG5XV0tKU280Y3Z2UGhITWYweGpYWi1ocVpJTFk2M19V?oc=5",
-          "date": "Sun, 20 Dec 2026 04:19:00 GMT"
+          "title": "GS건설, 독산2구역 재개발 수주… 최초로 ‘11조 클럽’ 고지",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xNHhicm5VelRBbkdrR0FPRkVrRnhMckdHZHhOb2tuN3VuQ01EWm13QlRPVTFRNTNxMks3cFRuNGZOYXRfem5TSDROQlpmUVZPcEh5Qjd5OFdlUjJIeGFkM005eDNpZTlW?oc=5",
+          "date": "Sun, 20 Dec 2026 07:49:23 GMT"
         },
         {
           "source": "GoogleRSS",
-          "outlet": "하우징타임즈",
-          "category": "부동산·PF·건설",
+          "outlet": "에너지경제신문",
           "keyword": "재개발",
-          "title": "[속보]양평13구역 공공재개발, 관리처분계획 총회 성황리 마무리…2027년 상반기 이주 추진",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yWF9qRFl2UGNpVDdVTUg5dTg1S252bk9HYW9ydk0yR1Y5WnBHdERIUlRqWS1vZHhOVTI4QjNodmxkR0JfR3ZxTFVFU1dMUDhYeXBiYW13QmNoaVgyUkZKemkyRk9rcWZmeGlnLVpBTHQ?oc=5",
-          "date": "Sun, 20 Dec 2026 03:41:53 GMT"
-        }
-      ]
-    },
-    {
-      "name": "인프라·에너지",
-      "items": [
-        {
-          "source": "GoogleRSS",
-          "outlet": "매일경제 마켓",
-          "category": "인프라·에너지",
-          "keyword": "수소발전",
-          "title": "[호주 에너지전환] ② 수소 담는 합금·과일 껍질로 연료…에너지 자립 실험",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvQ25YcmMwa3VPOUMzbUo3ZmhQS1Y5cGM0aWE5M1pObUw2dXF1dXpqM2F2bVlrSHZDeGtxVEh1Y21xVkhYZE1HM0pOWXlZcG1ZVVE?oc=5",
-          "date": "Sun, 20 Dec 2026 00:00:11 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "이뉴스투데이",
-          "category": "인프라·에너지",
-          "keyword": "수소발전",
-          "title": "[에너지전환2050] 한전기술, 원전 넘어 해상풍력·수소로 탈탄소 확장",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1zQ3JrcTNOdjFBT3A3UXY0ZG04ZTF3X3h0QkRhcHVFZDJJQUtSQWlyVC14NTNwbXVPTF9tM0lXLWRRQXh2ZWs5U1BfTm42bXlOakN0ZzEwWEx5dEN5TzNFb0tld1VmZjFHMC0xUTZudW_SAXRBVV95cUxPWXhoWUlDQW1hRnkzWGF1RWR2cm9BUWR4aEZYTGgySTJtZFc5ZU4wUW8tZlJZVG1IMGZaUWl4R0o5bEswcTB5Y1UwSWVzODhXUHdySDAxRXU4eEptNlQwMHh4bzN0V2QtYzlpaWdzU1pWT0FzUQ?oc=5",
-          "date": "Sun, 20 Dec 2026 05:05:53 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "연합뉴스TV",
-          "category": "인프라·에너지",
-          "keyword": "태양광",
-          "title": "우리은행, 국민성장펀드 첫 태양광 사업에 5,800억원 금융주선",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JaF9PbVY3dzlWb21OeTNBc0o0RC1xN3RmUkF3bjd0ODF2TEdHbW50bXRESGttVDlQY3IwTXF5eWFCTjFJYXZIS3F2ME02cEV2YTktMHdTbUhWaTNhU3A0c2JMb1M2VFU?oc=5",
-          "date": "Sun, 20 Dec 2026 01:58:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "Chosunbiz",
-          "category": "인프라·에너지",
-          "keyword": "BESS",
-          "title": "[호주 에너지 전환 리포트]② 석탄발전 폐부지에 배터리로 ‘가상 송전망’ 세운 호주…韓도 시동",
-          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPR3J1Vm4wSzFob3h3aUotdW9jUlVKZUN3ZDJ2S1ZQcTc2Z005WVNiVGNFeTZFVjNPLTVQc3Izc3hsYWdzUTd1a0hobUVNWnJzeUdPSjNyUkZsOUxfY0ZwYjVnNXg3VlZ6RG5uVWpxVXpYUDdUV2N4WHotLWR4S3h4OTdRTkdFUdIBmgFBVV95cUxQUkJfT1EyRHY4ZXdGWGFFTkhkbHJQY2MtUWg3SGtRRjhEWjh3Vmo2YmY4RFVYRjNMRDM2Y3BUNlBnRmtGTENjQWlmZV94TzBwSHdaMUNoOWdIRmNmekpRUEw3WlIyb2p1Y1pza0xTT1VjLXBydDNXVXkzWnhDVmZsdXdlUzQ2cGhJM05VVVJ5THF4c2s1VGFvN2ZB?oc=5",
-          "date": "Sun, 20 Dec 2026 00:02:30 GMT"
+          "title": "장위13구역, 해제 12년 만에 5971가구 재개발…신림4구역도 998가구 공급",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBTVnVnUEEzUGtIOW5qNDRheExkZEo1bDB5eUt3ZWpvZ29NXy1pZ2tDOWk3S1Bta3NfODJNZWpzeGE2dXVoUG5lNkhXVmVrNHZLS2hmOThrd1FEVmU2QzVhMHZCSQ?oc=5",
+          "date": "Sun, 20 Dec 2026 06:45:54 GMT"
         },
         {
           "source": "GoogleRSS",
           "outlet": "페로타임즈",
-          "category": "인프라·에너지",
           "keyword": "인프라 에너지",
           "title": "[해외토픽] AISI, 2027년 철강 관세 유지·강화 요구",
           "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1lX0ZWcWlvV0h2MUpMQ3NVcEFWeG5tbExsSUw2Z0gtVmNka2dCY0FaSzYxVDNPZVY5amxpTVczUnhjdFIxM21yTk5SMklIVDNBVjZqeGZyd3NjZnhTbjdPMHR6RDJjbFBhc2d3RA?oc=5",
@@ -405,7 +370,6 @@
         {
           "source": "GoogleRSS",
           "outlet": "Siemens",
-          "category": "인프라·에너지",
           "keyword": "인프라 에너지",
           "title": "마그데부르크 대학 병원의 에너지 혁신",
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNDdrT1JwRkw4cTlzTGpWQlQwaHhUQmlnUnBFMWVBc0MwREF2NzRrNl9Mb3RJbV9sb1VMVEhzRjNjaHdqUXN2S25heC1OdjZ3c1JiSG16MWc2OGJUZnFYV0U1MnZxZWtyeHhRRTF0blVsQUNHSGU5N1BmODQzVjRoeWhiclpYbEh2QjE2RjFQUlctdw?oc=5",
@@ -414,169 +378,10 @@
         {
           "source": "GoogleRSS",
           "outlet": "Vietnam.vn",
-          "category": "인프라·에너지",
           "keyword": "인프라 에너지",
           "title": "AI, 데이터센터 및 에너지 워크숍: 두 자릿수 성장을 위한 인프라",
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdndvZDJ4UGxSQjlKOHVodUk3bkd6TkJXTldaVzA3V2g2aDZBZ1RQVzFzQzlhZjJOZ3ZwYTN0ancxSnhxQ05lZUIta2RGNW9pdDBwOUw3bXlia0NGekl0ZHhtSVJtaW5ZTHA3WjZ3V1dURHhjYUUzVjgxTHhCWGViUk84TExLejlXN2p6Q1pDZ2RObS1WMGc2bEhfYWxNX28?oc=5",
           "date": "Sun, 20 Dec 2026 05:02:14 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "뉴스핌",
-          "category": "인프라·에너지",
-          "keyword": "해상풍력",
-          "title": "靑, 통영 해상풍력 7년 갈등 관련 \"'상생 조정 틀' 마련\"",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE82ZVYwbzcwcDdFS1JuWGw0bml1akZHZlNKT2RUaVR0eUNxQWpXNFdWMzdvZEkxMWRCOEhEbDRXb0xNVl9ZUkRwZUFCSTlwNlB3dEJFT1VEWXhpZw?oc=5",
-          "date": "Sun, 20 Dec 2026 05:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "연합뉴스TV",
-          "category": "인프라·에너지",
-          "keyword": "해상풍력",
-          "title": "靑 \"통영 해상풍력 갈등 조정…민관협의체 구성키로\"",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8zdE03QS1uNE9KM0FKYUJUekpUOXlVdDJGUXVzQ2NqN2FZQ3RzR2EwVHFqUS1KcGphRml4S3g3ZEJoU0NoNXR3TXAyZFJCRUU0YjFKOFB6SmplTVlwMHRFbzhRWUk4OTg?oc=5",
-          "date": "Sun, 20 Dec 2026 05:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "연합뉴스 한민족센터",
-          "category": "인프라·에너지",
-          "keyword": "해상풍력",
-          "title": "靑, 통영해상풍력 어민-사업자 갈등에 민관협의체 구성한다",
-          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5wSVpoZ29od0VDS3l2N3ViSjctNFBva3dfYzg3Z01TLWplaU5ZY3ZGMkFKUFJZRHBEVXFndnJ5MU42M0dENmg1eVRDUTlvZXpjMzRsenNFUkhnU3lOVjcxdGhEYXFqMVdFdnprZDR5elRPa2NV?oc=5",
-          "date": "Sun, 20 Dec 2026 05:00:01 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "에너지경제신문",
-          "category": "인프라·에너지",
-          "keyword": "수소발전",
-          "title": "현대차그룹 새만금 AI 데이터센터 투자 10조원으로 확대…내년 3월 착공 목표",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE16clIyOVg4cmdvOTJ0dEloSmNiZW5PMnFXZURoeXV5QVRwbEszWUNKRVcxakRxd1dZS3g3enhjUXptRzR6ZmN6VUdtNG5FZlNtTkxNZER2X0JGNkE?oc=5",
-          "date": "Sun, 20 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "에너지경제신문",
-          "category": "인프라·에너지",
-          "keyword": "태양광",
-          "title": "2030년까지 전국 초·중·고에 태양광 설비 들어서",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0yN3RLQlZKZ2xOTERLeFhoMW9NRUpUTXRVU3g5VzBOUURJMXZmVnhNZmVXUDRKYzhKSnN6UHZ4Y1ozYjFTYUg0TjJRcGNCbDh0c0NCNUtaMWJKbUUzcU51NlowYw?oc=5",
-          "date": "Sun, 20 Dec 2026 04:31:05 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "AI타임스",
-          "category": "인프라·에너지",
-          "keyword": "태양광",
-          "title": "일본, 폐태양광 패널 재활용 실증 비용 최대 50% 지원",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBmekNoRjBzanhGTW1manYzbFFYdm1lbDhiS3NpUmxEbVR0V3J6RDlHYVQzaGFtcGNKRFlMOTZhZWZqZkstSXBDakJJRkg5Y2JnMEtvM2RWQXJ3bDdTTF9GUWl4akw3enotdEE?oc=5",
-          "date": "Sun, 20 Dec 2026 00:15:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "더구루",
-          "category": "인프라·에너지",
-          "keyword": "BESS",
-          "title": "한화에너지, 이탈리아서 800MWh 규모 ESS 프로젝트 2건 매각",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ERTVneFBqQUVIdE1XNno2NGN5SUJVYjNFemV6MUV2blFFVEFUVW9lRVhkSjhNbFB2QmstRzJGZ3JpdTVXdUZ3Wk52VHFZbnA3djFwQ04xaXZtQTNqUlE?oc=5",
-          "date": "Sat, 19 Dec 2026 22:50:58 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "매일경제 마켓",
-          "category": "인프라·에너지",
-          "keyword": "BESS",
-          "title": "[호주 에너지전환] ③ 석탄발전소가 초대형 배터리로…호주 에너지전환 현장",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9VNDZlQ0pRNjJkbUUzb2lZMXJpSXFSQktUMHJGZm9BRHVPQnA3YXJvVk9JWGVlcGs2WWJ4Wjl4bXMydTBVcm5NSDdrUTlrLWpTZXc?oc=5",
-          "date": "Sun, 20 Dec 2026 00:00:12 GMT"
-        }
-      ]
-    },
-    {
-      "name": "하나금융·금융권",
-      "items": [
-        {
-          "source": "GoogleRSS",
-          "outlet": "연합뉴스TV",
-          "category": "하나금융·금융권",
-          "keyword": "하나금융",
-          "title": "하나금융, 취약계층 아동에 크리스마스 행복상자 전달",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9iNWZmaDkxR1ZsdEVELWRPaERZWEJNdHoyakpKMndaRDV4SXNJWVhCVHQ0WkpuWDR1bnVIRS1aZGJvdFhIT1loWk1ESjRUX3V0THB3NGJGTml4ZWV1UFZBVmlIZHhNZUU?oc=5",
-          "date": "Sat, 19 Dec 2026 23:41:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "브릿지경제",
-          "category": "하나금융·금융권",
-          "keyword": "하나금융",
-          "title": "하나금융, 취약계층 아동 위한 성탄 선물 111개 제작",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA4WWtWSnpJeFREVXJXbV9VajZSSFVQT3ctdnlWNDVpcnpvdkVjZHdBYzYwRjJSb2VnUzg0NUZoejRSZEZRYWhoV2V6eV91eWVZanlhdnJpUGhhdw?oc=5",
-          "date": "Sun, 20 Dec 2026 03:11:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "공감신문",
-          "category": "하나금융·금융권",
-          "keyword": "하나금융",
-          "title": "하나금융그룹, 취약계층 아동 위해 ‘사랑의 행복상자’ 111개 만들었다",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xblhieWY4cURmZ3lvOGtTdkJ3VEd6ZmIzemRlWXUtN2ZnZlFnc2c2YnBxb3FhVGxZeE50VC1hZ1Fwc3lsd0RQZVpoYTFLUFktSHNGNXB6bFNTb3RWRnFFWi1CZGh1clE2?oc=5",
-          "date": "Sun, 20 Dec 2026 04:25:21 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "신아일보",
-          "category": "하나금융·금융권",
-          "keyword": "하나은행",
-          "title": "[단독] 하나은행, '아이부자' 상표 추가 출원…청소년 금융 브랜드 강화",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wVll4WkVSQURMQVNURHJZY0c3TDhiVGlJaHBlQjk0MU1sU18wT0VOc3hDVWZxWG9lTG1DaWJqOTBLSm92OGN3cmowMkVVaVJYUVNlWEkxY2UzdHcwQUE3SkhtamJoLVkwYWU1Q2xhcWk?oc=5",
-          "date": "Sun, 20 Dec 2026 01:28:50 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "PRESS9",
-          "category": "하나금융·금융권",
-          "keyword": "하나은행",
-          "title": "하나금융, 취약계층 아동 위한 행복상자 111개 제작",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9udTBweHpRR1JZcXBFRms2MkxuVUd4WHphR1lZN1pIRFdzZlpLekUzeHdRN01ITWd0dGlDY1Y5dGRmWDR4enVZX3NiVTVVTXlyb0FSR2V0d2dJcGJTS2d3M1hTYXhMdw?oc=5",
-          "date": "Sun, 20 Dec 2026 03:28:56 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "브런치",
-          "category": "하나금융·금융권",
-          "keyword": "프로젝트 파이낸싱",
-          "title": "프로젝트 리츠, PF 대안되나…개발 패러다임 바꿀까",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ORVh2Ny1OYkRmVWNSaHVyNUVnTEY1VmY1eXplT3BmRXctdlJVWGc1WGNRY1dicHN0OHdwWm1fMEFHeV9FNEs1ODlDb3l5M2RYQ0E?oc=5",
-          "date": "Sat, 19 Dec 2026 23:23:35 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "스포츠경향",
-          "category": "하나금융·금융권",
-          "keyword": "하나은행",
-          "title": "선두 다툼의 열쇠를 쥔 ‘꼴찌’…하나은행이 무서워졌다",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5UdGpybjJXd0ROSnQxR210anczazE2M0JfakdCTmU3MWozMGZfLWNxRlVxYXNxcWFQXzM3SFgyc1V5TFU1ZXpBVWI0bXFYZlZkcnZZdW5leXNWc3Uxa1HSAWNBVV95cUxPdzl2MUo0OTg2aDczN044TVRidUJiTGpZYmszRGZ0aHVYUlZrb3BESklacC1jclM5bzBfWVFfN3dDTVA1RVdSU2RrYVg3Z0lTOFZmenFuRXVVVmJ5RDZJejdvdFk?oc=5",
-          "date": "Sun, 20 Dec 2026 05:09:00 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "TradingView",
-          "category": "하나금융·금융권",
-          "keyword": "프로젝트 파이낸싱",
-          "title": "\"트럼프 첫 프로젝트 스타게이트, 3개월간 펀딩 못해\"",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40Z18tMlRia0ZUcEc5VzFZdWwwUFpfemF1Z2lsdmtjaUlmWml6aUNZSXVIeEI3YkYwZ3J3cDJRXzJiOFFNNnJLTU9oVDhrQW1hc1FqV2hEMVFzM3F1R1lkVTNLUzJxSFlP?oc=5",
-          "date": "Sat, 19 Dec 2026 09:26:52 GMT"
-        },
-        {
-          "source": "GoogleRSS",
-          "outlet": "매일경제",
-          "category": "하나금융·금융권",
-          "keyword": "프로젝트 파이낸싱",
-          "title": "현대차, 피지컬AI 역대급 투자…GPU 5만장으로 로봇·자율차 학습",
-          "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9fZ1dpVXpZd19YVmNCOVZMRzFvTzVwVlJCazVfTnZzbU5pSXJvSEZzNlpIRkRwVVdxLWVDRVRXR1Y0b1E2U1E?oc=5",
-          "date": "Sat, 19 Dec 2026 08:55:51 GMT"
         }
       ]
     }
