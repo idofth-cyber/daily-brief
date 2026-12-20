@@ -6,5 +6,5 @@
   ],
   "boost_words": ["PF", "금융", "정책", "입찰", "협약", "금리", "전력", "수소", "송전", "보증"],
   "exclude_words": ["채용", "부고", "인사", "할인", "광고"],
-  "limit_per_keyword": 3
+  "limit_per_keyword": 5
 }
