@@ -324,6 +324,32 @@
       "fred": "DGS10",
       "yahoo": "^TNX",
       "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield"
+    },
+    {
+      "label": "두바이유",
+      "kind": "index",
+      "decimals": 2,
+      "unit": "$/bbl",
+      "opinet": "dubai",
+      "link": "https://www.opinet.co.kr/glopcoilSelect.do"
+    },
+    {
+      "label": "WTI",
+      "kind": "index",
+      "decimals": 2,
+      "unit": "$/bbl",
+      "opinet": "wti",
+      "fred": "DCOILWTICO",
+      "yahoo": "CL=F",
+      "link": "https://kr.investing.com/commodities/crude-oil"
+    },
+    {
+      "label": "SMP(육지 가중평균)",
+      "kind": "index",
+      "decimals": 2,
+      "unit": "원/kWh",
+      "kpx_smp": true,
+      "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc"
     }
   ]
 }

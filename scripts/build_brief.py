@@ -459,6 +459,59 @@ def series_yahoo(sym: str, start: dt.date, end: dt.date, timeout: int):
     return out
 
 
+_OPINET_CACHE: dict = {}
+
+
+def series_opinet(col: str, start: dt.date, end: dt.date, timeout: int):
+    """한국석유공사 오피넷 국제유가 (일별, $/bbl): dubai / brent / wti"""
+    key = (start, end)
+    if key not in _OPINET_CACHE:
+        body = urllib.parse.urlencode([
+            ("TERM", "D"), ("STDDATE", f"{start:%Y%m%d}"), ("ENDDATE", f"{end:%Y%m%d}"),
+            ("OILSRTCD", "001"), ("OILSRTCD", "002"), ("OILSRTCD", "003"), ("SEL_DIV", "div_dar"),
+            ("OILSRTCD1", "001"), ("OILSRTCD2", "002"), ("OILSRTCD3", "003")]).encode()
+        req = urllib.request.Request("https://www.opinet.co.kr/glopcoilSelect.do", data=body,
+                                     headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            page = resp.read().decode("utf-8", "ignore")
+        i = page.find('id="tbody2"')
+        if i < 0:
+            raise RuntimeError("오피넷 표를 찾지 못함")
+        rows = {}
+        for tr in re.findall(r"<tr>(.*?)</tr>", page[i:page.find("</tbody>", i)], re.S):
+            cells = [re.sub(r"\s+", "", c) for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            m = re.match(r"(\d{2})년(\d{2})월(\d{2})일", cells[0] if cells else "")
+            if not m or len(cells) < 4:
+                continue
+            day = dt.date(2000 + int(m[1]), int(m[2]), int(m[3]))
+            vals = {}
+            for name, c in zip(("dubai", "brent", "wti"), cells[1:4]):
+                try:
+                    vals[name] = float(c.replace(",", ""))
+                except ValueError:
+                    pass
+            rows[day] = vals
+        _OPINET_CACHE[key] = rows
+    return sorted((d, v[col]) for d, v in _OPINET_CACHE[key].items() if col in v)
+
+
+def series_kpx_smp(start: dt.date, end: dt.date, timeout: int):
+    """전력거래소 육지 SMP 일별 가중평균 (원/kWh). 한 번 조회에 기준일 포함 7일치."""
+    out = {}
+    for anchor in (end, one_year_before(end) + dt.timedelta(days=3)):
+        url = f"https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc&issue_date={anchor}"
+        text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "|", http_get(url, timeout).decode("utf-8", "ignore")))
+        heads = re.findall(r"(\d{2})\.(\d{2})\|\((.)\)", text)[:7]
+        m = re.search(r"가중평균((?:\|+[\d.,]+){7})", text)
+        if not heads or not m:
+            raise RuntimeError("전력거래소 SMP 표를 찾지 못함")
+        vals = [float(v.replace(",", "")) for v in re.findall(r"[\d.,]+", m[1])][:7]
+        for (mm, dd, _), v in zip(heads, vals):
+            year = anchor.year - (1 if int(mm) > anchor.month else 0)
+            out[dt.date(year, int(mm), int(dd))] = v
+    return sorted((d, v) for d, v in out.items() if start <= d <= end)
+
+
 def last_on_or_before(series, day: dt.date):
     best = None
     for d, v in series:
@@ -500,6 +553,10 @@ def collect_markets(cfg: dict, base: dt.date):
             attempts.append(("ECOS", lambda m=m: series_ecos(m["ecos"], start, base, ecos_key, timeout)))
         elif m.get("ecos"):
             tried.append("ECOS 키 없음")
+        if m.get("opinet"):
+            attempts.append(("오피넷", lambda m=m: series_opinet(m["opinet"], start, base, timeout)))
+        if m.get("kpx_smp"):
+            attempts.append(("전력거래소", lambda m=m: series_kpx_smp(start, base, timeout)))
         if m.get("fred"):
             attempts.append(("FRED", lambda m=m: series_fred(m["fred"], start, base, fred_key, timeout)))
         if m.get("yahoo"):
@@ -538,6 +595,8 @@ def collect_markets(cfg: dict, base: dt.date):
             row["yoy_date"] = yoy[0].isoformat()
         if source == "Yahoo":
             row["note"] = "대체 출처(Yahoo)"
+        if m.get("unit"):
+            row["unit"] = m["unit"]
         rows.append(row)
     return rows, errors
 
