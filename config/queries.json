@@ -1,27 +1,20 @@
 {
   "market_indicators": [
     { "label": "원/달러 환율", "symbol": "KRW=X", "unit": "원" },
-    { "label": "원/엔 환율(100엔)", "symbol": "JPYKRW=X", "unit": "원", "multiplier": 100 },
-    { "label": "미국 10년물 국채", "symbol": "^TNX", "unit": "%" },
+    { "label": "국고채 3년", "query": "국고채 3년물 금리", "unit": "%" },
+    { "label": "국고채 10년", "query": "국고채 10년물 금리", "unit": "%" },
+    { "label": "CD 91일", "query": "CD금리 91일", "unit": "%" },
     { "label": "코스피", "symbol": "^KS11", "unit": "pt" },
-    { "label": "WTI 유가", "symbol": "CL=F", "unit": "$" }
+    { "label": "코스닥", "symbol": "^KQ11", "unit": "pt" },
+    { "label": "나스닥", "symbol": "^IXIC", "unit": "pt" },
+    { "label": "다우", "symbol": "^DJI", "unit": "pt" }
   ],
-  "whitelist_outlets": [],
-  "categories": [
-    {
-      "name": "부동산·PF·건설",
-      "keywords": ["부동산PF", "시행사", "시공사", "자산운용사", "신탁사", "리츠", "정비사업", "HUG", "HF", "부동산 정책", "재건축", "재개발"]
-    },
-    {
-      "name": "인프라·에너지",
-      "keywords": ["인프라 에너지", "민투사업", "해상풍력", "수소발전", "태양광", "BESS"]
-    },
-    {
-      "name": "하나금융·금융권",
-      "keywords": ["하나금융", "하나은행", "프로젝트 파이낸싱"]
-    }
+  "keywords": [
+    "부동산PF", "시행사", "시공사", "자산운용사", "신탁사", "리츠",
+    "정비사업", "HUG", "HF", "부동산 정책", "재건축", "재개발",
+    "인프라 에너지", "민투사업", "하나금융"
   ],
   "boost_words": ["PF", "금융", "정책", "입찰", "협약", "금리", "전력", "수소", "송전", "보증"],
-  "exclude_words": ["채용", "부고", "인사", "할인", "광고", "포토"],
+  "exclude_words": ["채용", "부고", "인사", "할인", "광고"],
   "limit_per_keyword": 3
 }
