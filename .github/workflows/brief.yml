@@ -1,0 +1,73 @@
+name: Daily Brief Collector
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # UTC 22:30 = KST 07:30
+  workflow_dispatch:        # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run collector
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: python scripts/build_brief.py
+
+      - name: Commit daily brief data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/
+          git diff --staged --quiet || git commit -m "chore: update daily brief data"
+          git push
+
+      - name: Send email digest (optional)
+        if: ${{ secrets.SMTP_HOST != '' && secrets.MAIL_TO != '' }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          python - <<'EOF'
+          import json, os, smtplib, datetime as dt
+          from email.message import EmailMessage
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = dt.datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d")
+          json_path = Path(f"docs/data/{today}.json")
+          if not json_path.exists():
+              raise SystemExit(0)
+
+          items = json.loads(json_path.read_text(encoding="utf-8"))[:20]
+          lines = [f"<li><a href='{x['link']}'>[{x['source']}] {x['title']}</a></li>" for x in items]
+          body_html = f"<h3>Daily Brief ({today})</h3><ul>{''.join(lines)}</ul><p><a href='https://idofth-cyber.github.io/daily-brief/'>전체 보기</a></p>"
+
+          msg = EmailMessage()
+          msg["Subject"] = f"[Daily Brief] {today} 주요 브리핑"
+          msg["From"] = os.environ["SMTP_USER"]
+          msg["To"] = os.environ["MAIL_TO"]
+          msg.set_content(f"오늘 브리핑 보기: https://idofth-cyber.github.io/daily-brief/")
+          msg.add_alternative(body_html, subtype="html")
+
+          port = int(os.environ.get("SMTP_PORT", "587"))
+          with smtplib.SMTP(os.environ["SMTP_HOST"], port) as s:
+              s.starttls()
+              s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASS"])
+              s.send_message(msg)
+          EOF
