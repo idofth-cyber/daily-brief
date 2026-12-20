@@ -149,6 +149,8 @@
         <h2>지금 수집·발송</h2>
         <label for="runDate">기준일 (비우면 지금 기준 직전 24시간)</label>
         <input id="runDate" type="date" style="max-width:200px;" />
+        <label for="runTo">끝 날짜 (선택 · 기간을 한꺼번에 수집할 때. 이 경우 메일은 보내지 않음)</label>
+        <input id="runTo" type="date" style="max-width:200px;" />
         <label>발송</label>
         <div class="row" style="font-size:14px;">
           <label style="font-weight:400;color:#111;"><input type="radio" name="send" value="test" checked style="width:auto;"> 나에게만 테스트</label>
@@ -523,11 +525,14 @@
   // ---------- 수동 실행
   $("runBtn").onclick = async () => {
     const send = document.querySelector("input[name=send]:checked").value;
-    const date = $("runDate").value;
+    const date = $("runDate").value, dateTo = $("runTo").value;
+    if (dateTo && !date) return say("runMsg", "기간 수집은 시작 날짜가 필요합니다.", false);
+    if (dateTo && dateTo < date) return say("runMsg", "끝 날짜가 시작 날짜보다 앞입니다.", false);
     if (send === "all" && !confirm(`수신자 ${S.rcpt.length}명 전체에게 ${date || "지금 기준"} 브리프를 보냅니다. 진행할까요?`)) return;
     try {
-      await gh(`/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: BRANCH, inputs: { date, send } }) });
-      say("runMsg", "실행을 요청했습니다. 2~5분 뒤 '실행 기록'에서 결과를 확인하세요.");
+      await gh(`/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: BRANCH, inputs: { date, date_to: dateTo, send: dateTo ? "none" : send } }) });
+      say("runMsg", dateTo ? "기간 수집을 요청했습니다. 하루에 3~5분씩 걸리고, 날짜마다 끝나는 대로 홈페이지에 올라옵니다."
+                           : "실행을 요청했습니다. 2~5분 뒤 '실행 기록'에서 결과를 확인하세요.");
     } catch (e) { say("runMsg", `실행 요청 실패: ${e.message}`, false); }
   };
 

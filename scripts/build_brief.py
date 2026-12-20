@@ -339,6 +339,12 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
     default_max = int(col.get("default_max_items", 10))
     per_outlet = int(col.get("max_per_outlet", 2))
     prefer_title = bool(col.get("prefer_title_match", True))
+    # 지난 날짜 검색은 구글이 시각 없이 날짜만 주는 기사가 많음(08:00 GMT로 표기) → 그 기사는 시각 표시 생략
+    def pub_label(d: dt.datetime) -> str:
+        if manual_date and d.astimezone(dt.timezone.utc).strftime("%H:%M:%S") == "08:00:00":
+            return d.astimezone(KST).strftime("%m-%d")
+        return fmt_kst(d)
+
     used: set[int] = set()
     sections = []
     for ki, kw in enumerate(keywords):
@@ -377,7 +383,7 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 "link": rep["link"],
                 "outlet": rep["outlet"],
                 "published": rep["published"].astimezone(KST).isoformat(timespec="minutes"),
-                "published_label": fmt_kst(rep["published"]),
+                "published_label": pub_label(rep["published"]),
                 "outlet_count": len(c["outlets"]),
             })
         err = errors.get(ki)

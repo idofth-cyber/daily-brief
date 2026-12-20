@@ -9,6 +9,10 @@ on:
         description: "기준일 YYYY-MM-DD (비우면 실행 시각 기준 직전 24시간)"
         required: false
         default: ""
+      date_to:
+        description: "끝 날짜 YYYY-MM-DD (기간 일괄 수집용, 이 경우 메일은 보내지 않음)"
+        required: false
+        default: ""
       send:
         description: "발송: all=수신자 전체, test=나에게만, none=발송 안 함"
         required: false
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   brief:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -42,10 +46,15 @@ jobs:
         env:
           IN_DATE: ${{ github.event.inputs.date }}
           IN_SEND: ${{ github.event.inputs.send }}
+          IN_TO: ${{ github.event.inputs.date_to }}
           EVENT: ${{ github.event_name }}
         run: |
           if [ -n "$IN_DATE" ] && ! [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
             echo "::error::날짜 형식이 잘못됐습니다: $IN_DATE (YYYY-MM-DD)"; exit 1
+          fi
+          if [ -n "$IN_TO" ]; then
+            [[ "$IN_TO" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::끝 날짜 형식 오류: $IN_TO"; exit 1; }
+            [ -n "$IN_DATE" ] || { echo "::error::기간 수집은 시작 날짜(date)가 필요합니다"; exit 1; }
           fi
           AUTO=$(python -c "import json;print('yes' if json.load(open('config/queries.json'))['schedule'].get('auto_send', True) else 'no')")
           if [ "$EVENT" = "schedule" ]; then
@@ -53,29 +62,46 @@ jobs:
           else
             SEND="${IN_SEND:-test}"
           fi
+          if [ -n "$IN_TO" ]; then SEND=none; fi
           echo "date=$IN_DATE" >> "$GITHUB_OUTPUT"
+          echo "date_to=$IN_TO" >> "$GITHUB_OUTPUT"
           echo "send=$SEND" >> "$GITHUB_OUTPUT"
           echo "기준일=${IN_DATE:-자동(직전 24시간)} / 발송=$SEND / 자동발송설정=$AUTO"
 
-      - name: Collect news and markets
+      - name: Collect, save to repository
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           IN_DATE: ${{ steps.plan.outputs.date }}
-        run: |
-          if [ -n "$IN_DATE" ]; then python scripts/build_brief.py --date "$IN_DATE"; else python scripts/build_brief.py; fi
-          python -c "import json;print('ISSUE=' + json.load(open('docs/data/dates.json'))[0])" >> "$GITHUB_ENV"
-          if [ -n "$IN_DATE" ]; then echo "ISSUE=$IN_DATE" >> "$GITHUB_ENV"; fi
-
-      - name: Save to repository
+          IN_TO: ${{ steps.plan.outputs.date_to }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/brief
-          git diff --staged --quiet && exit 0
-          git commit -m "brief: $ISSUE"
-          for i in 1 2 3; do git pull --rebase --quiet && git push && exit 0; sleep 5; done
-          exit 1
+          save() {
+            git add docs/data docs/brief
+            git diff --staged --quiet && return 0
+            git commit -q -m "brief: $1"
+            for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && return 0; sleep 5; done
+            return 1
+          }
+          if [ -n "$IN_TO" ]; then
+            d="$IN_DATE"; fail=0
+            while [[ ! "$d" > "$IN_TO" ]]; do
+              echo "::group::$d"
+              if python scripts/build_brief.py --date "$d"; then save "$d"; else echo "::warning::$d 수집 실패"; fail=$((fail+1)); fi
+              echo "::endgroup::"
+              d=$(date -I -d "$d + 1 day")
+            done
+            echo "ISSUE=$IN_TO" >> "$GITHUB_ENV"
+            [ "$fail" -eq 0 ] || { echo "::error::$fail개 날짜 실패"; exit 1; }
+          elif [ -n "$IN_DATE" ]; then
+            python scripts/build_brief.py --date "$IN_DATE"; save "$IN_DATE"
+            echo "ISSUE=$IN_DATE" >> "$GITHUB_ENV"
+          else
+            python scripts/build_brief.py
+            ISSUE=$(TZ=Asia/Seoul date +%F); save "$ISSUE"
+            echo "ISSUE=$ISSUE" >> "$GITHUB_ENV"
+          fi
 
       - name: Send email
         if: steps.plan.outputs.send != 'none'
