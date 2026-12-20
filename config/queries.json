@@ -1,61 +1,344 @@
 {
+  "brief": {
+    "title": "프로본부 모닝 브리프",
+    "subtitle": "부동산 · 시장 리서치",
+    "site_url": "https://idofth-cyber.github.io/daily-brief/",
+    "timezone": "Asia/Seoul"
+  },
+  "schedule": {
+    "auto_send": true,
+    "send_time": "06:30"
+  },
   "repo": {
     "owner": "idofth-cyber",
     "name": "daily-brief",
-    "config_path": "config/queries.json",
-    "data_dir": "docs/data",
-    "dates_file": "dates.json",
-    "timezone": "Asia/Seoul",
-    "date_format": "%Y-%m-%d",
-    "updated_at_format": "%Y-%m-%d %H:%M KST",
-    "commit_message": "chore: update brief query config from admin"
+    "branch": "main",
+    "workflow_file": "brief.yml"
   },
   "collector": {
-    "default_max_items": 5,
-    "fetch_multiplier": 3,
-    "rss_window": "when:1d",
-    "rate_window": "when:7d",
-    "rss_locale": "hl=ko&gl=KR&ceid=KR:ko",
-    "chart_range": "1y",
-    "chart_interval": "1d",
-    "yoy_days": 365,
-    "request_timeout_sec": 15,
-    "user_agent": "Mozilla/5.0",
-    "rate_regex": "([0-9]+\\.[0-9]{1,3})\\s*%",
-    "rate_scan_limit": 8,
-    "title_strip_regex": "[^0-9a-zA-Z가-힣]",
-    "outlet_split_regex": "^(.*)\\s+-\\s+([^-]+)$",
-    "source_label": "GoogleRSS",
-    "fallback_link": "#",
-    "fallback_change_label": "보도참고",
-    "missing_value": "-",
-    "arrows": { "up": "▲", "down": "▼", "flat": "-" },
-    "directions": { "up": "up", "down": "down", "flat": "flat" }
+    "default_max_items": 10,
+    "max_per_outlet": 2,
+    "similarity_threshold": 0.35,
+    "request_timeout_sec": 20,
+    "prefer_title_match": true,
+    "min_keyword_share": 0.2,
+    "cluster_merge_threshold": 0.4
   },
-  "market_indicators": [
-    { "label": "원/달러 환율", "symbol": "KRW=X", "unit": "원" },
-    { "label": "국고채 3년", "query": "국고채 3년물 금리", "unit": "%" },
-    { "label": "국고채 10년", "query": "국고채 10년물 금리", "unit": "%" },
-    { "label": "CD 91일", "query": "CD금리 91일", "unit": "%" },
-    { "label": "코스피", "symbol": "^KS11", "unit": "pt" },
-    { "label": "코스닥", "symbol": "^KQ11", "unit": "pt" },
-    { "label": "나스닥", "symbol": "^IXIC", "unit": "pt" },
-    { "label": "다우", "symbol": "^DJI", "unit": "pt" }
+  "filters": {
+    "ad_title_patterns": [
+      "^\\s*\\[(광고|AD|PR)\\]",
+      "모델하우스\\s*(오픈|개관)",
+      "선착순\\s*(분양|계약|동호수)",
+      "잔여\\s*세대",
+      "할인\\s*분양",
+      "이벤트",
+      "경품",
+      "캐시백",
+      "특판"
+    ],
+    "excluded_domains": [
+      "blog.naver.com",
+      "post.naver.com",
+      "cafe.naver.com",
+      "tistory.com",
+      "brunch.co.kr",
+      "blog.daum.net",
+      "campaigns.do",
+      "minsimnews.com",
+      "oquefazercuritiba.com.br",
+      "lawtalk.co.kr",
+      "dosyahaber.com"
+    ],
+    "excluded_outlets": [
+      "Naver Blog",
+      "네이버 블로그",
+      "티스토리",
+      "브런치스토리",
+      "로톡"
+    ],
+    "min_title_length": 12
+  },
+  "major_outlets": [
+    "연합뉴스",
+    "뉴시스",
+    "뉴스1",
+    "연합인포맥스",
+    "KBS",
+    "MBC",
+    "SBS",
+    "YTN",
+    "JTBC",
+    "MBN",
+    "연합뉴스TV",
+    "채널A",
+    "TV조선",
+    "SBS Biz",
+    "한국경제TV",
+    "조선일보",
+    "중앙일보",
+    "동아일보",
+    "한겨레",
+    "경향신문",
+    "한국일보",
+    "국민일보",
+    "서울신문",
+    "세계일보",
+    "문화일보",
+    "매일경제",
+    "한국경제",
+    "서울경제",
+    "머니투데이",
+    "이데일리",
+    "파이낸셜뉴스",
+    "아시아경제",
+    "헤럴드경제",
+    "아주경제",
+    "조선비즈",
+    "비즈니스포스트",
+    "더벨",
+    "뉴스핌",
+    "대한경제",
+    "건설경제",
+    "하우징헤럴드",
+    "한국주택경제",
+    "부동산R114",
+    "땅집고"
   ],
-  "categories": [
-    { "name": "부동산PF", "query": "부동산PF", "boost_words": ["PF", "금융", "보증", "금리"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "시행사", "query": "시행사", "boost_words": ["PF", "분양", "사업장"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "시공사", "query": "시공사", "boost_words": ["도급", "착공", "입찰"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "자산운용사", "query": "자산운용사", "boost_words": ["펀드", "대체투자", "AUM"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "신탁사", "query": "신탁사", "boost_words": ["책임준공", "차입형", "관리형"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "리츠", "query": "리츠", "boost_words": ["상장", "배당", "자산편입"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "정비사업", "query": "정비사업", "boost_words": ["시공사", "조합", "추진위"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "HUG", "query": "HUG 주택도시보증공사", "boost_words": ["PF보증", "분양보증", "임대"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "부동산정책", "query": "부동산 정책", "boost_words": ["규제", "대출", "공급대책"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "재건축", "query": "재건축", "boost_words": ["안전진단", "조합설립", "용적률"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "재개발", "query": "재개발", "boost_words": ["관리처분", "이주", "정비구역"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "인프라에너지", "query": "인프라 에너지", "boost_words": ["전력", "수소", "송전", "BESS"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "민투사업", "query": "민투사업 BTO BTL", "boost_words": ["협약", "PIMAC", "실시계획"], "exclude_words": ["채용", "부고", "인사", "광고"] },
-    { "name": "하나금융", "query": "하나금융", "boost_words": ["하나은행", "IB", "실적"], "exclude_words": ["채용", "부고", "인사", "광고"] }
+  "keywords": [
+    {
+      "name": "부동산PF",
+      "queries": [
+        "부동산PF"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "시행사",
+      "queries": [
+        "시행사",
+        "엠디엠",
+        "HM그룹"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "시공사",
+      "queries": [
+        "시공사 -원전",
+        "현대건설",
+        "GS건설",
+        "호반건설",
+        "포스코이앤씨 OR 포스코건설",
+        "삼성물산",
+        "DL이앤씨"
+      ],
+      "exclude_words": [
+        "원전"
+      ]
+    },
+    {
+      "name": "자산운용사",
+      "queries": [
+        "자산운용사 부동산",
+        "이지스자산운용",
+        "코람코자산운용"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "신탁사",
+      "queries": [
+        "신탁사"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "리츠",
+      "queries": [
+        "리츠 부동산",
+        "상장리츠",
+        "리츠 자산"
+      ],
+      "exclude_words": [
+        "리츠칼튼",
+        "리츠크래커"
+      ]
+    },
+    {
+      "name": "정비사업",
+      "queries": [
+        "정비사업 (재건축 OR 재개발 OR 조합) -농촌 -자동차"
+      ],
+      "exclude_words": [
+        "농촌",
+        "자동차"
+      ]
+    },
+    {
+      "name": "HUG",
+      "queries": [
+        "HUG OR 주택도시보증공사"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "HF",
+      "queries": [
+        "한국주택금융공사 OR 주택금융공사 OR 보금자리론"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "부동산 정책",
+      "queries": [
+        "부동산 정책"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "재건축",
+      "queries": [
+        "재건축"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "재개발",
+      "queries": [
+        "재개발"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "인프라 에너지",
+      "queries": [
+        "풍력 (육상 OR 해상)",
+        "발전공기업 OR 발전자회사",
+        "신재생에너지",
+        "복합발전",
+        "태양광",
+        "환경 인프라"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "민투사업",
+      "queries": [
+        "민간투자사업",
+        "민자도로",
+        "민자철도",
+        "환경 민간투자"
+      ],
+      "exclude_words": []
+    },
+    {
+      "name": "하나금융",
+      "queries": [
+        "하나금융",
+        "하나은행",
+        "하나증권",
+        "하나카드",
+        "하나캐피탈",
+        "함영주",
+        "강성묵"
+      ],
+      "exclude_words": [
+        "하나시티즌",
+        "대전하나",
+        "K리그",
+        "축구",
+        "배구",
+        "농구",
+        "골프",
+        "프로농구",
+        "선수"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "label": "원/달러 환율",
+      "kind": "index",
+      "decimals": 2,
+      "ecos": {
+        "stat": "731Y001",
+        "item": "0000001"
+      },
+      "yahoo": "KRW=X"
+    },
+    {
+      "label": "코스피",
+      "kind": "index",
+      "decimals": 2,
+      "ecos": {
+        "stat": "802Y001",
+        "item": "0001000"
+      },
+      "yahoo": "^KS11"
+    },
+    {
+      "label": "코스닥",
+      "kind": "index",
+      "decimals": 2,
+      "ecos": {
+        "stat": "802Y001",
+        "item": "0089000"
+      },
+      "yahoo": "^KQ11"
+    },
+    {
+      "label": "CD금리(91일물)",
+      "kind": "rate",
+      "decimals": 2,
+      "ecos": {
+        "stat": "817Y002",
+        "item": "010502000"
+      }
+    },
+    {
+      "label": "한국 국고채 3년물",
+      "kind": "rate",
+      "decimals": 3,
+      "ecos": {
+        "stat": "817Y002",
+        "item": "010200000"
+      }
+    },
+    {
+      "label": "한국 국고채 10년물",
+      "kind": "rate",
+      "decimals": 3,
+      "ecos": {
+        "stat": "817Y002",
+        "item": "010210000"
+      }
+    },
+    {
+      "label": "미국 다우존스",
+      "kind": "index",
+      "decimals": 2,
+      "fred": "DJIA",
+      "yahoo": "^DJI"
+    },
+    {
+      "label": "미국 나스닥",
+      "kind": "index",
+      "decimals": 2,
+      "fred": "NASDAQCOM",
+      "yahoo": "^IXIC"
+    },
+    {
+      "label": "미국 국채 3년물",
+      "kind": "rate",
+      "decimals": 2,
+      "fred": "DGS3"
+    },
+    {
+      "label": "미국 국채 10년물",
+      "kind": "rate",
+      "decimals": 2,
+      "fred": "DGS10",
+      "yahoo": "^TNX"
+    }
   ]
 }

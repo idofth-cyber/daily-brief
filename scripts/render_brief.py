@@ -1,0 +1,132 @@
+"""브리프 JSON → HTML (웹사이트와 메일이 같은 화면을 쓰도록 한 곳에서 생성).
+
+python scripts/render_brief.py 2026-12-14   # docs/brief/2026-12-14.html 생성
+"""
+from __future__ import annotations
+
+import json
+import sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "docs" / "data"
+OUT_DIR = ROOT / "docs" / "brief"
+
+TEAL_DARK = "#005b5c"
+TEAL = "#008485"
+UP = "#d63031"
+DOWN = "#1a5fb4"
+GRAY = "#888888"
+LINE = "#e2eceb"
+
+
+def _safe_url(u: str) -> str:
+    return escape(u) if u.startswith(("https://", "http://")) else "#"
+
+
+def _dir_color(d: str) -> str:
+    return {"up": UP, "down": DOWN}.get(d, GRAY)
+
+
+def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
+    secs = p.get("sections", [])
+    out = []
+    a = out.append
+    a(f'<table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f6f5;font-family:'
+      f"'Malgun Gothic','Apple SD Gothic Neo',sans-serif;\"><tr><td align=\"center\" style=\"padding:20px 10px;\">")
+    a('<table width="100%" cellpadding="0" cellspacing="0" style="max-width:720px;background:#ffffff;'
+      f'border:1px solid #d9eae8;border-radius:8px;">')
+
+    # 머리
+    a(f'<tr><td style="background:{TEAL_DARK};padding:22px 26px;border-radius:8px 8px 0 0;color:#ffffff;">')
+    a(f'<div style="font-size:12px;color:#cfe9e8;">부동산 · 시장 리서치</div>')
+    a(f'<div style="font-size:22px;font-weight:700;margin-top:4px;color:#ffffff;">{escape(p.get("title", "모닝 브리프"))}</div>')
+    a(f'<div style="font-size:13px;color:#e6f4f3;margin-top:8px;">{escape(p["date"])} ({escape(p.get("weekday", ""))}) · '
+      f'수집 기간 {escape(p["window"]["label"])} · 총 {p.get("total", 0)}건</div>')
+    if for_email and site_url:
+        a(f'<div style="margin-top:10px;"><a href="{_safe_url(site_url)}?d={escape(p["date"])}" '
+          f'style="color:#ffffff;font-size:12px;text-decoration:underline;">웹에서 보기 · 지난 브리프 →</a></div>')
+    a('</td></tr>')
+
+    # 목차
+    a('<tr><td style="padding:16px 26px 0;">')
+    for i, s in enumerate(secs):
+        n = len(s["items"])
+        color = TEAL if n else "#aaaaaa"
+        a(f'<a href="#kw{i}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #d9eae8;'
+          f'border-radius:12px;font-size:12px;color:#333333;text-decoration:none;">{escape(s["name"])} '
+          f'<b style="color:{color};">{n}</b></a>')
+    a('</td></tr>')
+
+    a('<tr><td style="padding:0 26px;">')
+
+    # 주요 금융지표
+    a(_section_head("주요 금융지표 현황", f'({p.get("market_date", "")} 기준)'))
+    th = (f'padding:8px 6px;font-size:12px;color:#555555;font-weight:600;border-bottom:2px solid {TEAL_DARK};')
+    a('<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">')
+    a(f'<tr><th style="{th}text-align:left;">주요 지표</th><th style="{th}text-align:right;">수치·종가</th>'
+      f'<th style="{th}text-align:right;">전일 대비</th><th style="{th}text-align:right;">1년 전 동일 날짜 대비</th></tr>')
+    td = f'padding:8px 6px;font-size:13px;border-bottom:1px solid {LINE};'
+    nw = 'white-space:nowrap;'
+    for m in p.get("markets", []):
+        date_note = ""
+        if m.get("value_date"):
+            date_note = f'<span style="font-size:11px;color:#999999;"> ({escape(m["value_date"][5:])})</span>'
+        note = ""
+        if m.get("note") and m.get("value") == "-":
+            note = '<div style="font-size:11px;color:#999999;">수집 실패</div>'
+        a(f'<tr><td style="{td}text-align:left;color:#111111;">{escape(m["label"])}{note}</td>'
+          f'<td style="{td}{nw}text-align:right;color:#111111;"><b>{escape(m["value"])}</b>{date_note}</td>'
+          f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["change_dir"])};">{escape(m["change"])}</td>'
+          f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["yoy_dir"])};">{escape(m["yoy"])}</td></tr>')
+    a('</table>')
+    a('<div style="font-size:11px;color:#999999;margin-top:6px;">기준일에 값이 없으면(휴장 등) 직전 값과 날짜를 표시. '
+      '국내: 한국은행 ECOS · 미국: FRED. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교.</div>')
+
+    # 키워드별 기사
+    for i, s in enumerate(secs):
+        a(f'<a name="kw{i}" id="kw{i}"></a>')
+        a(_section_head(s["name"], f'{len(s["items"])}건'))
+        if s.get("error"):
+            a(f'<div style="font-size:13px;color:{UP};padding:8px 0;">{escape(s["error"])}</div>')
+        if not s["items"] and not s.get("error"):
+            a('<div style="font-size:13px;color:#999999;padding:8px 0;">해당 기간에 수집된 기사가 없습니다.</div>')
+        if s["items"]:
+            a('<table width="100%" cellpadding="0" cellspacing="0">')
+            for n, it in enumerate(s["items"], 1):
+                multi = ""
+                if it.get("outlet_count", 1) >= 2:
+                    multi = f' · <b style="color:{TEAL};">{it["outlet_count"]}개 언론 보도</b>'
+                a(f'<tr><td style="padding:9px 0;border-bottom:1px solid {LINE};">'
+                  f'<div style="font-size:15px;line-height:1.45;"><span style="color:#999999;margin-right:6px;">{n}.</span>'
+                  f'<a href="{_safe_url(it["link"])}" target="_blank" style="color:#111111;text-decoration:none;">'
+                  f'{escape(it["title"])}</a></div>'
+                  f'<div style="font-size:12px;color:#888888;margin-top:3px;padding-left:20px;">'
+                  f'{escape(it.get("outlet") or "")} · {escape(it.get("published_label", ""))}{multi}</div></td></tr>')
+            a('</table>')
+
+    a('</td></tr>')
+    a(f'<tr><td style="padding:22px 26px;font-size:11px;color:#999999;border-top:1px solid {LINE};">'
+      f'출처: Google News RSS · 순위: 같은 소식을 다룬 언론사 수 → 주요 언론사 → 관련도 · '
+      f'생성 {escape(p.get("generated_at", "")[:16].replace("T", " "))} KST</td></tr>')
+    a('</table></td></tr></table>')
+    return "".join(out)
+
+
+def _section_head(name: str, sub: str) -> str:
+    return (f'<div style="font-size:17px;font-weight:700;color:{TEAL_DARK};border-left:4px solid {TEAL};'
+            f'padding-left:9px;margin:26px 0 6px;">{escape(name)} '
+            f'<span style="font-size:12px;font-weight:400;color:#888888;">{escape(sub)}</span></div>')
+
+
+def write_page(date: str) -> Path:
+    p = json.loads((DATA_DIR / f"{date}.json").read_text(encoding="utf-8"))
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = OUT_DIR / f"{date}.html"
+    path.write_text(render(p), encoding="utf-8")
+    return path
+
+
+if __name__ == "__main__":
+    print(write_page(sys.argv[1]))

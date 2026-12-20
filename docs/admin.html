@@ -3,176 +3,450 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daily Brief - 관리자 설정</title>
+  <meta name="robots" content="noindex" />
+  <title>프로본부 모닝 브리프 · 관리자</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 24px 16px; background: #f1f6f5; color: #111827; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; background: linear-gradient(135deg, #005b5c, #008485); color: #fff; padding: 16px 20px; border-radius: 8px; }
-    h1 { margin: 0; font-size: 18px; }
-    .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
-    label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #005b5c; }
-    input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
-    .cat-card { border: 1px solid #e2eceb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fcfc; }
-    .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    button, a.btn { padding: 9px 15px; border-radius: 6px; border: 1px solid #008485; background: #fff; color: #005b5c; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif; max-width: 920px; margin: 0 auto; padding: 20px 14px 60px; background: #f1f6f5; color: #111827; }
+    header { display: flex; justify-content: space-between; align-items: center; background: #005b5c; color: #fff; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px; }
+    header h1 { margin: 0; font-size: 17px; }
+    header a { color: #fff; font-size: 12px; }
+    .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    h2 { font-size: 15px; color: #005b5c; margin: 0 0 10px; }
+    label { display: block; font-weight: 700; font-size: 12px; margin: 10px 0 4px; color: #005b5c; }
+    input, textarea, select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    textarea { min-height: 70px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    button { padding: 8px 14px; border-radius: 6px; border: 1px solid #008485; background: #fff; color: #005b5c; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
     button.primary { background: #008485; color: #fff; }
+    button.small { padding: 4px 8px; font-size: 12px; flex: 0 0 auto; }
+    button.danger { border-color: #d63031; color: #d63031; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tabs button.on { background: #008485; color: #fff; }
+    .card { border: 1px solid #e2eceb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fcfc; }
+    .card-head { display: flex; gap: 6px; align-items: center; }
+    .card-head .num { flex: 0 0 26px; color: #888; font-size: 13px; }
+    .hint { font-size: 12px; color: #6b7280; margin-top: 4px; line-height: 1.5; }
+    .msg { font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 18px; }
+    .ok { color: #008485; } .err { color: #d63031; }
     .hidden { display: none; }
-    #msg { font-size: 13px; margin-top: 10px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #e2eceb; text-align: left; }
+    th { color: #555; font-size: 12px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+    .p-ok { background: #e0f2f1; color: #005b5c; } .p-bad { background: #fde8e8; color: #b91c1c; } .p-run { background: #fff7e0; color: #8a6100; }
+    code { background: #eef5f4; padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>카테고리별 Query · ITEM 수 관리자</h1>
-    <a class="btn" style="color:#fff;border-color:rgba(255,255,255,.5);background:transparent;" href="index.html">← 브리프로 돌아가기</a>
+    <h1>프로본부 모닝 브리프 · 관리자</h1>
+    <a href="index.html">← 브리프로</a>
   </header>
 
-  <div id="gatePanel" class="panel">
-    <label for="patInput">관리자 인증 (GitHub Fine-grained PAT — Contents: Read & Write)</label>
-    <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
-    <div class="actions">
-      <button class="primary" id="authBtn">인증 및 설정 불러오기</button>
-    </div>
-    <div id="gateMsg" style="font-size:12px;color:#d63031;margin-top:8px;"></div>
+  <!-- 로그인 -->
+  <div id="loginPanel" class="panel hidden">
+    <h2>관리자 로그인</h2>
+    <label for="pw">비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password" />
+    <div class="row" style="margin-top:10px;"><button class="primary" id="loginBtn" style="flex:0 0 auto;">로그인</button></div>
+    <div class="msg" id="loginMsg"></div>
   </div>
 
-  <div id="editorPanel" class="hidden">
-    <div class="panel">
-      <label for="defaultMax">기본 최대 ITEM 수 (카테고리 개별 값 미지정 시 적용)</label>
-      <input id="defaultMax" type="number" min="1" style="width:120px;" />
+  <!-- 최초 설정 -->
+  <div id="setupPanel" class="panel hidden">
+    <h2>최초 설정 (한 번만)</h2>
+    <div class="hint">GitHub 토큰을 비밀번호로 암호화해 저장소에 저장합니다. 이후에는 비밀번호만 입력하면 됩니다.<br>
+      비밀번호는 <b>12자 이상</b>으로 정해 주세요. 암호화된 파일이 공개 저장소에 있어서 짧으면 위험합니다.</div>
+    <label for="setupPat">GitHub 토큰 (github_pat_…)</label>
+    <input id="setupPat" type="password" autocomplete="off" />
+    <label for="setupPw">새 관리자 비밀번호</label>
+    <input id="setupPw" type="password" autocomplete="new-password" />
+    <label for="setupPw2">비밀번호 확인</label>
+    <input id="setupPw2" type="password" autocomplete="new-password" />
+    <div class="row" style="margin-top:10px;"><button class="primary" id="setupBtn" style="flex:0 0 auto;">설정 완료</button></div>
+    <div class="msg" id="setupMsg"></div>
+  </div>
+
+  <!-- 관리 화면 -->
+  <div id="app" class="hidden">
+    <div class="tabs" id="tabs">
+      <button data-tab="kw" class="on">키워드</button>
+      <button data-tab="rcpt">수신자</button>
+      <button data-tab="sched">발송 설정</button>
+      <button data-tab="run">수동 실행</button>
+      <button data-tab="log">실행 기록</button>
+      <button data-tab="pwd">비밀번호</button>
+      <button id="logoutBtn" style="margin-left:auto;">로그아웃</button>
     </div>
 
-    <div id="catList" class="panel"></div>
+    <section id="tab-kw">
+      <div class="panel">
+        <h2>수집 기본값</h2>
+        <div class="row">
+          <div><label for="defMax">키워드당 최대 소식 수</label><input id="defMax" type="number" min="1" max="30" /></div>
+          <div><label for="perOutlet">한 키워드 안 같은 언론사 최대</label><input id="perOutlet" type="number" min="1" max="10" /></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>키워드 (위에서부터 순서대로 검색·표시)</h2>
+        <div class="hint">검색어는 한 줄에 하나씩 넣고, 각각 검색해서 합칩니다. 구글뉴스 문법을 쓸 수 있어요: <code>A OR B</code>, 제외는 <code>-단어</code>.<br>
+          같은 소식이 여러 키워드에 걸리면 위쪽 키워드에만 표시됩니다.</div>
+        <div id="kwList" style="margin-top:10px;"></div>
+        <button id="kwAdd">+ 키워드 추가</button>
+      </div>
+      <div class="row"><button class="primary" id="kwSave" style="flex:0 0 auto;">저장 (다음 수집부터 반영)</button></div>
+      <div class="msg" id="kwMsg"></div>
+    </section>
 
-    <div class="actions">
-      <button class="primary" id="saveBtn">GitHub에 즉시 저장(Commit)</button>
-      <button id="lockBtn">잠금</button>
-    </div>
-    <div id="msg"></div>
+    <section id="tab-rcpt" class="hidden">
+      <div class="panel">
+        <h2>수신자 (숨은참조로 발송)</h2>
+        <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다.</div>
+        <div class="row" style="margin-top:10px;">
+          <input id="rcptNew" type="email" placeholder="name@hanafn.com" />
+          <button id="rcptAddBtn" class="small">추가</button>
+        </div>
+        <table style="margin-top:10px;"><tbody id="rcptList"></tbody></table>
+      </div>
+      <div class="row"><button class="primary" id="rcptSave" style="flex:0 0 auto;">저장</button></div>
+      <div class="msg" id="rcptMsg"></div>
+    </section>
+
+    <section id="tab-sched" class="hidden">
+      <div class="panel">
+        <h2>자동 발송</h2>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#111;">
+          <input id="autoSend" type="checkbox" style="width:auto;" /> 매일 자동으로 수신자 전체에게 발송
+        </label>
+        <div class="hint">꺼도 매일 수집은 계속되어 홈페이지에는 브리프가 올라옵니다. 메일만 나가지 않습니다.</div>
+        <label for="sendTime">예약 실행 시각 (KST)</label>
+        <input id="sendTime" type="time" step="300" style="max-width:160px;" />
+        <div class="hint">GitHub Actions는 보통 10~30분 늦게 시작합니다. 07:00 도착을 원하면 06:30 정도로 두세요. 매일 365일 실행됩니다.</div>
+      </div>
+      <div class="row"><button class="primary" id="schedSave" style="flex:0 0 auto;">저장</button></div>
+      <div class="msg" id="schedMsg"></div>
+    </section>
+
+    <section id="tab-run" class="hidden">
+      <div class="panel">
+        <h2>지금 수집·발송</h2>
+        <label for="runDate">기준일 (비우면 지금 기준 직전 24시간)</label>
+        <input id="runDate" type="date" style="max-width:200px;" />
+        <label>발송</label>
+        <div class="row" style="font-size:14px;">
+          <label style="font-weight:400;color:#111;"><input type="radio" name="send" value="test" checked style="width:auto;"> 나에게만 테스트</label>
+          <label style="font-weight:400;color:#111;"><input type="radio" name="send" value="all" style="width:auto;"> 수신자 전체</label>
+          <label style="font-weight:400;color:#111;"><input type="radio" name="send" value="none" style="width:auto;"> 발송 안 함(수집만)</label>
+        </div>
+        <div class="row" style="margin-top:12px;"><button class="primary" id="runBtn" style="flex:0 0 auto;">실행</button></div>
+        <div class="hint">실행에는 보통 2~5분 걸립니다. 진행 상황은 '실행 기록'에서 확인하세요.</div>
+      </div>
+      <div class="msg" id="runMsg"></div>
+    </section>
+
+    <section id="tab-log" class="hidden">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0;">최근 실행</h2><button id="logRefresh" class="small">새로고침</button></div>
+        <table style="margin-top:10px;"><thead><tr><th>시작 (KST)</th><th>방식</th><th>결과</th><th>소요</th><th></th></tr></thead><tbody id="logList"></tbody></table>
+      </div>
+      <div class="msg" id="logMsg"></div>
+    </section>
+
+    <section id="tab-pwd" class="hidden">
+      <div class="panel">
+        <h2>관리자 비밀번호 변경</h2>
+        <label for="newPw">새 비밀번호 (12자 이상)</label><input id="newPw" type="password" autocomplete="new-password" />
+        <label for="newPw2">새 비밀번호 확인</label><input id="newPw2" type="password" autocomplete="new-password" />
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;color:#111;margin-top:12px;">
+          <input id="newPatToggle" type="checkbox" style="width:auto;"> GitHub 토큰도 새로 바꾸기 (토큰 만료·교체 시)
+        </label>
+        <input id="newPat" type="password" class="hidden" placeholder="새 github_pat_…" autocomplete="off" />
+        <div class="row" style="margin-top:10px;"><button class="primary" id="pwdSave" style="flex:0 0 auto;">변경</button></div>
+      </div>
+      <div class="msg" id="pwdMsg"></div>
+    </section>
   </div>
 
   <script>
-    const CONFIG_URL = "../config/queries.json";
-    let sessionToken = "";
-    let fileSha = "";
-    let repoMeta = null;
-    let currentCfg = {};
-    let categories = [];
+  const OWNER = "idofth-cyber", REPO = "daily-brief", BRANCH = "main";
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const VAULT_PATH = "config/admin_vault.json", CFG_PATH = "config/queries.json";
+  const RCPT_PATH = "config/recipients.enc", WF_PATH = ".github/workflows/brief.yml", WF = "brief.yml";
+  const ITER = 310000;
 
-    function parseList(val) {
-      return val.split(",").map(s => s.trim()).filter(Boolean);
+  let S = { pat: "", rkey: "", cfg: null, cfgSha: "", rcpt: [], rcptSha: null, vaultSha: null, salt: null };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const say = (id, text, ok = true) => { const el = $(id); el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
+
+  // ---------- 바이트/암호화
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const utf8 = s => new TextEncoder().encode(s);
+  const fromUtf8 = b => new TextDecoder().decode(b);
+  const b64utf8 = s => { let bin = ""; utf8(s).forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
+  const unb64utf8 = s => fromUtf8(unb64(s.replace(/\n/g, "")));
+
+  async function pwKey(pw, salt, usage) {
+    const base = await crypto.subtle.importKey("raw", utf8(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, base,
+      { name: "AES-GCM", length: 256 }, false, usage);
+  }
+  async function aesEncrypt(key, text) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, utf8(text));
+    return { iv: b64(iv), data: b64(data) };
+  }
+  async function aesDecrypt(key, blob) {
+    const out = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(blob.iv) }, key, unb64(blob.data));
+    return fromUtf8(out);
+  }
+  const rawKey = (k, usage) => crypto.subtle.importKey("raw", unb64(k), "AES-GCM", false, usage);
+
+  // ---------- GitHub API
+  async function gh(path, opt = {}, token = S.pat) {
+    const res = await fetch(`${API}${path}`, { ...opt, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+    if (!res.ok) { const t = await res.text(); throw new Error(`GitHub ${res.status}: ${t.slice(0, 160)}`); }
+    return res.status === 204 ? null : res.json();
+  }
+  async function getFile(path, token) {
+    try { const d = await gh(`/contents/${path}?ref=${BRANCH}&t=${Date.now()}`, {}, token); return { sha: d.sha, text: unb64utf8(d.content) }; }
+    catch (e) { if (String(e).includes("404")) return { sha: null, text: null }; throw e; }
+  }
+  async function putFile(path, text, sha, message, token) {
+    const body = { message, content: b64utf8(text), branch: BRANCH }; if (sha) body.sha = sha;
+    const d = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify(body) }, token);
+    return d.content.sha;
+  }
+  async function setSecret(name, value, token) {
+    if (!window.sodium) {
+      await loadScript("https://cdn.jsdelivr.net/npm/libsodium@0.7.15/dist/modules/libsodium.js");
+      await loadScript("https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/modules/libsodium-wrappers.js");
     }
+    await sodium.ready;
+    const pk = await gh(`/actions/secrets/public-key`, {}, token);
+    const sealed = sodium.crypto_box_seal(sodium.from_string(value), sodium.from_base64(pk.key, sodium.base64_variants.ORIGINAL));
+    await gh(`/actions/secrets/${name}`, { method: "PUT", body: JSON.stringify({ encrypted_value: sodium.to_base64(sealed, sodium.base64_variants.ORIGINAL), key_id: pk.key_id }) }, token);
+  }
+  const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("스크립트 로드 실패")); document.head.appendChild(s); });
 
-    function renderCategories() {
-      const defMax = Number(document.getElementById("defaultMax").value);
-      const wrap = document.getElementById("catList");
-      wrap.innerHTML = `<label>카테고리별 Query 조건 (${categories.length}개)</label>` + categories.map((c, idx) => {
-        const itemVal = (c.max_items !== undefined && c.max_items !== null) ? c.max_items : defMax;
-        return `
-          <div class="cat-card" data-idx="${idx}">
-            <div class="cat-head">
-              <b>${c.name}</b>
-              <label style="margin:0;display:flex;align-items:center;gap:6px;">
-                최대 ITEM
-                <input type="number" class="c-max" min="1" value="${itemVal}" style="width:80px;" />
-              </label>
-            </div>
-            <div class="grid-2">
-              <div>
-                <small>검색 Query</small>
-                <input type="text" class="c-query" value="${(c.query ?? c.name).replace(/"/g, """)}" />
-              </div>
-              <div>
-                <small>강조 단어 (쉼표 구분)</small>
-                <input type="text" class="c-boost" value="${(c.boost_words ?? []).join(", ")}" />
-              </div>
-            </div>
-            <div style="margin-top:8px;">
-              <small>제외 단어 (쉼표 구분)</small>
-              <input type="text" class="c-exclude" value="${(c.exclude_words ?? []).join(", ")}" />
-            </div>
-          </div>
-        `;
-      }).join("");
+  // ---------- 시작: 금고 파일 유무로 로그인/최초설정 결정
+  let vaultBlob = null;
+  (async () => {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${VAULT_PATH}?t=${Date.now()}`);
+      if (r.ok) { vaultBlob = await r.json(); $("loginPanel").classList.remove("hidden"); $("pw").focus(); }
+      else $("setupPanel").classList.remove("hidden");
+    } catch (e) { $("setupPanel").classList.remove("hidden"); }
+  })();
+
+  $("pw").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+  $("loginBtn").onclick = async () => {
+    say("loginMsg", "확인 중…");
+    try {
+      const key = await pwKey($("pw").value, unb64(vaultBlob.salt), ["decrypt"]);
+      const v = JSON.parse(await aesDecrypt(key, vaultBlob));
+      S.pat = v.pat; S.rkey = v.rkey; S.salt = vaultBlob.salt;
+    } catch (e) { say("loginMsg", "비밀번호가 맞지 않습니다.", false); return; }
+    $("pw").value = "";
+    try { await enterApp(); } catch (e) { say("loginMsg", `로그인은 됐지만 GitHub 접근에 실패했습니다. 토큰이 만료됐을 수 있어요. (${e.message})`, false); }
+  };
+
+  $("setupBtn").onclick = async () => {
+    const pat = $("setupPat").value.trim(), pw = $("setupPw").value, pw2 = $("setupPw2").value;
+    if (!pat.startsWith("github_pat_") && !pat.startsWith("ghp_")) return say("setupMsg", "GitHub 토큰 형식이 아닙니다.", false);
+    if (pw.length < 12) return say("setupMsg", "비밀번호는 12자 이상이어야 합니다.", false);
+    if (pw !== pw2) return say("setupMsg", "비밀번호 확인이 일치하지 않습니다.", false);
+    try {
+      say("setupMsg", "토큰 확인 중…");
+      await gh("", {}, pat);
+      const existing = await getFile(VAULT_PATH, pat);
+      if (existing.sha) return say("setupMsg", "이미 설정돼 있습니다. 새로고침 후 로그인하세요.", false);
+      say("setupMsg", "수신자 암호화 키를 만들고 GitHub Secret(RECIPIENTS_KEY)에 등록 중…");
+      const rkey = b64(crypto.getRandomValues(new Uint8Array(32)));
+      await setSecret("RECIPIENTS_KEY", rkey, pat);
+      S.pat = pat; S.rkey = rkey;
+      await saveVault(pw, null);
+      $("setupPat").value = $("setupPw").value = $("setupPw2").value = "";
+      $("setupPanel").classList.add("hidden");
+      await enterApp();
+      say("kwMsg", "최초 설정 완료! 다음부터는 비밀번호만 입력하면 됩니다.");
+    } catch (e) { say("setupMsg", `실패: ${e.message}`, false); }
+  };
+
+  async function saveVault(pw, sha) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await pwKey(pw, salt, ["encrypt"]);
+    const enc = await aesEncrypt(key, JSON.stringify({ pat: S.pat, rkey: S.rkey }));
+    const blob = { v: 1, iter: ITER, salt: b64(salt), ...enc };
+    S.vaultSha = await putFile(VAULT_PATH, JSON.stringify(blob, null, 1) + "\n", sha, "admin: update vault", S.pat);
+  }
+
+  async function enterApp() {
+    const c = await getFile(CFG_PATH);
+    S.cfg = JSON.parse(c.text); S.cfgSha = c.sha;
+    const r = await getFile(RCPT_PATH);
+    S.rcptSha = r.sha;
+    S.rcpt = r.text ? JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(r.text))) : [];
+    $("loginPanel").classList.add("hidden"); $("app").classList.remove("hidden");
+    renderKw(); renderRcpt(); renderSched();
+  }
+
+  $("logoutBtn").onclick = () => { S = { pat: "", rkey: "" }; location.reload(); };
+  document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#tabs button[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("section[id^=tab-]").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
+    if (b.dataset.tab === "log") loadRuns();
+  });
+
+  // ---------- 키워드
+  function readKwForm() {
+    return [...document.querySelectorAll(".kw-card")].map(card => {
+      const old = S.cfg.keywords[+card.dataset.i] || {};
+      const max = card.querySelector(".k-max").value.trim();
+      const kw = { ...old,
+        name: card.querySelector(".k-name").value.trim(),
+        queries: card.querySelector(".k-q").value.split("\n").map(s => s.trim()).filter(Boolean),
+        exclude_words: card.querySelector(".k-ex").value.split(",").map(s => s.trim()).filter(Boolean) };
+      if (max) kw.max_items = +max; else delete kw.max_items;
+      return kw;
+    });
+  }
+  function renderKw() {
+    $("defMax").value = S.cfg.collector.default_max_items;
+    $("perOutlet").value = S.cfg.collector.max_per_outlet;
+    $("kwList").innerHTML = S.cfg.keywords.map((k, i) => `
+      <div class="card kw-card" data-i="${i}">
+        <div class="card-head">
+          <span class="num">${i + 1}</span>
+          <input class="k-name" value="${esc(k.name)}" placeholder="키워드 이름" />
+          <input class="k-max" type="number" min="1" style="flex:0 0 90px;" value="${k.max_items ?? ""}" placeholder="기본값" title="이 키워드만 따로 정할 최대 소식 수" />
+          <button class="small" data-act="up" title="위로">▲</button>
+          <button class="small" data-act="down" title="아래로">▼</button>
+          <button class="small danger" data-act="del" title="삭제">삭제</button>
+        </div>
+        <label>검색어 (한 줄에 하나)</label><textarea class="k-q">${esc((k.queries || []).join("\n"))}</textarea>
+        <label>제외 단어 (제목에 있으면 뺌, 쉼표 구분)</label><input class="k-ex" value="${esc((k.exclude_words || []).join(", "))}" />
+      </div>`).join("");
+    $("kwList").querySelectorAll("button[data-act]").forEach(btn => btn.onclick = () => {
+      const list = readKwForm(); const i = +btn.closest(".kw-card").dataset.i;
+      if (btn.dataset.act === "del") { if (!confirm(`'${list[i].name}' 키워드를 삭제할까요?`)) return; list.splice(i, 1); }
+      if (btn.dataset.act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+      if (btn.dataset.act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+      S.cfg.keywords = list; renderKw();
+    });
+  }
+  $("kwAdd").onclick = () => { S.cfg.keywords = readKwForm(); S.cfg.keywords.push({ name: "새 키워드", queries: [], exclude_words: [] }); renderKw(); };
+  $("kwSave").onclick = async () => {
+    const list = readKwForm();
+    if (list.some(k => !k.name)) return say("kwMsg", "이름이 빈 키워드가 있습니다.", false);
+    if (new Set(list.map(k => k.name)).size !== list.length) return say("kwMsg", "같은 이름의 키워드가 있습니다.", false);
+    list.forEach(k => { if (!k.queries.length) k.queries = [k.name]; });
+    S.cfg.keywords = list;
+    S.cfg.collector.default_max_items = Math.max(1, +$("defMax").value || 10);
+    S.cfg.collector.max_per_outlet = Math.max(1, +$("perOutlet").value || 2);
+    await saveCfg("admin: update keywords", "kwMsg");
+    renderKw();
+  };
+  async function saveCfg(message, msgId) {
+    try {
+      S.cfgSha = await putFile(CFG_PATH, JSON.stringify(S.cfg, null, 2) + "\n", S.cfgSha, message);
+      say(msgId, "저장했습니다. 다음 수집부터 반영됩니다.");
+    } catch (e) { say(msgId, `저장 실패: ${e.message}`, false); }
+  }
+
+  // ---------- 수신자
+  function renderRcpt() {
+    $("rcptList").innerHTML = S.rcpt.length ? S.rcpt.map((m, i) =>
+      `<tr><td>${i + 1}</td><td>${esc(m)}</td><td style="text-align:right;"><button class="small danger" data-i="${i}">삭제</button></td></tr>`).join("")
+      : `<tr><td style="color:#888;">아직 수신자가 없습니다.</td></tr>`;
+    $("rcptList").querySelectorAll("button").forEach(b => b.onclick = () => { S.rcpt.splice(+b.dataset.i, 1); renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다.", true); });
+  }
+  const addRcpt = () => {
+    const v = $("rcptNew").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return say("rcptMsg", "메일 주소 형식이 아닙니다.", false);
+    if (S.rcpt.includes(v)) return say("rcptMsg", "이미 있는 주소입니다.", false);
+    S.rcpt.push(v); $("rcptNew").value = ""; renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다.", true);
+  };
+  $("rcptAddBtn").onclick = addRcpt;
+  $("rcptNew").addEventListener("keydown", e => { if (e.key === "Enter") addRcpt(); });
+  $("rcptSave").onclick = async () => {
+    try {
+      const blob = await aesEncrypt(await rawKey(S.rkey, ["encrypt"]), JSON.stringify(S.rcpt));
+      S.rcptSha = await putFile(RCPT_PATH, JSON.stringify(blob) + "\n", S.rcptSha, "admin: update recipients (encrypted)");
+      say("rcptMsg", `저장했습니다. 수신자 ${S.rcpt.length}명.`);
+    } catch (e) { say("rcptMsg", `저장 실패: ${e.message}`, false); }
+  };
+
+  // ---------- 발송 설정
+  function renderSched() {
+    $("autoSend").checked = S.cfg.schedule.auto_send !== false;
+    $("sendTime").value = S.cfg.schedule.send_time || "06:30";
+  }
+  $("schedSave").onclick = async () => {
+    const t = $("sendTime").value; if (!/^\d{2}:\d{2}$/.test(t)) return say("schedMsg", "시각을 입력하세요.", false);
+    const [h, m] = t.split(":").map(Number);
+    const cron = `${m} ${(h + 15) % 24} * * *`;   // KST-9 = UTC
+    try {
+      const wf = await getFile(WF_PATH);
+      const next = wf.text.replace(/cron:\s*"[^"]*"(.*)/, `cron: "${cron}"   # 매일 ${t} KST (관리자 페이지에서 설정)`);
+      if (next !== wf.text) await putFile(WF_PATH, next, wf.sha, `admin: schedule ${t} KST`);
+      S.cfg.schedule = { ...S.cfg.schedule, auto_send: $("autoSend").checked, send_time: t };
+      await saveCfg("admin: update schedule", "schedMsg");
+      say("schedMsg", `저장했습니다. 매일 ${t} KST 실행 · 자동 발송 ${$("autoSend").checked ? "켜짐" : "꺼짐"}`);
+    } catch (e) {
+      say("schedMsg", String(e).includes("403") || String(e).includes("404")
+        ? "실행 시각을 바꾸려면 토큰에 Workflows 쓰기 권한이 필요합니다. (비밀번호 탭에서 토큰을 교체하세요)" : `저장 실패: ${e.message}`, false);
     }
+  };
 
-    document.getElementById("defaultMax").onchange = renderCategories;
+  // ---------- 수동 실행
+  $("runBtn").onclick = async () => {
+    const send = document.querySelector("input[name=send]:checked").value;
+    const date = $("runDate").value;
+    if (send === "all" && !confirm(`수신자 ${S.rcpt.length}명 전체에게 ${date || "지금 기준"} 브리프를 보냅니다. 진행할까요?`)) return;
+    try {
+      await gh(`/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: BRANCH, inputs: { date, send } }) });
+      say("runMsg", "실행을 요청했습니다. 2~5분 뒤 '실행 기록'에서 결과를 확인하세요.");
+    } catch (e) { say("runMsg", `실행 요청 실패: ${e.message}`, false); }
+  };
 
-    document.getElementById("authBtn").onclick = async () => {
-      const token = document.getElementById("patInput").value.trim();
-      const gateMsg = document.getElementById("gateMsg");
-      if (!token) { gateMsg.textContent = "토큰을 입력해 주세요."; return; }
+  // ---------- 실행 기록
+  $("logRefresh").onclick = () => loadRuns();
+  async function loadRuns() {
+    say("logMsg", "불러오는 중…");
+    try {
+      const d = await gh(`/actions/workflows/${WF}/runs?per_page=20`);
+      $("logList").innerHTML = d.workflow_runs.map(r => {
+        const st = new Date(r.run_started_at || r.created_at);
+        const kst = st.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+        const dur = r.status === "completed" ? Math.max(1, Math.round((new Date(r.updated_at) - st) / 60000)) + "분" : "-";
+        const pill = r.status !== "completed" ? `<span class="pill p-run">진행 중</span>`
+          : r.conclusion === "success" ? `<span class="pill p-ok">성공</span>` : `<span class="pill p-bad">${esc(r.conclusion || "실패")}</span>`;
+        const how = r.event === "schedule" ? "예약" : r.event === "workflow_dispatch" ? "수동" : esc(r.event);
+        return `<tr><td>${kst}</td><td>${how}</td><td>${pill}</td><td>${dur}</td><td><a href="${esc(r.html_url)}" target="_blank" rel="noopener">상세 로그</a></td></tr>`;
+      }).join("") || `<tr><td style="color:#888;">기록이 없습니다.</td></tr>`;
+      say("logMsg", "");
+    } catch (e) { say("logMsg", `불러오기 실패: ${e.message}`, false); }
+  }
 
-      const metaRes = await fetch(`${CONFIG_URL}?t=${Date.now()}`);
-      if (!metaRes.ok) { gateMsg.textContent = "config/queries.json 로드 실패"; return; }
-      const bootCfg = await metaRes.json();
-      repoMeta = bootCfg.repo;
-
-      const apiUrl = `https://api.github.com/repos/${repoMeta.owner}/${repoMeta.name}/contents/${repoMeta.config_path}`;
-      const res = await fetch(apiUrl, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-      });
-      if (!res.ok) { gateMsg.textContent = "인증 실패 또는 권한 없음"; return; }
-
-      const data = await res.json();
-      fileSha = data.sha;
-      currentCfg = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, "")))));
-      repoMeta = currentCfg.repo;
-      categories = currentCfg.categories ?? [];
-      sessionToken = token;
-
-      document.getElementById("patInput").value = "";
-      document.getElementById("defaultMax").value = currentCfg.collector.default_max_items;
-      document.getElementById("gatePanel").classList.add("hidden");
-      document.getElementById("editorPanel").classList.remove("hidden");
-      renderCategories();
-    };
-
-    document.getElementById("lockBtn").onclick = () => {
-      sessionToken = ""; fileSha = "";
-      document.getElementById("editorPanel").classList.add("hidden");
-      document.getElementById("gatePanel").classList.remove("hidden");
-    };
-
-    document.getElementById("saveBtn").onclick = async () => {
-      const msgEl = document.getElementById("msg");
-      const defMax = Number(document.getElementById("defaultMax").value);
-      const cards = [...document.querySelectorAll(".cat-card")];
-
-      const nextCats = cards.map((card, i) => ({
-        ...categories[i],
-        query: card.querySelector(".c-query").value.trim(),
-        max_items: Number(card.querySelector(".c-max").value),
-        boost_words: parseList(card.querySelector(".c-boost").value),
-        exclude_words: parseList(card.querySelector(".c-exclude").value)
-      }));
-
-      const nextCfg = {
-        ...currentCfg,
-        collector: { ...currentCfg.collector, default_max_items: defMax },
-        categories: nextCats
-      };
-
-      const apiUrl = `https://api.github.com/repos/${repoMeta.owner}/${repoMeta.name}/contents/${repoMeta.config_path}`;
-      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(nextCfg, null, 2) + "\n")));
-      const res = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${sessionToken}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: repoMeta.commit_message, content: b64, sha: fileSha })
-      });
-      if (!res.ok) { msgEl.style.color = "#d63031"; msgEl.textContent = `저장 실패: HTTP ${res.status}`; return; }
-
-      const updated = await res.json();
-      fileSha = updated.content.sha;
-      currentCfg = nextCfg;
-      categories = nextCats;
-      msgEl.style.color = "#008485";
-      msgEl.textContent = "저장 완료! 다음 수집부터 설정값 그대로 반영됩니다.";
-    };
+  // ---------- 비밀번호 변경
+  $("newPatToggle").onchange = e => $("newPat").classList.toggle("hidden", !e.target.checked);
+  $("pwdSave").onclick = async () => {
+    const pw = $("newPw").value, pw2 = $("newPw2").value;
+    if (pw.length < 12) return say("pwdMsg", "비밀번호는 12자 이상이어야 합니다.", false);
+    if (pw !== pw2) return say("pwdMsg", "비밀번호 확인이 일치하지 않습니다.", false);
+    try {
+      if ($("newPatToggle").checked) {
+        const np = $("newPat").value.trim(); await gh("", {}, np); S.pat = np;
+      }
+      const v = await getFile(VAULT_PATH);
+      await saveVault(pw, v.sha);
+      $("newPw").value = $("newPw2").value = $("newPat").value = "";
+      say("pwdMsg", "변경했습니다. 다음 로그인부터 새 비밀번호를 쓰세요.");
+    } catch (e) { say("pwdMsg", `변경 실패: ${e.message}`, false); }
+  };
   </script>
 </body>
 </html>

@@ -1,7 +1,25 @@
+"""프로본부 모닝 브리프 수집기.
+
+사용법:
+  python scripts/build_brief.py                # 실행 시각 기준 직전 24시간
+  python scripts/build_brief.py --date 2026-12-14   # 그날(KST 00:00~24:00) 기사, 지표는 그날 기준
+
+결과: docs/data/YYYY-MM-DD.json, docs/data/dates.json
+"""
+from __future__ import annotations
+
+import argparse
+import csv
 import datetime as dt
+import email.utils
 import html
+import io
 import json
+import math
+import os
 import re
+import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -10,218 +28,517 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = ROOT / "config" / "queries.json"
+DATA_DIR = ROOT / "docs" / "data"
+KST = ZoneInfo("Asia/Seoul")
+WEEKDAYS = "월화수목금토일"
+UA = "Mozilla/5.0 (compatible; morning-brief/1.0)"
 
 
-def load_config() -> dict:
-    with CONFIG_FILE.open("r", encoding="utf-8") as f:
-        return json.load(f)
+# ---------------------------------------------------------------- 공통
+
+def http_get(url: str, timeout: int, retries: int = 2) -> bytes:
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"{type(last).__name__}: {last}")
 
 
-def clean_text(text: str) -> str:
-    text = re.sub(r"<[^>]+>", "", text or "")
-    return html.unescape(text).strip()
+def domain_of(url: str) -> str:
+    host = urllib.parse.urlparse(url or "").netloc.lower()
+    return host[4:] if host.startswith("www.") else host
 
 
-def extract_outlet(title: str, pattern: str) -> tuple[str, str]:
-    m = re.match(pattern, title.strip())
-    if m:
-        return m.group(1).strip(), m.group(2).strip()
-    return title.strip(), ""
+def fmt_kst(d: dt.datetime) -> str:
+    return d.astimezone(KST).strftime("%m-%d %H:%M")
 
 
-def direction_of(diff: float, dirs: dict) -> str:
-    if diff > 0:
-        return dirs["up"]
-    if diff < 0:
-        return dirs["down"]
-    return dirs["flat"]
+# ---------------------------------------------------------------- 뉴스 수집
 
-
-def arrow_of(diff: float, arrows: dict) -> str:
-    if diff > 0:
-        return arrows["up"]
-    if diff < 0:
-        return arrows["down"]
-    return arrows["flat"]
-
-
-def fetch_yahoo_indicator(ind: dict, col: dict) -> dict | None:
-    symbol = ind.get("symbol")
-    if not symbol:
-        return None
-    params = urllib.parse.urlencode({
-        "interval": col["chart_interval"],
-        "range": col["chart_range"],
-    })
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": col["user_agent"]})
-    try:
-        with urllib.request.urlopen(req, timeout=col["request_timeout_sec"]) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        result = data["chart"]["result"][0]
-        timestamps = result.get("timestamp") or []
-        closes = result["indicators"]["quote"][0]["close"]
-        pairs = [(t, c) for t, c in zip(timestamps, closes) if c is not None]
-        if not pairs:
-            return None
-
-        tz = ZoneInfo(col.get("timezone", "Asia/Seoul"))
-        dirs = col["directions"]
-        arrows = col["arrows"]
-
-        curr_t, curr = pairs[-1]
-        prev = pairs[-2][1] if len(pairs) >= 2 else curr
-        diff_prev = curr - prev
-
-        target_t = curr_t - (col["yoy_days"] * 24 * 3600)
-        yoy_t, yoy_val = min(pairs, key=lambda x: abs(x[0] - target_t))
-        diff_yoy = curr - yoy_val
-        pct_yoy = (diff_yoy / yoy_val * 100) if yoy_val else 0.0
-
-        unit = ind.get("unit", "")
-        return {
-            "label": ind["label"],
-            "value": f"{curr:,.2f}{unit}",
-            "change_abs": f"{arrow_of(diff_prev, arrows)} {abs(diff_prev):,.2f}",
-            "yoy_text": f"{arrow_of(diff_yoy, arrows)} {abs(diff_yoy):,.2f} ({pct_yoy:+.2f}%)",
-            "yoy_date": dt.datetime.fromtimestamp(yoy_t, tz).strftime(col["date_format"]),
-            "dir": direction_of(diff_prev, dirs),
-            "yoy_dir": direction_of(diff_yoy, dirs),
-        }
-    except Exception as exc:
-        print(f"[WARN] Yahoo indicator failed ({symbol}): {exc}")
-        return None
-
-
-def fetch_rate_fallback_from_rss(ind: dict, col: dict) -> dict:
-    query = ind.get("query") or ind["label"]
-    q = urllib.parse.quote(f"{query} {col['rate_window']}")
-    url = f"https://news.google.com/rss/search?q={q}&{col['rss_locale']}"
-    req = urllib.request.Request(url, headers={"User-Agent": col["user_agent"]})
-    missing = col["missing_value"]
-    flat_dir = col["directions"]["flat"]
-    try:
-        with urllib.request.urlopen(req, timeout=col["request_timeout_sec"]) as resp:
-            root = ET.fromstring(resp.read())
-        for node in root.findall(".//item")[: col["rate_scan_limit"]]:
-            title = clean_text(node.findtext("title", ""))
-            m = re.search(col["rate_regex"], title)
-            if m:
-                return {
-                    "label": ind["label"],
-                    "value": f"{m.group(1)}%",
-                    "change_abs": col["fallback_change_label"],
-                    "yoy_text": missing,
-                    "yoy_date": "",
-                    "dir": flat_dir,
-                    "yoy_dir": flat_dir,
-                }
-    except Exception as exc:
-        print(f"[WARN] Rate fallback failed ({query}): {exc}")
-    return {
-        "label": ind["label"],
-        "value": missing,
-        "change_abs": missing,
-        "yoy_text": missing,
-        "yoy_date": "",
-        "dir": flat_dir,
-        "yoy_dir": flat_dir,
-    }
-
-
-def fetch_google_rss(query: str, category: str, fetch_limit: int, col: dict) -> list[dict]:
-    q = urllib.parse.quote(f"{query} {col['rss_window']}")
-    url = f"https://news.google.com/rss/search?q={q}&{col['rss_locale']}"
-    req = urllib.request.Request(url, headers={"User-Agent": col["user_agent"]})
-    try:
-        with urllib.request.urlopen(req, timeout=col["request_timeout_sec"]) as resp:
-            root = ET.fromstring(resp.read())
-    except Exception as exc:
-        print(f"[WARN] Google RSS failed ({query}): {exc}")
-        return []
-
+def fetch_rss(query: str, scope: str, timeout: int) -> list[dict]:
+    q = urllib.parse.quote(f"{query} {scope}")
+    url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
+    root = ET.fromstring(http_get(url, timeout))
     items = []
-    for node in root.findall(".//item")[:fetch_limit]:
-        raw_title = clean_text(node.findtext("title", ""))
-        title, outlet = extract_outlet(raw_title, col["outlet_split_regex"])
-        link = (node.findtext("link") or col["fallback_link"]).strip()
-        if title:
-            items.append({
-                "source": col["source_label"],
-                "outlet": outlet,
-                "category": category,
-                "keyword": query,
-                "title": title,
-                "link": link,
-                "date": (node.findtext("pubDate") or "").strip(),
-            })
+    for rank, node in enumerate(root.findall(".//item")):
+        raw_title = html.unescape(node.findtext("title", "")).strip()
+        src = node.find("source")
+        outlet = (src.text or "").strip() if src is not None else ""
+        src_url = src.get("url", "") if src is not None else ""
+        title = raw_title
+        if outlet and title.endswith(f" - {outlet}"):
+            title = title[: -len(outlet) - 3].strip()
+        elif " - " in title and not outlet:
+            title, outlet = title.rsplit(" - ", 1)
+        pub = node.findtext("pubDate") or ""
+        try:
+            published = email.utils.parsedate_to_datetime(pub)
+        except Exception:  # noqa: BLE001
+            published = None
+        items.append({
+            "title": title.strip(),
+            "outlet": outlet.strip(),
+            "domain": domain_of(src_url),
+            "link": (node.findtext("link") or "").strip(),
+            "published": published,
+            "rank": rank,
+        })
     return items
 
 
-def main() -> None:
-    cfg = load_config()
-    repo = cfg["repo"]
-    col = dict(cfg["collector"])
-    col["timezone"] = repo["timezone"]
-    col["date_format"] = repo["date_format"]
+def build_filters(cfg: dict):
+    f = cfg.get("filters", {})
+    ad_res = [re.compile(p, re.I) for p in f.get("ad_title_patterns", [])]
+    bad_domains = [d.lower() for d in f.get("excluded_domains", [])]
+    bad_outlets = {o.lower() for o in f.get("excluded_outlets", [])}
 
-    default_max = int(col["default_max_items"])
-    multiplier = int(col["fetch_multiplier"])
-    strip_re = re.compile(col["title_strip_regex"])
+    min_len = int(f.get("min_title_length", 12))
+    ok_tld2 = {"kr", "co", "tv", "io", "me", "ai"}
 
-    markets = [
-        fetch_yahoo_indicator(ind, col) or fetch_rate_fallback_from_rss(ind, col)
-        for ind in cfg.get("market_indicators", [])
-    ]
+    def blocked(item: dict, exclude_words: list[str]) -> bool:
+        t = item["title"]
+        if len(norm_title(t)) < min_len or t.startswith("사진="):
+            return True
+        tld = item["domain"].rsplit(".", 1)[-1]
+        if len(tld) == 2 and tld not in ok_tld2:
+            return True
+        if any(r.search(t) for r in ad_res):
+            return True
+        dom = item["domain"]
+        if any(dom == d or dom.endswith("." + d) for d in bad_domains):
+            return True
+        if item["outlet"].lower() in bad_outlets:
+            return True
+        tl = t.lower()
+        return any(w and w.lower() in tl for w in exclude_words)
 
-    seen = set()
+    return blocked
+
+
+_TAG_RE = re.compile(r"[\[\(【<〈][^\]\)】>〉]{1,12}[\]\)】>〉]")
+_NONWORD_RE = re.compile(r"[^0-9a-zA-Z가-힣]")
+
+
+def norm_title(t: str) -> str:
+    t = _TAG_RE.sub("", t)
+    return _NONWORD_RE.sub("", t).lower()
+
+
+def bigrams(s: str) -> set[str]:
+    return {s[i:i + 2] for i in range(len(s) - 1)} or {s}
+
+
+def kw_terms(kw: dict) -> list[list[str]]:
+    """제목 매칭용 단어 묶음. 'A OR B'는 각각, 'X Y'는 둘 다 있어야 매칭. 괄호 속 조건·제외어(-)는 무시."""
+    alts = []
+    for q in (kw.get("queries") or []) + [kw["name"]]:
+        q = re.sub(r"\([^)]*\)", " ", q)
+        q = re.sub(r"(^|\s)-\S+", " ", q)
+        for alt in re.split(r"\s+OR\s+", q):
+            words = [w.lower() for w in alt.split() if len(w) >= 2]
+            if words and words not in alts:
+                alts.append(words)
+    return alts
+
+
+def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: str | None):
+    col = cfg["collector"]
+    timeout = int(col.get("request_timeout_sec", 20))
+    thr = float(col.get("similarity_threshold", 0.5))
+    blocked = build_filters(cfg)
+    majors = [m.lower() for m in cfg.get("major_outlets", [])]
+
+    def is_major(outlet: str) -> bool:
+        o = outlet.lower()
+        return any(o == m or o.startswith(m) for m in majors)
+
+    if manual_date:
+        d = dt.date.fromisoformat(manual_date)
+        scope = f"after:{d - dt.timedelta(days=1)} before:{d + dt.timedelta(days=1)}"
+    else:
+        scope = "when:1d"
+
+    keywords = cfg["keywords"]
+    errors: dict[int, list[str]] = {}
+    articles: list[dict] = []
+    seen_links: dict[str, int] = {}
+
+    for ki, kw in enumerate(keywords):
+        excl = kw.get("exclude_words", [])
+        for q in kw.get("queries") or [kw["name"]]:
+            try:
+                fetched = fetch_rss(q, scope, timeout)
+            except Exception as exc:  # noqa: BLE001
+                errors.setdefault(ki, []).append(f"'{q}' 수집 실패: {exc}")
+                print(f"[WARN] {kw['name']} / {q}: {exc}", file=sys.stderr)
+                continue
+            n = max(len(fetched), 1)
+            for it in fetched:
+                if not it["title"] or it["published"] is None:
+                    continue
+                if not (start <= it["published"] < end):
+                    continue
+                if blocked(it, excl):
+                    continue
+                key = it["link"] or (it["outlet"] + it["title"])
+                score = it["rank"] / n
+                if key in seen_links:
+                    a = articles[seen_links[key]]
+                    a["kw_rank"][ki] = min(a["kw_rank"].get(ki, 9), score)
+                    continue
+                it["kw_rank"] = {ki: score}
+                it["norm"] = norm_title(it["title"])
+                it["grams"] = bigrams(it["norm"])
+                it["major"] = is_major(it["outlet"])
+                seen_links[key] = len(articles)
+                articles.append(it)
+            time.sleep(0.3)
+
+    # 같은 소식 묶기: 글자 2-gram에 희소도(IDF) 가중치를 주고, 겹치는 비중이 크면 같은 소식으로 봄
+    n_art = max(len(articles), 1)
+    df: dict[str, int] = {}
+    for a in articles:
+        for g in a["grams"]:
+            df[g] = df.get(g, 0) + 1
+    idf = {g: math.log(n_art / c) + 0.1 for g, c in df.items()}
+    weight = [sum(idf[g] for g in a["grams"]) for a in articles]
+    common = max(3, int(n_art * 0.04))
+    index: dict[str, list[int]] = {}
+    for ai, a in enumerate(articles):
+        for g in a["grams"]:
+            if df[g] <= common:
+                index.setdefault(g, []).append(ai)
+    # 연쇄 병합을 막기 위해 '대표 기사(앞 3건)'와만 비교해서 묶음
+    order = sorted(range(len(articles)), key=lambda i: (not articles[i]["major"], min(articles[i]["kw_rank"].values())))
+    clusters: list[dict] = []
+    owner: dict[int, int] = {}
+    leaders: dict[str, list[int]] = {}
+    for ai in order:
+        a = articles[ai]
+        shared: dict[int, float] = {}
+        for g in a["grams"]:
+            if df[g] <= common:
+                for li in leaders.get(g, ()):
+                    shared[li] = shared.get(li, 0.0) + idf[g]
+        best, best_sim = None, 0.0
+        for li, w in shared.items():
+            sim = w / min(weight[ai], weight[li])
+            if sim >= thr and sim > best_sim:
+                best, best_sim = li, sim
+        if best is None:
+            owner[ai] = len(clusters)
+            clusters.append({"items": [a], "leaders": 1})
+            for g in a["grams"]:
+                if df[g] <= common:
+                    leaders.setdefault(g, []).append(ai)
+        else:
+            ci = owner[best]
+            clusters[ci]["items"].append(a)
+            if clusters[ci]["leaders"] < 5:
+                clusters[ci]["leaders"] += 1
+                owner[ai] = ci
+                for g in a["grams"]:
+                    if df[g] <= common:
+                        leaders.setdefault(g, []).append(ai)
+
+    # 2차: 묶음끼리 비교 (묶음 안 기사들의 2-gram 빈도×IDF 벡터 코사인 유사도)
+    merge_thr = float(col.get("cluster_merge_threshold", 0.3))
+
+    def profile(c: dict) -> dict[str, float]:
+        v: dict[str, float] = {}
+        for i in c["items"]:
+            for g in i["grams"]:
+                if df[g] <= common * 3:
+                    v[g] = v.get(g, 0.0) + idf[g]
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        return {g: x / norm for g, x in v.items()}
+
+    merged = True
+    while merged:
+        merged = False
+        profs = [profile(c) for c in clusters]
+        inv: dict[str, list[int]] = {}
+        for ci, pv in enumerate(profs):
+            for g in pv:
+                inv.setdefault(g, []).append(ci)
+        absorbed: set[int] = set()
+        for ci in range(len(clusters)):
+            if ci in absorbed:
+                continue
+            dots: dict[int, float] = {}
+            for g, x in profs[ci].items():
+                for cj in inv[g]:
+                    if cj > ci and cj not in absorbed:
+                        dots[cj] = dots.get(cj, 0.0) + x * profs[cj][g]
+            for cj, d in dots.items():
+                if d >= merge_thr:
+                    clusters[ci]["items"].extend(clusters[cj]["items"])
+                    absorbed.add(cj)
+                    merged = True
+        clusters = [c for ci, c in enumerate(clusters) if ci not in absorbed]
+
+    for c in clusters:
+        c["outlets"] = {i["outlet"] for i in c["items"] if i["outlet"]}
+        c["has_major"] = any(i["major"] for i in c["items"])
+        c["kw_rank"], hits = {}, {}
+        for i in c["items"]:
+            for ki, r in i["kw_rank"].items():
+                c["kw_rank"][ki] = min(c["kw_rank"].get(ki, 9), r)
+                hits[ki] = hits.get(ki, 0) + 1
+        # 묶음 기사 중 그 키워드로 검색된 비중이 너무 낮으면(본문에 스치듯 언급) 그 키워드에서는 제외
+        need = max(1, round(len(c["items"]) * float(col.get("min_keyword_share", 0.2))))
+        c["kw_rank"] = {ki: r for ki, r in c["kw_rank"].items() if hits[ki] >= need}
+        c["titles"] = " ".join(i["title"] for i in c["items"]).lower()
+
+    default_max = int(col.get("default_max_items", 10))
+    per_outlet = int(col.get("max_per_outlet", 2))
+    prefer_title = bool(col.get("prefer_title_match", True))
+    used: set[int] = set()
     sections = []
-    for cat in cfg.get("categories", []):
-        cat_name = cat["name"]
-        query = (cat.get("query") or cat_name).strip()
-        cat_max = int(cat["max_items"]) if "max_items" in cat and cat["max_items"] is not None else default_max
-        boost_words = [w.strip().lower() for w in cat.get("boost_words", []) if w.strip()]
-        exclude_words = [w.strip().lower() for w in cat.get("exclude_words", []) if w.strip()]
+    for ki, kw in enumerate(keywords):
+        limit = int(kw.get("max_items") or default_max)
+        cands = [ci for ci, c in enumerate(clusters) if ki in c["kw_rank"] and ci not in used]
+        terms = kw_terms(kw)
 
-        raw_items = fetch_google_rss(query, cat_name, cat_max * multiplier, col)
-        scored = []
-        for item in raw_items:
-            t_low = item["title"].lower()
-            if any(ex in t_low for ex in exclude_words):
+        def in_title(ci: int) -> bool:
+            return any(all(w in clusters[ci]["titles"] for w in alt) for alt in terms)
+
+        def score(ci: int) -> float:
+            n = len(clusters[ci]["outlets"])
+            return n if (not prefer_title or in_title(ci)) else n * 0.5
+
+        cands.sort(key=lambda ci: (-score(ci),
+                                   not clusters[ci]["has_major"],
+                                   clusters[ci]["kw_rank"][ki]))
+        outlet_count: dict[str, int] = {}
+        picked = []
+        for ci in cands:
+            if len(picked) >= limit:
+                break
+            c = clusters[ci]
+            reps = sorted(c["items"], key=lambda i: (not i["major"], i["kw_rank"].get(ki, 9), i["published"]))
+            rep = next((i for i in reps if outlet_count.get(i["outlet"], 0) < per_outlet), None)
+            if rep is None:
                 continue
-            norm = strip_re.sub("", item["title"]).lower()
-            if not norm or norm in seen:
-                continue
-            seen.add(norm)
-            score = sum(1 for bw in boost_words if bw in t_low)
-            scored.append((score, item))
+            outlet_count[rep["outlet"]] = outlet_count.get(rep["outlet"], 0) + 1
+            used.add(ci)
+            picked.append({
+                "title": rep["title"],
+                "link": rep["link"],
+                "outlet": rep["outlet"],
+                "published": rep["published"].astimezone(KST).isoformat(timespec="minutes"),
+                "published_label": fmt_kst(rep["published"]),
+                "outlet_count": len(c["outlets"]),
+            })
+        err = errors.get(ki)
+        all_failed = err and len(err) >= len(kw.get("queries") or [1])
+        sections.append({
+            "name": kw["name"],
+            "items": picked,
+            "error": "수집 실패: " + "; ".join(err) if all_failed else None,
+            "warnings": err if err and not all_failed else [],
+        })
+    return sections
 
-        scored.sort(key=lambda x: x[0], reverse=True)
-        sections.append({"name": cat_name, "items": [it for _, it in scored[:cat_max]]})
 
-    tz = ZoneInfo(repo["timezone"])
-    now = dt.datetime.now(tz)
-    today = now.strftime(repo["date_format"])
+# ---------------------------------------------------------------- 금융지표
+
+def series_ecos(spec: dict, start: dt.date, end: dt.date, key: str, timeout: int):
+    url = (f"https://ecos.bok.or.kr/api/StatisticSearch/{urllib.parse.quote(key)}/json/kr/1/1000/"
+           f"{spec['stat']}/D/{start:%Y%m%d}/{end:%Y%m%d}/{spec['item']}")
+    data = json.loads(http_get(url, timeout))
+    if "StatisticSearch" not in data:
+        msg = data.get("RESULT", {}).get("MESSAGE", str(data)[:120])
+        raise RuntimeError(f"ECOS: {msg}")
+    out = []
+    for row in data["StatisticSearch"]["row"]:
+        try:
+            out.append((dt.datetime.strptime(row["TIME"], "%Y%m%d").date(), float(row["DATA_VALUE"])))
+        except (ValueError, KeyError):
+            continue
+    return out
+
+
+def series_fred(sid: str, start: dt.date, end: dt.date, key: str | None, timeout: int):
+    if key:
+        url = ("https://api.stlouisfed.org/fred/series/observations?" + urllib.parse.urlencode({
+            "series_id": sid, "api_key": key, "file_type": "json",
+            "observation_start": start.isoformat(), "observation_end": end.isoformat()}))
+        data = json.loads(http_get(url, timeout))
+        rows = [(o["date"], o["value"]) for o in data.get("observations", [])]
+    else:
+        raw = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", 10, retries=0).decode("utf-8")
+        if not raw.startswith("observation_date") and not raw.startswith("DATE"):
+            raise RuntimeError("FRED CSV 응답 이상")
+        rows = list(csv.reader(io.StringIO(raw)))[1:]
+    out = []
+    for d, v in rows:
+        try:
+            day = dt.date.fromisoformat(d)
+            if start <= day <= end:
+                out.append((day, float(v)))
+        except ValueError:
+            continue
+    return out
+
+
+def series_yahoo(sym: str, start: dt.date, end: dt.date, timeout: int):
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?"
+           f"range=2y&interval=1d")
+    res = json.loads(http_get(url, timeout))["chart"]["result"][0]
+    off = int(res["meta"].get("gmtoffset", 0))
+    out = []
+    for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]):
+        if c is None:
+            continue
+        day = dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date()
+        if start <= day <= end:
+            out.append((day, float(c)))
+    return out
+
+
+def last_on_or_before(series, day: dt.date):
+    best = None
+    for d, v in series:
+        if d <= day and (best is None or d > best[0]):
+            best = (d, v)
+    return best
+
+
+def one_year_before(day: dt.date) -> dt.date:
+    try:
+        return day.replace(year=day.year - 1)
+    except ValueError:
+        return day.replace(year=day.year - 1, day=28)
+
+
+def fmt_change(cur: float, ref: float, kind: str, dec: int):
+    diff = cur - ref
+    direction = "up" if diff > 1e-12 else "down" if diff < -1e-12 else "flat"
+    arrow = {"up": "▲", "down": "▼", "flat": ""}[direction]
+    if kind == "rate":
+        text = f"{arrow}{abs(diff):.2f}%p" if direction != "flat" else "0.00%p"
+    else:
+        pct = diff / ref * 100 if ref else 0.0
+        text = (f"{arrow}{abs(diff):,.{dec}f} ({pct:+.2f}%)" if direction != "flat"
+                else f"0.00 (0.00%)")
+    return text, direction
+
+
+def collect_markets(cfg: dict, base: dt.date):
+    timeout = int(cfg["collector"].get("request_timeout_sec", 20))
+    ecos_key = os.environ.get("ECOS_API_KEY", "").strip()
+    fred_key = os.environ.get("FRED_API_KEY", "").strip() or None
+    start = one_year_before(base) - dt.timedelta(days=20)
+    rows, errors = [], []
+    for m in cfg.get("markets", []):
+        series, source, tried = None, None, []
+        attempts = []
+        if m.get("ecos") and ecos_key:
+            attempts.append(("ECOS", lambda m=m: series_ecos(m["ecos"], start, base, ecos_key, timeout)))
+        elif m.get("ecos"):
+            tried.append("ECOS 키 없음")
+        if m.get("fred"):
+            attempts.append(("FRED", lambda m=m: series_fred(m["fred"], start, base, fred_key, timeout)))
+        if m.get("yahoo"):
+            attempts.append(("Yahoo", lambda m=m: series_yahoo(m["yahoo"], start, base, timeout)))
+        for name, fn in attempts:
+            try:
+                s = fn()
+                if s:
+                    series, source = s, name
+                    break
+                tried.append(f"{name} 데이터 없음")
+            except Exception as exc:  # noqa: BLE001
+                tried.append(f"{name} 실패({str(exc)[:80]})")
+        row = {"label": m["label"], "kind": m["kind"], "value": "-", "value_date": None,
+               "change": "-", "change_dir": "flat", "yoy": "-", "yoy_dir": "flat", "source": source}
+        if not series:
+            row["note"] = " / ".join(tried) or "데이터 없음"
+            errors.append(f"{m['label']}: {row['note']}")
+            rows.append(row)
+            continue
+        dec = int(m.get("decimals", 2))
+        cur = last_on_or_before(series, base)
+        if not cur:
+            row["note"] = "기준일 이전 값 없음"
+            rows.append(row)
+            continue
+        prev = last_on_or_before(series, cur[0] - dt.timedelta(days=1))
+        yoy = last_on_or_before(series, one_year_before(base))
+        row["value"] = f"{cur[1]:,.{dec}f}%" if m["kind"] == "rate" else f"{cur[1]:,.{dec}f}"
+        row["value_date"] = cur[0].isoformat() if cur[0] != base else None
+        if prev:
+            row["change"], row["change_dir"] = fmt_change(cur[1], prev[1], m["kind"], dec)
+        if yoy:
+            row["yoy"], row["yoy_dir"] = fmt_change(cur[1], yoy[1], m["kind"], dec)
+            row["yoy_date"] = yoy[0].isoformat()
+        if source == "Yahoo":
+            row["note"] = "대체 출처(Yahoo)"
+        rows.append(row)
+    return rows, errors
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", help="기준일 YYYY-MM-DD (KST 하루치)")
+    args = ap.parse_args()
+    cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+
+    now = dt.datetime.now(KST)
+    if args.date:
+        d = dt.date.fromisoformat(args.date)
+        start = dt.datetime.combine(d, dt.time(0, 0), KST)
+        end = start + dt.timedelta(days=1)
+        issue, market_base, mode = d, d, "manual"
+    else:
+        end = now.replace(second=0, microsecond=0)
+        start = end - dt.timedelta(hours=24)
+        issue, market_base, mode = now.date(), now.date() - dt.timedelta(days=1), "auto"
+
+    print(f"[INFO] {issue} ({mode}) 수집 {start:%m-%d %H:%M} ~ {end:%m-%d %H:%M} KST")
+    sections = collect_news(cfg, start, end, args.date)
+    markets, market_errors = collect_markets(cfg, market_base)
 
     payload = {
-        "date": today,
-        "updated_at": now.strftime(repo["updated_at_format"]),
+        "title": cfg["brief"]["title"],
+        "date": issue.isoformat(),
+        "weekday": WEEKDAYS[issue.weekday()],
+        "mode": mode,
+        "window": {"start": start.isoformat(timespec="minutes"), "end": end.isoformat(timespec="minutes"),
+                   "label": f"{fmt_kst(start)} ~ {fmt_kst(end)} (KST)"},
+        "market_date": market_base.isoformat(),
         "markets": markets,
+        "market_errors": market_errors,
         "sections": sections,
+        "total": sum(len(s["items"]) for s in sections),
+        "generated_at": now.isoformat(timespec="minutes"),
     }
 
-    data_dir = ROOT / repo["data_dir"]
-    data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / f"{today}.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    dates_path = data_dir / repo["dates_file"]
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / f"{issue}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    dates_path = DATA_DIR / "dates.json"
     dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.exists() else []
-    if today not in dates:
-        dates.append(today)
-    dates = sorted(set(dates), reverse=True)
-    dates_path.write_text(json.dumps(dates, ensure_ascii=False, indent=2), encoding="utf-8")
+    dates = sorted(set(dates) | {issue.isoformat()}, reverse=True)
+    dates_path.write_text(json.dumps(dates, indent=1), encoding="utf-8")
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import render_brief
+    render_brief.write_page(issue.isoformat())
+
+    for s in sections:
+        flag = f"  ⚠ {s['error']}" if s["error"] else ""
+        print(f"  {s['name']}: {len(s['items'])}건{flag}")
+    for e in market_errors:
+        print(f"  [지표] {e}")
+    print(f"[DONE] 총 {payload['total']}건 → docs/data/{issue}.json")
 
 
 if __name__ == "__main__":
