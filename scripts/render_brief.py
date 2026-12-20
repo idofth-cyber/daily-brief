@@ -76,13 +76,13 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
         note = ""
         if m.get("note") and m.get("value") == "-":
             note = '<div style="font-size:11px;color:#999999;">수집 실패</div>'
-        a(f'<tr><td style="{td}text-align:left;color:#111111;">{escape(m["label"])}{note}</td>'
-          f'<td style="{td}{nw}text-align:right;color:#111111;"><b>{escape(m["value"])}</b>{date_note}</td>'
+        a(f'<tr><td style="{td}text-align:left;color:#111111;">{_link(m, escape(m["label"]), "#111111")}{note}</td>'
+          f'<td style="{td}{nw}text-align:right;color:#111111;">{_link(m, "<b>" + escape(m["value"]) + "</b>", "#111111")}{date_note}</td>'
           f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["change_dir"])};">{escape(m["change"])}</td>'
           f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["yoy_dir"])};">{escape(m["yoy"])}</td></tr>')
     a('</table>')
     a('<div style="font-size:11px;color:#999999;margin-top:6px;">기준일에 값이 없으면(휴장 등) 직전 값과 날짜를 표시. '
-      '국내: 한국은행 ECOS · 미국: FRED. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교.</div>')
+      '국내: 한국은행 ECOS · 미국: FRED. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교. 지표명·수치를 누르면 시세 페이지로 이동.</div>')
 
     # 키워드별 기사
     for i, s in enumerate(secs):
@@ -112,6 +112,14 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "") -> str:
       f'생성 {escape(p.get("generated_at", "")[:16].replace("T", " "))} KST</td></tr>')
     a('</table></td></tr></table>')
     return "".join(out)
+
+
+def _link(m: dict, inner: str, color: str) -> str:
+    url = m.get("link") or ""
+    if not url.startswith("https://"):
+        return inner
+    return (f'<a href="{escape(url)}" target="_blank" style="color:{color};text-decoration:none;'
+            f'border-bottom:1px dotted #9cc;">{inner}</a>')
 
 
 def _section_head(name: str, sub: str) -> str:

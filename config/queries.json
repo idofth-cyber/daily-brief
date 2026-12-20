@@ -107,169 +107,108 @@
   "keywords": [
     {
       "name": "부동산PF",
-      "queries": [
-        "부동산PF"
-      ],
-      "exclude_words": []
+      "search": "부동산PF",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "시행사",
-      "queries": [
-        "시행사",
-        "엠디엠",
-        "HM그룹"
-      ],
-      "exclude_words": []
+      "search": "시행사 OR 엠디엠 OR HM그룹",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "시공사",
-      "queries": [
-        "현대건설",
-        "GS건설",
-        "호반건설",
-        "포스코이앤씨",
-        "포스코건설",
-        "삼성물산",
-        "DL이앤씨"
-      ],
-      "exclude_words": [
-        "원전"
-      ]
+      "search": "현대건설 OR GS건설 OR 호반건설 OR 포스코이앤씨 OR 포스코건설 OR 삼성물산 OR DL이앤씨",
+      "title_filter": "NOT 원전",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "자산운용사",
-      "queries": [
-        "이지스자산운용",
-        "코람코자산운용"
-      ],
-      "exclude_words": []
+      "search": "이지스자산운용 OR 코람코자산운용",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "신탁사",
-      "queries": [
-        "신탁사"
-      ],
-      "exclude_words": []
+      "search": "신탁사",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "리츠",
-      "queries": [
-        "리츠",
-        "상장리츠",
-        "\"리츠 자산\""
-      ],
-      "exclude_words": [
-        "리츠칼튼",
-        "리츠크래커"
-      ]
+      "search": "리츠 OR 상장리츠 OR (\"리츠 자산\")",
+      "title_filter": "NOT 리츠칼튼 NOT 리츠크래커",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "정비사업",
-      "queries": [
-        "정비사업",
-        "재건축",
-        "재개발",
-        "조합"
-      ],
-      "exclude_words": [
-        "농촌",
-        "자동차"
-      ]
+      "search": "정비사업 OR 재건축 OR 재개발 OR 조합",
+      "title_filter": "NOT 농촌 NOT 자동차",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "HUG",
-      "queries": [
-        "HUG",
-        "주택도시보증공사"
-      ],
-      "exclude_words": []
+      "search": "HUG OR 주택도시보증공사",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "HF",
-      "queries": [
-        "한국주택금융공사",
-        "주택금융공사",
-        "보금자리론"
-      ],
-      "exclude_words": []
+      "search": "한국주택금융공사 OR 주택금융공사 OR 보금자리론",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "부동산 정책",
-      "queries": [
-        "부동산 정책"
-      ],
-      "exclude_words": []
+      "search": "부동산 정책",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "재건축",
-      "queries": [
-        "재건축"
-      ],
-      "exclude_words": []
+      "search": "재건축",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "재개발",
-      "queries": [
-        "재개발"
-      ],
-      "exclude_words": []
+      "search": "재개발",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "인프라 에너지",
-      "queries": [
-        "육상풍력",
-        "해상풍력",
-        "한국수력원자력",
-        "한국남동발전",
-        "한국중부발전",
-        "한국서부발전",
-        "한국남부발전",
-        "한국동서발전",
-        "재생에너지",
-        "복합화력",
-        "태양광",
-        "폐기물",
-        "에너지"
-      ],
-      "exclude_words": [
-        "경영혁신",
-        "경영평가",
-        "기부",
-        "봉사"
-      ]
+      "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지",
+      "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "민투사업",
-      "queries": [
-        "민간투자사업",
-        "민자도로",
-        "민자철도",
-        "환경 민간투자"
-      ],
-      "exclude_words": []
+      "search": "민간투자사업 OR 민자도로 OR 민자철도 OR (환경 민간투자)",
+      "title_filter": "",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     },
     {
       "name": "하나금융",
-      "queries": [
-        "하나금융",
-        "하나은행",
-        "하나증권",
-        "하나카드",
-        "하나캐피탈",
-        "함영주",
-        "강성묵"
-      ],
-      "exclude_words": [
-        "하나시티즌",
-        "대전하나",
-        "K리그",
-        "축구",
-        "배구",
-        "농구",
-        "골프",
-        "프로농구",
-        "선수"
-      ]
+      "search": "하나금융 OR 하나은행 OR 하나증권 OR 하나카드 OR 하나캐피탈 OR 함영주 OR 강성묵",
+      "title_filter": "NOT 하나시티즌 NOT 대전하나 NOT K리그 NOT 축구 NOT 배구 NOT 농구 NOT 골프 NOT 프로농구 NOT 선수",
+      "outlet_mode": "all",
+      "allowed_outlets": []
     }
   ],
   "markets": [
@@ -281,7 +220,8 @@
         "stat": "731Y001",
         "item": "0000001"
       },
-      "yahoo": "KRW=X"
+      "yahoo": "KRW=X",
+      "link": "https://kr.investing.com/currencies/usd-krw"
     },
     {
       "label": "코스피",
@@ -291,7 +231,8 @@
         "stat": "802Y001",
         "item": "0001000"
       },
-      "yahoo": "^KS11"
+      "yahoo": "^KS11",
+      "link": "https://kr.investing.com/indices/kospi"
     },
     {
       "label": "코스닥",
@@ -301,7 +242,8 @@
         "stat": "802Y001",
         "item": "0089000"
       },
-      "yahoo": "^KQ11"
+      "yahoo": "^KQ11",
+      "link": "https://kr.investing.com/indices/kosdaq"
     },
     {
       "label": "CD금리(91일물)",
@@ -310,7 +252,8 @@
       "ecos": {
         "stat": "817Y002",
         "item": "010502000"
-      }
+      },
+      "link": "https://finance.naver.com/marketindex/interestDetail.naver?marketindexCd=IRR_CD91"
     },
     {
       "label": "한국 국고채 3년물",
@@ -319,7 +262,8 @@
       "ecos": {
         "stat": "817Y002",
         "item": "010200000"
-      }
+      },
+      "link": "https://kr.investing.com/rates-bonds/south-korea-3-year-bond-yield"
     },
     {
       "label": "한국 국고채 10년물",
@@ -328,34 +272,39 @@
       "ecos": {
         "stat": "817Y002",
         "item": "010210000"
-      }
+      },
+      "link": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield"
     },
     {
       "label": "미국 다우존스",
       "kind": "index",
       "decimals": 2,
       "fred": "DJIA",
-      "yahoo": "^DJI"
+      "yahoo": "^DJI",
+      "link": "https://kr.investing.com/indices/us-30"
     },
     {
       "label": "미국 나스닥",
       "kind": "index",
       "decimals": 2,
       "fred": "NASDAQCOM",
-      "yahoo": "^IXIC"
+      "yahoo": "^IXIC",
+      "link": "https://kr.investing.com/indices/nasdaq-composite"
     },
     {
       "label": "미국 국채 3년물",
       "kind": "rate",
       "decimals": 2,
-      "fred": "DGS3"
+      "fred": "DGS3",
+      "link": "https://kr.investing.com/rates-bonds/u.s.-3-year-bond-yield"
     },
     {
       "label": "미국 국채 10년물",
       "kind": "rate",
       "decimals": 2,
       "fred": "DGS10",
-      "yahoo": "^TNX"
+      "yahoo": "^TNX",
+      "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield"
     }
   ]
 }

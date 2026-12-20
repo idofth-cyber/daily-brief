@@ -27,6 +27,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import boolexpr  # noqa: E402
 CONFIG_FILE = ROOT / "config" / "queries.json"
 DATA_DIR = ROOT / "docs" / "data"
 KST = ZoneInfo("Asia/Seoul")
@@ -133,17 +135,37 @@ def bigrams(s: str) -> set[str]:
     return {s[i:i + 2] for i in range(len(s) - 1)} or {s}
 
 
+def kw_queries(kw: dict) -> list[str]:
+    return boolexpr.to_google_queries(kw.get("search") or kw["name"])
+
+
 def kw_terms(kw: dict) -> list[list[str]]:
-    """제목 매칭용 단어 묶음. 'A OR B'는 각각, 'X Y'는 둘 다 있어야 매칭. 괄호 속 조건·제외어(-)는 무시."""
-    alts = []
-    for q in (kw.get("queries") or []) + [kw["name"]]:
-        q = re.sub(r"\([^)]*\)", " ", q)
-        q = re.sub(r"(^|\s)-\S+", " ", q)
-        for alt in re.split(r"\s+OR\s+", q):
-            words = [w.lower() for w in alt.split() if len(w) >= 2]
-            if words and words not in alts:
-                alts.append(words)
-    return alts
+    """제목 매칭 가산점용 검색어 묶음 (검색 조건식의 '포함' 검색어들)"""
+    try:
+        return [g for g in boolexpr.positive_groups(kw.get("search") or kw["name"]) if g]
+    except boolexpr.ExprError:
+        return [[kw["name"].lower()]]
+
+
+def outlet_allowed_fn(kw: dict, majors: list[str]):
+    mode = kw.get("outlet_mode", "all")
+    if mode == "major":
+        allow = majors
+    elif mode == "custom":
+        allow = [a.strip().lower() for a in kw.get("allowed_outlets", []) if a.strip()]
+    else:
+        return lambda item: True
+
+    def ok(item: dict) -> bool:
+        o, d = item["outlet"].lower(), item["domain"]
+        for a in allow:
+            if "." in a and (d == a or d.endswith("." + a)):
+                return True
+            if o == a or o.startswith(a):
+                return True
+        return False
+
+    return ok
 
 
 def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: str | None):
@@ -168,9 +190,26 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
     articles: list[dict] = []
     seen_links: dict[str, int] = {}
 
+    title_filters = {}
+    queries_of = {}
+    for ki, kw in enumerate(keywords):
+        try:
+            queries_of[ki] = kw_queries(kw)
+        except boolexpr.ExprError as exc:
+            queries_of[ki] = []
+            errors.setdefault(ki, []).append(f"검색 조건식 오류: {exc}")
+        tf = (kw.get("title_filter") or "").strip()
+        if tf:
+            try:
+                tree = boolexpr.parse(tf)
+                title_filters[ki] = tree
+            except boolexpr.ExprError as exc:
+                errors.setdefault(ki, []).append(f"제목 조건식 오류: {exc}")
+
     for ki, kw in enumerate(keywords):
         excl = kw.get("exclude_words", [])
-        for q in kw.get("queries") or [kw["name"]]:
+        tf = title_filters.get(ki)
+        for q in queries_of[ki]:
             try:
                 fetched = fetch_rss(q, scope, timeout)
             except Exception as exc:  # noqa: BLE001
@@ -184,6 +223,8 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 if not (start <= it["published"] < end):
                     continue
                 if blocked(it, excl):
+                    continue
+                if tf is not None and not boolexpr.evaluate(tf, it["title"]):
                     continue
                 key = it["link"] or (it["outlet"] + it["title"])
                 score = it["rank"] / n
@@ -304,6 +345,7 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
         limit = int(kw.get("max_items") or default_max)
         cands = [ci for ci, c in enumerate(clusters) if ki in c["kw_rank"] and ci not in used]
         terms = kw_terms(kw)
+        allowed = outlet_allowed_fn(kw, majors)
 
         def in_title(ci: int) -> bool:
             return any(all(w in clusters[ci]["titles"] for w in alt) for alt in terms)
@@ -322,7 +364,10 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 break
             c = clusters[ci]
             reps = sorted(c["items"], key=lambda i: (not i["major"], i["kw_rank"].get(ki, 9), i["published"]))
-            rep = next((i for i in reps if outlet_count.get(i["outlet"], 0) < per_outlet), None)
+            rep = next((i for i in reps if allowed(i) and ki in i["kw_rank"]
+                        and outlet_count.get(i["outlet"], 0) < per_outlet), None)
+            if rep is None:
+                rep = next((i for i in reps if allowed(i) and outlet_count.get(i["outlet"], 0) < per_outlet), None)
             if rep is None:
                 continue
             outlet_count[rep["outlet"]] = outlet_count.get(rep["outlet"], 0) + 1
@@ -336,7 +381,7 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 "outlet_count": len(c["outlets"]),
             })
         err = errors.get(ki)
-        all_failed = err and len(err) >= len(kw.get("queries") or [1])
+        all_failed = bool(err) and (not queries_of[ki] or len(err) >= len(queries_of[ki]))
         sections.append({
             "name": kw["name"],
             "items": picked,
@@ -457,7 +502,8 @@ def collect_markets(cfg: dict, base: dt.date):
             except Exception as exc:  # noqa: BLE001
                 tried.append(f"{name} 실패({str(exc)[:80]})")
         row = {"label": m["label"], "kind": m["kind"], "value": "-", "value_date": None,
-               "change": "-", "change_dir": "flat", "yoy": "-", "yoy_dir": "flat", "source": source}
+               "change": "-", "change_dir": "flat", "yoy": "-", "yoy_dir": "flat", "source": source,
+               "link": m.get("link") or ""}
         if not series:
             row["note"] = " / ".join(tried) or "데이터 없음"
             errors.append(f"{m['label']}: {row['note']}")

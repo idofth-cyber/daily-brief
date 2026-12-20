@@ -72,6 +72,7 @@
   <div id="app" class="hidden">
     <div class="tabs" id="tabs">
       <button data-tab="kw" class="on">키워드</button>
+      <button data-tab="mk">금융지표</button>
       <button data-tab="rcpt">수신자</button>
       <button data-tab="sched">발송 설정</button>
       <button data-tab="run">수동 실행</button>
@@ -87,16 +88,31 @@
           <div><label for="defMax">키워드당 최대 소식 수</label><input id="defMax" type="number" min="1" max="30" /></div>
           <div><label for="perOutlet">한 키워드 안 같은 언론사 최대</label><input id="perOutlet" type="number" min="1" max="10" /></div>
         </div>
+        <label for="majors">주요 언론사 목록 (쉼표 구분 · 순위 가산점, 대표 기사 선택, '주요 언론사만' 화이트리스트에 사용)</label>
+        <textarea id="majors" style="min-height:60px;"></textarea>
       </div>
       <div class="panel">
         <h2>키워드 (위에서부터 순서대로 검색·표시)</h2>
-        <div class="hint">검색어는 한 줄에 하나씩 넣고, 각각 검색해서 합칩니다. 구글뉴스 문법을 쓸 수 있어요: <code>A OR B</code>, 제외는 <code>-단어</code>.<br>
+        <div class="hint">
+          <b>조건식 문법</b> (연산자는 대문자): <code>A AND B</code> 둘 다 · <code>A OR B</code> 하나라도 · <code>NOT A</code> 또는 <code>-A</code> 제외 · <code>( )</code> 묶기 · <code>"부동산 PF"</code> 띄어쓰기 포함 구문. AND는 생략 가능(<code>A B</code> = <code>A AND B</code>). 우선순위 NOT &gt; AND &gt; OR.<br>
+          <b>검색 조건</b>: 구글뉴스에서 기사 본문까지 찾음. 식을 펼쳐 여러 검색어로 각각 검색 후 합칩니다(최대 20개).<br>
+          <b>제목 조건</b>(선택): 가져온 기사 중 <u>제목</u>이 이 조건을 만족하는 것만 남깁니다. 예: <code>NOT (축구 OR 배구)</code><br>
           같은 소식이 여러 키워드에 걸리면 위쪽 키워드에만 표시됩니다.</div>
         <div id="kwList" style="margin-top:10px;"></div>
         <button id="kwAdd">+ 키워드 추가</button>
       </div>
       <div class="row"><button class="primary" id="kwSave" style="flex:0 0 auto;">저장 (다음 수집부터 반영)</button></div>
       <div class="msg" id="kwMsg"></div>
+    </section>
+
+    <section id="tab-mk" class="hidden">
+      <div class="panel">
+        <h2>금융지표 링크</h2>
+        <div class="hint">브리프의 지표명·수치를 누르면 열릴 페이지입니다. https:// 로 시작해야 합니다. 비우면 링크 없음.</div>
+        <table style="margin-top:8px;"><tbody id="mkList"></tbody></table>
+      </div>
+      <div class="row"><button class="primary" id="mkSave" style="flex:0 0 auto;">저장</button></div>
+      <div class="msg" id="mkMsg"></div>
     </section>
 
     <section id="tab-rcpt" class="hidden">
@@ -179,6 +195,59 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const say = (id, text, ok = true) => { const el = $(id); el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
+
+  // ---------- 조건식 파서 (scripts/boolexpr.py 와 같은 규칙)
+  const BX = (() => {
+    const MAX = 20;
+    const fail = m => { throw new Error(m); };
+    function tokenize(src) {
+      const re = /\s*(?:(\()|(\))|"([^"]*)"|(-?)([^\s()"]+))/y; const toks = []; src = src.trim(); re.lastIndex = 0;
+      while (re.lastIndex < src.length) {
+        const at = re.lastIndex, m = re.exec(src);
+        if (!m || re.lastIndex === at) fail(`읽을 수 없는 부분: ${src.slice(at, at + 10)}`);
+        const [, lp, rp, q, dash, w] = m;
+        if (lp) toks.push(["(", "("]); else if (rp) toks.push([")", ")"]);
+        else if (q !== undefined) { if (q.trim()) toks.push(["TERM", q.trim()]); }
+        else if (!dash && ["AND", "OR", "NOT"].includes(w)) toks.push([w, w]);
+        else { if (dash) toks.push(["NOT", "NOT"]); toks.push(["TERM", w]); }
+      }
+      return toks;
+    }
+    function parse(src) {
+      const t = tokenize(src); if (!t.length) fail("조건이 비어 있습니다"); let p = 0;
+      const peek = () => t[p] ? t[p][0] : null;
+      const take = k => { if (peek() !== k) { const got = t[p] ? t[p][1] : "식의 끝"; fail(k === ")" ? "괄호 ')'가 닫히지 않았습니다" : `'${k}'가 필요한데 '${got}'가 있습니다`); } return t[p++][1]; };
+      const pOr = () => { const a = [pAnd()]; while (peek() === "OR") { take("OR"); a.push(pAnd()); } return a.length === 1 ? a[0] : ["or", a]; };
+      const pAnd = () => { const a = [pNot()]; while (["AND", "NOT", "TERM", "("].includes(peek())) { if (peek() === "AND") take("AND"); a.push(pNot()); } return a.length === 1 ? a[0] : ["and", a]; };
+      const pNot = () => peek() === "NOT" ? (take("NOT"), ["not", pNot()]) : pAtom();
+      const pAtom = () => { if (peek() === "(") { take("("); const n = pOr(); take(")"); return n; } if (peek() === "TERM") return ["term", take("TERM")]; fail(`'${t[p] ? t[p][1] : "식의 끝"}' 앞에 검색어가 필요합니다`); };
+      const tree = pOr(); if (p !== t.length) fail(`괄호가 맞지 않거나 남는 부분이 있습니다: ${t[p][1]}`); return tree;
+    }
+    function nnf(n, neg = false) {
+      if (n[0] === "term") return ["lit", n[1], neg];
+      if (n[0] === "not") return nnf(n[1], !neg);
+      return [neg ? (n[0] === "and" ? "or" : "and") : n[0], n[1].map(c => nnf(c, neg))];
+    }
+    function dnf(n) {
+      if (n[0] === "lit") return [[[n[1], n[2]]]];
+      if (n[0] === "or") return n[1].flatMap(dnf);
+      let out = [[]];
+      for (const c of n[1]) { const d = dnf(c); out = out.flatMap(a => d.map(b => a.concat(b))); if (out.length > MAX * 4) fail("조건 조합이 너무 많습니다. 괄호 안 OR를 줄여 주세요"); }
+      return out;
+    }
+    const q = s => /\s/.test(s) ? `"${s}"` : s;
+    function toGoogleQueries(src) {
+      const seen = new Set(), out = [];
+      for (const cl of dnf(nnf(parse(src)))) {
+        const pos = [...new Set(cl.filter(x => !x[1]).map(x => q(x[0])))], neg = [...new Set(cl.filter(x => x[1]).map(x => "-" + q(x[0])))];
+        if (!pos.length) fail("NOT만 있는 묶음은 검색할 수 없습니다 (포함할 검색어가 하나 이상 필요)");
+        const s = pos.concat(neg).join(" "); if (!seen.has(s)) { seen.add(s); out.push(s); }
+      }
+      if (out.length > MAX) fail(`검색어가 ${out.length}개로 펼쳐집니다 (최대 ${MAX})`);
+      return out;
+    }
+    return { parse, toGoogleQueries };
+  })();
 
   // ---------- 바이트/암호화
   const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -290,7 +359,7 @@
     S.rcptSha = r.sha;
     S.rcpt = r.text ? JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(r.text))) : [];
     $("loginPanel").classList.add("hidden"); $("app").classList.remove("hidden");
-    renderKw(); renderRcpt(); renderSched();
+    renderKw(); renderMk(); renderRcpt(); renderSched();
   }
 
   $("logoutBtn").onclick = () => { S = { pat: "", rkey: "" }; location.reload(); };
@@ -307,16 +376,34 @@
       const max = card.querySelector(".k-max").value.trim();
       const kw = { ...old,
         name: card.querySelector(".k-name").value.trim(),
-        queries: card.querySelector(".k-q").value.split("\n").map(s => s.trim()).filter(Boolean),
-        exclude_words: card.querySelector(".k-ex").value.split(",").map(s => s.trim()).filter(Boolean) };
+        search: card.querySelector(".k-search").value.trim(),
+        title_filter: card.querySelector(".k-title").value.trim(),
+        outlet_mode: card.querySelector(".k-mode").value,
+        allowed_outlets: card.querySelector(".k-allow").value.split(",").map(x => x.trim()).filter(Boolean) };
+      delete kw.queries; delete kw.exclude_words;
       if (max) kw.max_items = +max; else delete kw.max_items;
       return kw;
     });
   }
+  function previewKw(card) {
+    const sv = card.querySelector(".k-search").value.trim() || card.querySelector(".k-name").value.trim();
+    const tv = card.querySelector(".k-title").value.trim();
+    const out = card.querySelector(".k-prev");
+    let html = "", bad = false;
+    try { const qs = BX.toGoogleQueries(sv); html = `구글 검색 ${qs.length}개: ` + qs.map(q => `<code>${esc(q)}</code>`).join(" · "); }
+    catch (e) { html = `검색 조건 오류: ${esc(e.message)}`; bad = true; }
+    if (tv) { try { BX.parse(tv); } catch (e) { html += `<br>제목 조건 오류: ${esc(e.message)}`; bad = true; } }
+    out.innerHTML = html; out.style.color = bad ? "#d63031" : "#6b7280";
+    card.querySelector(".k-allow").classList.toggle("hidden", card.querySelector(".k-mode").value !== "custom");
+    return !bad;
+  }
   function renderKw() {
     $("defMax").value = S.cfg.collector.default_max_items;
     $("perOutlet").value = S.cfg.collector.max_per_outlet;
-    $("kwList").innerHTML = S.cfg.keywords.map((k, i) => `
+    $("majors").value = (S.cfg.major_outlets || []).join(", ");
+    $("kwList").innerHTML = S.cfg.keywords.map((k, i) => {
+      const mode = k.outlet_mode || "all";
+      return `
       <div class="card kw-card" data-i="${i}">
         <div class="card-head">
           <span class="num">${i + 1}</span>
@@ -326,9 +413,23 @@
           <button class="small" data-act="down" title="아래로">▼</button>
           <button class="small danger" data-act="del" title="삭제">삭제</button>
         </div>
-        <label>검색어 (한 줄에 하나)</label><textarea class="k-q">${esc((k.queries || []).join("\n"))}</textarea>
-        <label>제외 단어 (제목에 있으면 뺌, 쉼표 구분)</label><input class="k-ex" value="${esc((k.exclude_words || []).join(", "))}" />
-      </div>`).join("");
+        <label>검색 조건</label><textarea class="k-search" style="min-height:44px;">${esc(k.search || "")}</textarea>
+        <label>제목 조건 (선택)</label><input class="k-title" value="${esc(k.title_filter || "")}" placeholder="예: NOT (축구 OR 배구)" />
+        <label>언론사</label>
+        <div class="row">
+          <select class="k-mode" style="flex:0 0 200px;">
+            <option value="all" ${mode === "all" ? "selected" : ""}>전체 언론사</option>
+            <option value="major" ${mode === "major" ? "selected" : ""}>주요 언론사만</option>
+            <option value="custom" ${mode === "custom" ? "selected" : ""}>지정한 언론사만</option>
+          </select>
+          <input class="k-allow ${mode === "custom" ? "" : "hidden"}" value="${esc((k.allowed_outlets || []).join(", "))}" placeholder="예: 연합뉴스, 대한경제, thebell.co.kr (이름 또는 도메인, 쉼표 구분)" />
+        </div>
+        <div class="hint k-prev"></div>
+      </div>`; }).join("");
+    $("kwList").querySelectorAll(".kw-card").forEach(card => {
+      previewKw(card);
+      card.querySelectorAll(".k-search,.k-title,.k-name,.k-mode").forEach(el => el.addEventListener("input", () => previewKw(card)));
+    });
     $("kwList").querySelectorAll("button[data-act]").forEach(btn => btn.onclick = () => {
       const list = readKwForm(); const i = +btn.closest(".kw-card").dataset.i;
       if (btn.dataset.act === "del") { if (!confirm(`'${list[i].name}' 키워드를 삭제할까요?`)) return; list.splice(i, 1); }
@@ -337,13 +438,17 @@
       S.cfg.keywords = list; renderKw();
     });
   }
-  $("kwAdd").onclick = () => { S.cfg.keywords = readKwForm(); S.cfg.keywords.push({ name: "새 키워드", queries: [], exclude_words: [] }); renderKw(); };
+  $("kwAdd").onclick = () => { S.cfg.keywords = readKwForm(); S.cfg.keywords.push({ name: "새 키워드", search: "", title_filter: "", outlet_mode: "all", allowed_outlets: [] }); renderKw(); };
   $("kwSave").onclick = async () => {
     const list = readKwForm();
     if (list.some(k => !k.name)) return say("kwMsg", "이름이 빈 키워드가 있습니다.", false);
     if (new Set(list.map(k => k.name)).size !== list.length) return say("kwMsg", "같은 이름의 키워드가 있습니다.", false);
-    list.forEach(k => { if (!k.queries.length) k.queries = [k.name]; });
+    list.forEach(k => { if (!k.search) k.search = k.name; });
+    const cards = [...document.querySelectorAll(".kw-card")];
+    if (!cards.every(previewKw)) return say("kwMsg", "조건식 오류가 있는 키워드가 있습니다 (빨간 글씨 확인).", false);
+    if (list.some(k => k.outlet_mode === "custom" && !k.allowed_outlets.length)) return say("kwMsg", "'지정한 언론사만'인데 언론사가 비어 있는 키워드가 있습니다.", false);
     S.cfg.keywords = list;
+    S.cfg.major_outlets = $("majors").value.split(",").map(x => x.trim()).filter(Boolean);
     S.cfg.collector.default_max_items = Math.max(1, +$("defMax").value || 10);
     S.cfg.collector.max_per_outlet = Math.max(1, +$("perOutlet").value || 2);
     await saveCfg("admin: update keywords", "kwMsg");
@@ -355,6 +460,20 @@
       say(msgId, "저장했습니다. 다음 수집부터 반영됩니다.");
     } catch (e) { say(msgId, `저장 실패: ${e.message}`, false); }
   }
+
+  // ---------- 금융지표 링크
+  function renderMk() {
+    $("mkList").innerHTML = S.cfg.markets.map((m, i) =>
+      `<tr><td style="width:150px;">${esc(m.label)}</td><td><input class="mk-link" data-i="${i}" value="${esc(m.link || "")}" placeholder="https://kr.investing.com/..." /></td>
+       <td style="width:50px;">${m.link ? `<a href="${esc(m.link)}" target="_blank" rel="noopener">열기</a>` : ""}</td></tr>`).join("");
+  }
+  $("mkSave").onclick = async () => {
+    const inputs = [...document.querySelectorAll(".mk-link")];
+    const bad = inputs.find(x => x.value.trim() && !x.value.trim().startsWith("https://"));
+    if (bad) return say("mkMsg", "링크는 https:// 로 시작해야 합니다.", false);
+    inputs.forEach(x => { S.cfg.markets[+x.dataset.i].link = x.value.trim(); });
+    await saveCfg("admin: update market links", "mkMsg"); renderMk();
+  };
 
   // ---------- 수신자
   function renderRcpt() {
