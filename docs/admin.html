@@ -10,7 +10,7 @@
     h1 { margin: 0; font-size: 18px; }
     .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
     label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #005b5c; }
-    input, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
     .cat-card { border: 1px solid #e2eceb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fcfc; }
     .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -23,7 +23,7 @@
 </head>
 <body>
   <header>
-    <h1>카테고리별 Query · 최대 ITEM(상한 5) 관리자</h1>
+    <h1>카테고리별 Query · ITEM 수 관리자</h1>
     <a class="btn" style="color:#fff;border-color:rgba(255,255,255,.5);background:transparent;" href="index.html">← 브리프로 돌아가기</a>
   </header>
 
@@ -31,15 +31,15 @@
     <label for="patInput">관리자 인증 (GitHub Fine-grained PAT — Contents: Read & Write)</label>
     <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
     <div class="actions">
-      <button class="primary" id="authBtn">인증 및 카테고리 불러오기</button>
+      <button class="primary" id="authBtn">인증 및 설정 불러오기</button>
     </div>
     <div id="gateMsg" style="font-size:12px;color:#d63031;margin-top:8px;"></div>
   </div>
 
   <div id="editorPanel" class="hidden">
     <div class="panel">
-      <label for="globalCap">카테고리당 최대 ITEM 수 (1 ~ 5)</label>
-      <input id="globalCap" type="number" min="1" max="5" value="5" style="width:120px;" />
+      <label for="defaultMax">기본 최대 ITEM 수 (카테고리 개별 값 미지정 시 적용)</label>
+      <input id="defaultMax" type="number" min="1" style="width:120px;" />
     </div>
 
     <div id="catList" class="panel"></div>
@@ -52,64 +52,77 @@
   </div>
 
   <script>
-    const OWNER = "idofth-cyber";
-    const REPO = "daily-brief";
-    const PATH = "config/queries.json";
+    const CONFIG_URL = "../config/queries.json";
     let sessionToken = "";
     let fileSha = "";
+    let repoMeta = null;
     let currentCfg = {};
     let categories = [];
 
+    function parseList(val) {
+      return val.split(",").map(s => s.trim()).filter(Boolean);
+    }
+
     function renderCategories() {
-      const cap = Math.min(Math.max(Number(document.getElementById("globalCap").value) || 5, 1), 5);
+      const defMax = Number(document.getElementById("defaultMax").value);
       const wrap = document.getElementById("catList");
       wrap.innerHTML = `<label>카테고리별 Query 조건 (${categories.length}개)</label>` + categories.map((c, idx) => {
-        const itemCap = Math.min(Math.max(Number(c.max_items ?? cap), 1), cap);
+        const itemVal = (c.max_items !== undefined && c.max_items !== null) ? c.max_items : defMax;
         return `
           <div class="cat-card" data-idx="${idx}">
             <div class="cat-head">
               <b>${c.name}</b>
               <label style="margin:0;display:flex;align-items:center;gap:6px;">
                 최대 ITEM
-                <input type="number" class="c-max" min="1" max="${cap}" value="${itemCap}" style="width:70px;" />
+                <input type="number" class="c-max" min="1" value="${itemVal}" style="width:80px;" />
               </label>
             </div>
             <div class="grid-2">
               <div>
                 <small>검색 Query</small>
-                <input type="text" class="c-query" value="${(c.query || c.name).replace(/"/g, """)}" />
+                <input type="text" class="c-query" value="${(c.query ?? c.name).replace(/"/g, """)}" />
               </div>
               <div>
                 <small>강조 단어 (쉼표 구분)</small>
-                <input type="text" class="c-boost" value="${(c.boost_words || []).join(", ")}" />
+                <input type="text" class="c-boost" value="${(c.boost_words ?? []).join(", ")}" />
               </div>
             </div>
             <div style="margin-top:8px;">
               <small>제외 단어 (쉼표 구분)</small>
-              <input type="text" class="c-exclude" value="${(c.exclude_words || []).join(", ")}" />
+              <input type="text" class="c-exclude" value="${(c.exclude_words ?? []).join(", ")}" />
             </div>
           </div>
         `;
       }).join("");
     }
 
-    document.getElementById("globalCap").onchange = renderCategories;
+    document.getElementById("defaultMax").onchange = renderCategories;
 
     document.getElementById("authBtn").onclick = async () => {
       const token = document.getElementById("patInput").value.trim();
       const gateMsg = document.getElementById("gateMsg");
       if (!token) { gateMsg.textContent = "토큰을 입력해 주세요."; return; }
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
+
+      const metaRes = await fetch(`${CONFIG_URL}?t=${Date.now()}`);
+      if (!metaRes.ok) { gateMsg.textContent = "config/queries.json 로드 실패"; return; }
+      const bootCfg = await metaRes.json();
+      repoMeta = bootCfg.repo;
+
+      const apiUrl = `https://api.github.com/repos/${repoMeta.owner}/${repoMeta.name}/contents/${repoMeta.config_path}`;
+      const res = await fetch(apiUrl, {
         headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
       });
       if (!res.ok) { gateMsg.textContent = "인증 실패 또는 권한 없음"; return; }
+
       const data = await res.json();
       fileSha = data.sha;
       currentCfg = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, "")))));
-      categories = currentCfg.categories || [];
+      repoMeta = currentCfg.repo;
+      categories = currentCfg.categories ?? [];
       sessionToken = token;
+
       document.getElementById("patInput").value = "";
-      document.getElementById("globalCap").value = Math.min(Number(currentCfg.max_items_limit || 5), 5);
+      document.getElementById("defaultMax").value = currentCfg.collector.default_max_items;
       document.getElementById("gatePanel").classList.add("hidden");
       document.getElementById("editorPanel").classList.remove("hidden");
       renderCategories();
@@ -123,30 +136,42 @@
 
     document.getElementById("saveBtn").onclick = async () => {
       const msgEl = document.getElementById("msg");
-      const cap = Math.min(Math.max(Number(document.getElementById("globalCap").value) || 5, 1), 5);
+      const defMax = Number(document.getElementById("defaultMax").value);
       const cards = [...document.querySelectorAll(".cat-card")];
+
       const nextCats = cards.map((card, i) => ({
-        name: categories[i].name,
-        query: card.querySelector(".c-query").value.trim() || categories[i].name,
-        max_items: Math.min(Math.max(Number(card.querySelector(".c-max").value) || cap, 1), cap),
-        boost_words: card.querySelector(".c-boost").value.split(",").map(s => s.trim()).filter(Boolean),
-        exclude_words: card.querySelector(".c-exclude").value.split(",").map(s => s.trim()).filter(Boolean)
+        ...categories[i],
+        query: card.querySelector(".c-query").value.trim(),
+        max_items: Number(card.querySelector(".c-max").value),
+        boost_words: parseList(card.querySelector(".c-boost").value),
+        exclude_words: parseList(card.querySelector(".c-exclude").value)
       }));
 
-      const nextCfg = { ...currentCfg, max_items_limit: cap, categories: nextCats };
+      const nextCfg = {
+        ...currentCfg,
+        collector: { ...currentCfg.collector, default_max_items: defMax },
+        categories: nextCats
+      };
+
+      const apiUrl = `https://api.github.com/repos/${repoMeta.owner}/${repoMeta.name}/contents/${repoMeta.config_path}`;
       const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(nextCfg, null, 2) + "\n")));
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`, {
+      const res = await fetch(apiUrl, {
         method: "PUT",
-        headers: { Authorization: `Bearer ${sessionToken}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-        body: JSON.stringify({ message: "chore: update 14 category queries", content: b64, sha: fileSha })
+        headers: {
+          Authorization: `Bearer ${sessionToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: repoMeta.commit_message, content: b64, sha: fileSha })
       });
       if (!res.ok) { msgEl.style.color = "#d63031"; msgEl.textContent = `저장 실패: HTTP ${res.status}`; return; }
+
       const updated = await res.json();
       fileSha = updated.content.sha;
       currentCfg = nextCfg;
       categories = nextCats;
       msgEl.style.color = "#008485";
-      msgEl.textContent = "저장 완료! Actions에서 Daily Brief Collector를 실행하면 반영됩니다.";
+      msgEl.textContent = "저장 완료! 다음 수집부터 설정값 그대로 반영됩니다.";
     };
   </script>
 </body>
