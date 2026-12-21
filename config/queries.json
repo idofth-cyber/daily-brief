@@ -235,7 +235,7 @@
     },
     {
       "name": "민투사업",
-      "search": "민간투자사업 OR 민자도로 OR 민자철도 OR (환경 민간투자)",
+      "search": "민간투자사업 OR 민자사업 OR 민투심 OR 민간투자사업기본계획 OR 실시협약 OR 제3자제안공고 OR 국가철도망 OR 도시철도망 OR BTO OR BTL OR 인프라펀드",
       "title_filter": "",
       "outlet_mode": "major",
       "allowed_outlets": [],
