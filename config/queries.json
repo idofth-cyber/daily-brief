@@ -215,6 +215,15 @@
       "specialist_min": 3
     },
     {
+      "name": "민투사업",
+      "search": "민간투자사업 OR 민자사업 OR 민투심 OR 민간투자사업기본계획 OR 실시협약 OR 제3자제안공고 OR 국가철도망 OR 도시철도망 OR BTO OR BTL OR 인프라펀드",
+      "title_filter": "",
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
+    },
+    {
       "name": "인프라 에너지",
       "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지",
       "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사",
@@ -231,15 +240,6 @@
         "에너지데일리",
         "일렉트릭파워"
       ],
-      "specialist_min": 3
-    },
-    {
-      "name": "민투사업",
-      "search": "민간투자사업 OR 민자사업 OR 민투심 OR 민간투자사업기본계획 OR 실시협약 OR 제3자제안공고 OR 국가철도망 OR 도시철도망 OR BTO OR BTL OR 인프라펀드",
-      "title_filter": "",
-      "outlet_mode": "major",
-      "allowed_outlets": [],
-      "specialist_outlets": [],
       "specialist_min": 3
     },
     {
