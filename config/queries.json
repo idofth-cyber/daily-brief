@@ -154,7 +154,7 @@
     {
       "name": "리츠",
       "search": "리츠 OR 상장리츠 OR (\"리츠 자산\")",
-      "title_filter": "NOT 리츠칼튼 NOT 리츠크래커",
+      "title_filter": "NOT 리츠칼튼 NOT 리츠크래커 NOT 과자",
       "outlet_mode": "major",
       "allowed_outlets": [],
       "specialist_outlets": [],
