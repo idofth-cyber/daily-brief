@@ -27,6 +27,20 @@ STOP = {"기자", "단독", "종합", "속보", "포토", "사진", "영상", "�
         "에서", "으로", "까지", "부터", "했다", "한다", "있다", "없다", "추진", "발표", "개최", "진행", "확대", "강화", "지원"}
 
 
+def ts_key(ts: str) -> str:
+    """시트 시각은 ISO 또는 'Thu Dec 24 2026 08:51:23 GMT+0900 (…)' 형태로 옴 → 정렬 가능한 ISO로"""
+    ts = str(ts or "")
+    try:
+        return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(dt.timezone.utc).isoformat()
+    except ValueError:
+        pass
+    m = re.match(r"\w{3} (\w{3}) (\d{1,2}) (\d{4}) (\d{2}:\d{2}:\d{2}) GMT([+-]\d{4})", ts)
+    if m:
+        d = dt.datetime.strptime(f"{m[1]} {m[2]} {m[3]} {m[4]} {m[5]}", "%b %d %Y %H:%M:%S %z")
+        return d.astimezone(dt.timezone.utc).isoformat()
+    return ts
+
+
 def words(title: str) -> set[str]:
     toks = [t for t in boolexpr.normalize(title).split() if len(t) >= 2 and not t.isdigit()]
     # 조사 떼기(간단): 끝의 은/는/이/가/을/를/에/의/도/와/과/로
@@ -54,7 +68,7 @@ def main() -> None:
 
     # 기기별 마지막 상태만 인정: like / dislike / (취소되면) 없음
     state: dict[tuple, str | None] = {}
-    for row in sorted(data["rows"], key=lambda x: x.get("ts", "")):
+    for row in sorted(data["rows"], key=lambda x: ts_key(x.get("ts", ""))):
         k, t = (row.get("uid"), row.get("d"), row.get("link")), row.get("t")
         if t in ("like", "dislike"):
             state[k] = t
