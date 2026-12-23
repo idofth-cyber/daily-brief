@@ -675,7 +675,8 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_DIR / f"{issue}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA_DIR / "site.json").write_text(json.dumps(
-        {"request_email": cfg["brief"].get("request_email", "")}, ensure_ascii=False) + "\n", encoding="utf-8")
+        {"request_email": cfg["brief"].get("request_email", ""),
+         "feedback_url": cfg["brief"].get("feedback_url", "")}, ensure_ascii=False) + "\n", encoding="utf-8")
     dates_path = DATA_DIR / "dates.json"
     dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.exists() else []
     dates = sorted(set(dates) | {issue.isoformat()}, reverse=True)

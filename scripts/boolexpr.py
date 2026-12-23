@@ -106,13 +106,24 @@ def parse(src: str):
     return tree
 
 
+_PUNCT = re.compile(r"[^0-9a-zA-Z가-힣\s]")
+
+
+def normalize(text: str) -> str:
+    """따옴표('’"“…)·쉼표·괄호 등 문장부호를 공백으로 바꾸고 공백을 하나로 정리"""
+    return " ".join(_PUNCT.sub(" ", text).lower().split())
+
+
 def evaluate(tree, text: str) -> bool:
-    t = text.lower()
+    t = " " + normalize(text) + " "
+    tight = t.replace(" ", "")
 
     def ev(n):
         k = n[0]
         if k == "term":
-            return n[1].lower() in t
+            term = normalize(n[1])
+            # 띄어쓰기가 달라도 잡히도록 공백 없앤 형태도 비교 ("상 수상" ↔ "상수상", "OO상' 수상")
+            return bool(term) and (term in t or term.replace(" ", "") in tight)
         if k == "not":
             return not ev(n[1])
         if k == "and":

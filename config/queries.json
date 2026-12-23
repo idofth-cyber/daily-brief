@@ -4,7 +4,8 @@
     "subtitle": "부동산 · 시장 리서치",
     "site_url": "https://idofth-cyber.github.io/daily-brief/",
     "timezone": "Asia/Seoul",
-    "request_email": ""
+    "request_email": "",
+    "feedback_url": ""
   },
   "schedule": {
     "auto_send": true,
@@ -374,5 +375,9 @@
       "kpx_smp": true,
       "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc"
     }
-  ]
+  ],
+  "feedback": {
+    "window_days": 60,
+    "min_word_count": 3
+  }
 }

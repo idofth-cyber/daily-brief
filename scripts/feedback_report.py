@@ -1,0 +1,132 @@
+"""'도움됐어요' 기록 → 카테고리별 리포트 (reports/feedback.json, 관리자 '피드백' 탭에서 봄)
+
+해석 원칙
+  - '도움됐어요'가 눌린 기사 = 업무 연관성 높음
+  - 누군가 피드백을 남긴 날(활성일)에 노출됐는데 아무도 안 누른 기사 = 연관성 낮을 가능성
+  - 그런 기사 제목에 자주 나오고, 눌린 기사에는 안 나오는 단어 → 제외어 후보 (자동 반영 X, 관리자가 판단)
+
+환경변수: FEEDBACK_KEY (Apps Script 스크립트 속성 READ_KEY와 같은 값)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import boolexpr  # noqa: E402
+
+STOP = {"기자", "단독", "종합", "속보", "포토", "사진", "영상", "오늘", "내년", "올해", "지난해", "관련", "위해", "통해", "대한", "이번",
+        "에서", "으로", "까지", "부터", "했다", "한다", "있다", "없다", "추진", "발표", "개최", "진행", "확대", "강화", "지원"}
+
+
+def words(title: str) -> set[str]:
+    toks = [t for t in boolexpr.normalize(title).split() if len(t) >= 2 and not t.isdigit()]
+    # 조사 떼기(간단): 끝의 은/는/이/가/을/를/에/의/도/와/과/로
+    toks = [re.sub(r"(은|는|이|가|을|를|에|의|도|와|과|로)$", "", t) if len(t) > 2 else t for t in toks]
+    toks = [t for t in toks if len(t) >= 2 and t not in STOP]
+    return set(toks) | {f"{a} {b}" for a, b in zip(toks, toks[1:])}
+
+
+def main() -> None:
+    cfg = json.loads((ROOT / "config" / "queries.json").read_text(encoding="utf-8"))
+    url = cfg["brief"].get("feedback_url", "")
+    key = os.environ.get("FEEDBACK_KEY", "").strip()
+    if not url or not key:
+        print("[SKIP] feedback_url 또는 FEEDBACK_KEY가 없어 리포트를 만들지 않습니다.")
+        return
+    fcfg = cfg.get("feedback", {})
+    window = int(fcfg.get("window_days", 60))
+    min_cnt = int(fcfg.get("min_word_count", 3))
+
+    req = urllib.request.Request(f"{url}?{urllib.parse.urlencode({'key': key})}", headers={"User-Agent": "morning-brief"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    if "rows" not in data:
+        sys.exit(f"[ERROR] 피드백 읽기 실패: {data}")
+
+    # 기기별 마지막 상태(like/unlike)만 인정
+    state: dict[tuple, str] = {}
+    for row in sorted(data["rows"], key=lambda x: x.get("ts", "")):
+        state[(row.get("uid"), row.get("d"), row.get("link"))] = row.get("t")
+    likes: Counter = Counter()
+    users = set()
+    for (uid, d, link), t in state.items():
+        if t == "like":
+            likes[(d, link)] += 1
+            users.add(uid)
+
+    today = dt.date.today()
+    since = (today - dt.timedelta(days=window)).isoformat()
+    active = sorted({d for (d, _l), n in likes.items() if n and d >= since})
+    by_cat = defaultdict(lambda: {"shown": 0, "liked": 0, "likes": 0, "liked_items": [], "unliked_items": [],
+                                  "w_un": Counter(), "w_li": Counter(), "out_shown": Counter(), "out_liked": Counter()})
+    for d in active:
+        f = ROOT / "docs" / "data" / f"{d}.json"
+        if not f.exists():
+            continue
+        for sec in json.loads(f.read_text(encoding="utf-8"))["sections"]:
+            c = by_cat[sec["name"]]
+            for it in sec["items"]:
+                n = likes.get((d, it["link"]), 0)
+                ws = words(it["title"])
+                c["shown"] += 1
+                c["out_shown"][it["outlet"]] += 1
+                if n:
+                    c["liked"] += 1
+                    c["likes"] += n
+                    c["out_liked"][it["outlet"]] += 1
+                    c["w_li"].update(ws)
+                    c["liked_items"].append({"d": d, "title": it["title"], "outlet": it["outlet"], "likes": n, "link": it["link"]})
+                else:
+                    c["w_un"].update(ws)
+                    c["unliked_items"].append({"d": d, "title": it["title"], "outlet": it["outlet"], "link": it["link"]})
+
+    cats = []
+    for kw in cfg["keywords"]:
+        name = kw["name"]
+        c = by_cat.get(name)
+        if not c or not c["shown"]:
+            cats.append({"name": name, "shown": 0, "liked": 0, "rate": None})
+            continue
+        own = {w for g in _groups(kw) for w in g}
+        cand = [{"word": w, "unliked": n} for w, n in c["w_un"].most_common()
+                if n >= min_cnt and c["w_li"][w] == 0 and w not in own and not any(w in o or o in w for o in own)][:15]
+        weak_outlets = [{"outlet": o, "shown": n} for o, n in c["out_shown"].most_common()
+                        if n >= 5 and c["out_liked"][o] == 0][:8]
+        cats.append({
+            "name": name, "shown": c["shown"], "liked": c["liked"], "likes": c["likes"],
+            "rate": round(c["liked"] / c["shown"] * 100, 1),
+            "top_liked": sorted(c["liked_items"], key=lambda x: -x["likes"])[:5],
+            "exclude_candidates": cand,
+            "weak_outlets": weak_outlets,
+            "unliked_sample": c["unliked_items"][-8:],
+        })
+
+    report = {
+        "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"),
+        "window_days": window, "active_days": len(active), "first_day": active[0] if active else None,
+        "users": len(users), "total_likes": sum(likes.values()), "categories": cats,
+    }
+    out = ROOT / "reports" / "feedback.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[DONE] 활성일 {len(active)}일, 참여 기기 {len(users)}, 도움됐어요 {report['total_likes']}건 → reports/feedback.json")
+
+
+def _groups(kw: dict) -> list[list[str]]:
+    try:
+        return boolexpr.positive_groups(kw.get("search") or kw["name"])
+    except boolexpr.ExprError:
+        return [[kw["name"].lower()]]
+
+
+if __name__ == "__main__":
+    main()

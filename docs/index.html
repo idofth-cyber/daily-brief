@@ -27,6 +27,9 @@
     #brief { min-height: 60vh; }
     #mine { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #005b5c; background: #e0f2f1; border-radius: 6px; padding: 6px 12px; display: none; }
     #mine a { color: #005b5c; }
+    #fbGuide { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #5b4a00; background: #fff7e0; border-radius: 6px; padding: 7px 12px; display: none; line-height: 1.5; }
+    .like { margin-left: 20px; margin-top: 5px; border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+    .like.on { background: #e0f2f1; border-color: #008485; color: #005b5c; font-weight: 700; }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -36,12 +39,14 @@
     <b>프로본부 모닝 브리프</b>
     <select id="dateSel" aria-label="날짜 선택"></select>
     <a href="settings.html">내 순서·구독</a>
+    <a href="admin.html">관리자</a>
   </div></div>
 
   <button class="nav-btn" id="prev" aria-label="전일 브리프">‹<small>전일</small></button>
   <button class="nav-btn" id="next" aria-label="다음 날 브리프">›<small>다음</small></button>
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
+  <div id="fbGuide">👍 <b>업무에 도움이 된 기사</b>에 '도움됐어요'를 눌러 주세요. 싫은 기사는 누르지 않으셔도 됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
   <div id="brief"><div id="msg">불러오는 중…</div></div>
 
   <script>
@@ -81,6 +86,30 @@
       const u = new URL(location.href); u.searchParams.delete("o"); location.href = u.toString();
     };
 
+    // ---- '도움됐어요' (익명 기기 ID, 이 기기에서 누른 기사는 기억)
+    let FEEDBACK_URL = "";
+    const LIKE_KEY = "brief_likes_v1", UID_KEY = "brief_uid_v1";
+    const store = (k, v) => { try { v === undefined ? null : localStorage.setItem(k, JSON.stringify(v)); return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+    let uid = store(UID_KEY); if (!uid) uid = store(UID_KEY, Math.random().toString(36).slice(2, 12));
+    const liked = new Set(store(LIKE_KEY) || []);
+    function addLikeButtons() {
+      if (!FEEDBACK_URL) return;
+      document.getElementById("fbGuide").style.display = "block";
+      box.querySelectorAll("tr.it").forEach(tr => {
+        const td = tr.firstElementChild; if (!td || td.querySelector(".like")) return;
+        const a = td.querySelector("a[href]"); const key = tr.dataset.date + "|" + tr.dataset.link;
+        const btn = document.createElement("button"); btn.className = "like"; btn.type = "button";
+        const paint = () => { const on = liked.has(key); btn.classList.toggle("on", on); btn.textContent = on ? "👍 도움됐어요 ✓" : "👍 도움됐어요"; btn.setAttribute("aria-pressed", on); };
+        btn.onclick = () => {
+          const on = !liked.has(key); on ? liked.add(key) : liked.delete(key); store(LIKE_KEY, [...liked].slice(-2000)); paint();
+          fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ t: on ? "like" : "unlike", d: tr.dataset.date, cat: tr.dataset.cat, title: a ? a.textContent : "", link: tr.dataset.link, outlet: tr.dataset.outlet, uid }) }).catch(() => {});
+        };
+        paint(); td.appendChild(btn);
+      });
+    }
+    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); }).catch(() => {});
+
     function label(d) { const w = new Date(d + "T00:00:00+09:00").getDay(); return `${d} (${WD[w]})`; }
 
     async function show(i) {
@@ -98,6 +127,7 @@
         if (!res.ok) throw new Error(res.status);
         box.innerHTML = await res.text();   // 저장소에서 생성한 HTML(제목 등은 생성 시 이스케이프됨)
         applyOrder();
+        addLikeButtons();
         box.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
         window.scrollTo(0, 0);
       } catch (e) {
@@ -112,7 +142,9 @@
       } catch (e) { dates = []; }
       if (!dates.length) { box.innerHTML = '<div id="msg">아직 생성된 브리프가 없습니다.</div>'; return; }
       sel.innerHTML = dates.map(d => `<option value="${d}">${label(d)}</option>`).join("");
-      const want = new URLSearchParams(location.search).get("d");
+      const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+      const isReload = nav.type === "reload";
+      const want = isReload ? null : new URLSearchParams(location.search).get("d");
       const i = dates.indexOf(want);
       show(i >= 0 ? i : 0);
     }

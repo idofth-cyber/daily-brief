@@ -120,7 +120,9 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
                 multi = ""
                 if it.get("outlet_count", 1) >= 2:
                     multi = f' · <b style="color:{TEAL};">{it["outlet_count"]}개 언론 보도</b>'
-                a(f'<tr><td style="padding:9px 0;border-bottom:1px solid {LINE};">'
+                a(f'<tr class="it" data-cat="{escape(s["name"])}" data-outlet="{escape(it.get("outlet") or "")}" '
+                  f'data-link="{_safe_url(it["link"])}" data-date="{escape(p["date"])}">'
+                  f'<td style="padding:9px 0;border-bottom:1px solid {LINE};">'
                   f'<div style="font-size:15px;line-height:1.45;"><span style="color:#999999;margin-right:6px;">{n}.</span>'
                   f'<a href="{_safe_url(it["link"])}" target="_blank" style="color:#111111;text-decoration:none;">'
                   f'{escape(it["title"])}</a>{spec}</div>'

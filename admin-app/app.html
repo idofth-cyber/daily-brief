@@ -83,6 +83,7 @@
       <button data-tab="sched">발송 설정</button>
       <button data-tab="run">수동 실행</button>
       <button data-tab="log">실행 기록</button>
+      <button data-tab="fb">피드백</button>
       <button data-tab="pwd">비밀번호</button>
       <button id="logoutBtn" style="margin-left:auto;">로그아웃</button>
     </div>
@@ -154,6 +155,8 @@
         <div class="hint">꺼도 매일 수집은 계속되어 홈페이지에는 브리프가 올라옵니다. 메일만 나가지 않습니다.</div>
         <label for="sendTime">예약 실행 시각 (KST)</label>
         <input id="sendTime" type="time" step="300" style="max-width:160px;" />
+        <label for="fbUrl">'도움됐어요' 저장 주소 (구글 Apps Script 웹 앱 URL · 비우면 버튼 숨김)</label>
+        <input id="fbUrl" placeholder="https://script.google.com/macros/s/…/exec" />
         <label for="reqEmail">구독 신청을 받을 메일 (내 브리프 설정 페이지의 '신청 메일 보내기' 수신처, 공개됨)</label>
         <input id="reqEmail" type="email" placeholder="비우면 '요청 코드 복사'만 보임" style="max-width:320px;" />
         <div class="hint">GitHub Actions는 보통 10~30분 늦게 시작합니다. 07:00 도착을 원하면 06:30 정도로 두세요. 매일 365일 실행됩니다.</div>
@@ -187,6 +190,15 @@
         <table style="margin-top:10px;"><thead><tr><th>시작 (KST)</th><th>방식</th><th>결과</th><th>소요</th><th></th></tr></thead><tbody id="logList"></tbody></table>
       </div>
       <div class="msg" id="logMsg"></div>
+    </section>
+
+    <section id="tab-fb" class="hidden">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0;">'도움됐어요' 리포트</h2><button id="fbRefresh" class="small">새로고침</button></div>
+        <div class="hint">누군가 피드백을 남긴 날에 노출된 기사만 셉니다. '제외어 후보'는 아무도 누르지 않은 기사 제목에 자주 나오고, 눌린 기사에는 한 번도 안 나온 단어예요. 자동 반영은 하지 않으니, 맞다 싶은 것만 키워드 탭의 제목 조건에 <code>NOT 단어</code>로 넣으세요.</div>
+        <div id="fbSummary" style="margin-top:10px;font-size:13px;"></div>
+        <div id="fbBody"></div>
+      </div>
     </section>
 
     <section id="tab-pwd" class="hidden">
@@ -396,6 +408,7 @@
     document.querySelectorAll("#tabs button[data-tab]").forEach(x => x.classList.toggle("on", x === b));
     document.querySelectorAll("section[id^=tab-]").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
     if (b.dataset.tab === "log") loadRuns();
+    if (b.dataset.tab === "fb") loadFb();
   });
 
   // ---------- 키워드
@@ -599,6 +612,7 @@
     $("autoSend").checked = S.cfg.schedule.auto_send !== false;
     $("sendTime").value = S.cfg.schedule.send_time || "06:30";
     $("reqEmail").value = S.cfg.brief.request_email || "";
+    $("fbUrl").value = S.cfg.brief.feedback_url || "";
   }
   $("schedSave").onclick = async () => {
     const t = $("sendTime").value; if (!/^\d{2}:\d{2}$/.test(t)) return say("schedMsg", "시각을 입력하세요.", false);
@@ -610,9 +624,12 @@
       if (next !== wf.text) await putFile(WF_PATH, next, wf.sha, `admin: schedule ${t} KST`);
       S.cfg.schedule = { ...S.cfg.schedule, auto_send: $("autoSend").checked, send_time: t };
       S.cfg.brief.request_email = $("reqEmail").value.trim();
+      const fu = $("fbUrl").value.trim();
+      if (fu && !fu.startsWith("https://script.google.com/")) { say("schedMsg", "저장 주소는 https://script.google.com/ 으로 시작해야 합니다.", false); return; }
+      S.cfg.brief.feedback_url = fu;
       try {
         const site = await getFile("docs/data/site.json");
-        await putFile("docs/data/site.json", JSON.stringify({ request_email: S.cfg.brief.request_email }) + "\n", site.sha, "admin: site info");
+        await putFile("docs/data/site.json", JSON.stringify({ request_email: S.cfg.brief.request_email, feedback_url: S.cfg.brief.feedback_url || "" }) + "\n", site.sha, "admin: site info");
       } catch (e) { /* 다음 수집 때 다시 만들어짐 */ }
       await saveCfg("admin: update schedule", "schedMsg");
       say("schedMsg", `저장했습니다. 매일 ${t} KST 실행 · 자동 발송 ${$("autoSend").checked ? "켜짐" : "꺼짐"}`);
@@ -653,6 +670,28 @@
       }).join("") || `<tr><td style="color:#888;">기록이 없습니다.</td></tr>`;
       say("logMsg", "");
     } catch (e) { say("logMsg", `불러오기 실패: ${e.message}`, false); }
+  }
+
+  // ---------- 피드백 리포트
+  $("fbRefresh").onclick = () => loadFb();
+  async function loadFb() {
+    $("fbSummary").textContent = "불러오는 중…"; $("fbBody").innerHTML = "";
+    try {
+      const f = await getFile("reports/feedback.json");
+      if (!f.text) { $("fbSummary").textContent = "아직 리포트가 없습니다. '도움됐어요'가 모이면 매일 아침 수집 때 함께 만들어집니다."; return; }
+      const r = JSON.parse(f.text);
+      $("fbSummary").innerHTML = `생성 ${esc(r.generated_at.replace("T", " "))} · 최근 ${r.window_days}일 중 피드백 있던 날 <b>${r.active_days}</b>일 · 참여 기기 <b>${r.users}</b>대 · 도움됐어요 <b>${r.total_likes}</b>건`;
+      $("fbBody").innerHTML = r.categories.map(c => {
+        if (!c.shown) return `<div class="card"><b>${esc(c.name)}</b> <span class="hint">· 집계할 기사 없음</span></div>`;
+        const cand = (c.exclude_candidates || []).map(x => `<code>${esc(x.word)}</code> <span class="hint">${x.unliked}</span>`).join(" · ") || '<span class="hint">없음</span>';
+        const weak = (c.weak_outlets || []).map(x => `${esc(x.outlet)}(${x.shown})`).join(", ") || '<span class="hint">없음</span>';
+        const top = (c.top_liked || []).map(x => `<li>${esc(x.title)} <span class="hint">· ${esc(x.outlet)} · 👍${x.likes}</span></li>`).join("");
+        return `<div class="card"><div style="font-weight:700;color:#005b5c;">${esc(c.name)} <span class="hint" style="font-weight:400;">· 노출 ${c.shown}건 중 ${c.liked}건 도움됨 (${c.rate}%)</span></div>
+          <div style="font-size:13px;margin-top:6px;">제외어 후보: ${cand}</div>
+          <div style="font-size:13px;margin-top:4px;">한 번도 안 눌린 언론사(노출 5건↑): ${weak}</div>
+          ${top ? `<div style="font-size:13px;margin-top:4px;">많이 눌린 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${top}</ul>` : ""}</div>`;
+      }).join("");
+    } catch (e) { $("fbSummary").textContent = `불러오기 실패: ${e.message}`; }
   }
 
   // ---------- 비밀번호 변경

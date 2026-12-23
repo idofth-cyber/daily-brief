@@ -103,6 +103,17 @@ jobs:
             echo "ISSUE=$ISSUE" >> "$GITHUB_ENV"
           fi
 
+      - name: Feedback report
+        continue-on-error: true
+        env:
+          FEEDBACK_KEY: ${{ secrets.FEEDBACK_KEY }}
+        run: |
+          python scripts/feedback_report.py
+          git add reports 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -q -m "feedback report"
+          for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && exit 0; sleep 5; done
+
       - name: Send email
         if: steps.plan.outputs.send != 'none'
         env:

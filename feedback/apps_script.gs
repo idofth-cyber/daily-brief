@@ -1,0 +1,43 @@
+/**
+ * 프로본부 모닝 브리프 · '도움됐어요' 기록 저장 (Google Apps Script 웹 앱)
+ *
+ * 설치: 구글 시트 → 확장 프로그램 → Apps Script → 이 코드 전체 붙여넣기 → 저장
+ *       프로젝트 설정 → 스크립트 속성에 READ_KEY 추가 (아무 긴 문자열, GitHub Secret FEEDBACK_KEY와 같게)
+ *       배포 → 새 배포 → 유형: 웹 앱 / 실행: 나 / 액세스: 모든 사용자 → 배포 → 웹 앱 URL 복사
+ */
+const SHEET = "likes";
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET);
+    sh.appendRow(["시각", "종류", "브리프 날짜", "카테고리", "제목", "링크", "언론사", "기기ID"]);
+  }
+  return sh;
+}
+
+// 사이트에서 누를 때마다 한 줄 기록 (like / unlike)
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const type = d.t === "unlike" ? "unlike" : "like";
+    const cut = (v, n) => String(v || "").slice(0, n);
+    sheet_().appendRow([new Date(), type, cut(d.d, 10), cut(d.cat, 40), cut(d.title, 300), cut(d.link, 600), cut(d.outlet, 60), cut(d.uid, 40)]);
+    return ContentService.createTextOutput("ok");
+  } catch (err) {
+    return ContentService.createTextOutput("error");
+  }
+}
+
+// GitHub Actions가 리포트를 만들 때 읽어 감 (READ_KEY가 맞을 때만)
+function doGet(e) {
+  const key = PropertiesService.getScriptProperties().getProperty("READ_KEY");
+  if (!key || !e.parameter || e.parameter.key !== key) {
+    return ContentService.createTextOutput(JSON.stringify({ error: "forbidden" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  const rows = sheet_().getDataRange().getValues().slice(1).map(r => ({
+    ts: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), t: r[1], d: r[2] instanceof Date ? Utilities.formatDate(r[2], "Asia/Seoul", "yyyy-MM-dd") : String(r[2]), cat: r[3], title: r[4], link: r[5], outlet: r[6], uid: r[7]
+  }));
+  return ContentService.createTextOutput(JSON.stringify({ rows })).setMimeType(ContentService.MimeType.JSON);
+}
