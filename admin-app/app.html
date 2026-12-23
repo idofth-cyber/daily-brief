@@ -195,7 +195,7 @@
     <section id="tab-fb" class="hidden">
       <div class="panel">
         <div class="row"><h2 style="margin:0;">'도움됐어요' 리포트</h2><button id="fbRefresh" class="small">새로고침</button></div>
-        <div class="hint">누군가 피드백을 남긴 날에 노출된 기사만 셉니다. '제외어 후보'는 아무도 누르지 않은 기사 제목에 자주 나오고, 눌린 기사에는 한 번도 안 나온 단어예요. 자동 반영은 하지 않으니, 맞다 싶은 것만 키워드 탭의 제목 조건에 <code>NOT 단어</code>로 넣으세요.</div>
+        <div class="hint">누군가 피드백을 남긴 날에 노출된 기사만 셉니다. 빨간 '제외어 후보'는 👎 받은 기사에 나온 단어(강한 신호), 회색은 아무도 안 누른 기사에 자주 나온 단어(약한 신호)이고, 둘 다 👍 받은 기사에는 한 번도 안 나온 단어만 골랐어요. 자동 반영은 하지 않으니, 맞다 싶은 것만 키워드 탭의 제목 조건에 <code>NOT 단어</code>로 넣으세요.</div>
         <div id="fbSummary" style="margin-top:10px;font-size:13px;"></div>
         <div id="fbBody"></div>
       </div>
@@ -680,16 +680,18 @@
       const f = await getFile("reports/feedback.json");
       if (!f.text) { $("fbSummary").textContent = "아직 리포트가 없습니다. '도움됐어요'가 모이면 매일 아침 수집 때 함께 만들어집니다."; return; }
       const r = JSON.parse(f.text);
-      $("fbSummary").innerHTML = `생성 ${esc(r.generated_at.replace("T", " "))} · 최근 ${r.window_days}일 중 피드백 있던 날 <b>${r.active_days}</b>일 · 참여 기기 <b>${r.users}</b>대 · 도움됐어요 <b>${r.total_likes}</b>건`;
+      $("fbSummary").innerHTML = `생성 ${esc(r.generated_at.replace("T", " "))} · 최근 ${r.window_days}일 중 피드백 있던 날 <b>${r.active_days}</b>일 · 참여 기기 <b>${r.users}</b>대 · 👍 <b>${r.total_likes}</b> / 👎 <b>${r.total_dislikes || 0}</b>건`;
       $("fbBody").innerHTML = r.categories.map(c => {
         if (!c.shown) return `<div class="card"><b>${esc(c.name)}</b> <span class="hint">· 집계할 기사 없음</span></div>`;
-        const cand = (c.exclude_candidates || []).map(x => `<code>${esc(x.word)}</code> <span class="hint">${x.unliked}</span>`).join(" · ") || '<span class="hint">없음</span>';
+        const cand = (c.exclude_candidates || []).map(x => `<code style="${x.strength === "강" ? "background:#fdecec;" : ""}">${esc(x.word)}</code> <span class="hint">${x.disliked ? "👎" + x.disliked : "무반응 " + x.unliked}</span>`).join(" · ") || '<span class="hint">없음</span>';
+        const bad = (c.top_disliked || []).map(x => `<li>${esc(x.title)} <span class="hint">· ${esc(x.outlet)} · 👎${x.dislikes}</span></li>`).join("");
         const weak = (c.weak_outlets || []).map(x => `${esc(x.outlet)}(${x.shown})`).join(", ") || '<span class="hint">없음</span>';
         const top = (c.top_liked || []).map(x => `<li>${esc(x.title)} <span class="hint">· ${esc(x.outlet)} · 👍${x.likes}</span></li>`).join("");
-        return `<div class="card"><div style="font-weight:700;color:#005b5c;">${esc(c.name)} <span class="hint" style="font-weight:400;">· 노출 ${c.shown}건 중 ${c.liked}건 도움됨 (${c.rate}%)</span></div>
+        return `<div class="card"><div style="font-weight:700;color:#005b5c;">${esc(c.name)} <span class="hint" style="font-weight:400;">· 노출 ${c.shown}건 · 👍 ${c.liked}건 (${c.rate}%) · 👎 ${c.disliked || 0}건 (${c.bad_rate || 0}%)</span></div>
           <div style="font-size:13px;margin-top:6px;">제외어 후보: ${cand}</div>
           <div style="font-size:13px;margin-top:4px;">한 번도 안 눌린 언론사(노출 5건↑): ${weak}</div>
-          ${top ? `<div style="font-size:13px;margin-top:4px;">많이 눌린 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${top}</ul>` : ""}</div>`;
+          ${top ? `<div style="font-size:13px;margin-top:4px;">👍 많이 받은 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${top}</ul>` : ""}
+          ${bad ? `<div style="font-size:13px;margin-top:4px;color:#b42323;">👎 받은 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${bad}</ul>` : ""}</div>`;
       }).join("");
     } catch (e) { $("fbSummary").textContent = `불러오기 실패: ${e.message}`; }
   }

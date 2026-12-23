@@ -1,7 +1,7 @@
 """'도움됐어요' 기록 → 카테고리별 리포트 (reports/feedback.json, 관리자 '피드백' 탭에서 봄)
 
 해석 원칙
-  - '도움됐어요'가 눌린 기사 = 업무 연관성 높음
+  - '도움됐어요'가 눌린 기사 = 업무 연관성 높음 / '별로예요' = 연관성 낮음(강한 신호)
   - 누군가 피드백을 남긴 날(활성일)에 노출됐는데 아무도 안 누른 기사 = 연관성 낮을 가능성
   - 그런 기사 제목에 자주 나오고, 눌린 기사에는 안 나오는 단어 → 제외어 후보 (자동 반영 X, 관리자가 판단)
 
@@ -52,22 +52,30 @@ def main() -> None:
     if "rows" not in data:
         sys.exit(f"[ERROR] 피드백 읽기 실패: {data}")
 
-    # 기기별 마지막 상태(like/unlike)만 인정
-    state: dict[tuple, str] = {}
+    # 기기별 마지막 상태만 인정: like / dislike / (취소되면) 없음
+    state: dict[tuple, str | None] = {}
     for row in sorted(data["rows"], key=lambda x: x.get("ts", "")):
-        state[(row.get("uid"), row.get("d"), row.get("link"))] = row.get("t")
+        k, t = (row.get("uid"), row.get("d"), row.get("link")), row.get("t")
+        if t in ("like", "dislike"):
+            state[k] = t
+        elif t in ("unlike", "undislike") and state.get(k) == t[2:]:
+            state[k] = None
     likes: Counter = Counter()
+    dislikes: Counter = Counter()
     users = set()
     for (uid, d, link), t in state.items():
         if t == "like":
             likes[(d, link)] += 1
+        elif t == "dislike":
+            dislikes[(d, link)] += 1
+        if t:
             users.add(uid)
-
     today = dt.date.today()
     since = (today - dt.timedelta(days=window)).isoformat()
-    active = sorted({d for (d, _l), n in likes.items() if n and d >= since})
-    by_cat = defaultdict(lambda: {"shown": 0, "liked": 0, "likes": 0, "liked_items": [], "unliked_items": [],
-                                  "w_un": Counter(), "w_li": Counter(), "out_shown": Counter(), "out_liked": Counter()})
+    active = sorted({d for (d, _l), n in (likes + dislikes).items() if n and d >= since})
+    by_cat = defaultdict(lambda: {"shown": 0, "liked": 0, "likes": 0, "disliked": 0, "liked_items": [], "unliked_items": [],
+                                  "disliked_items": [], "w_un": Counter(), "w_li": Counter(), "w_dis": Counter(),
+                                  "out_shown": Counter(), "out_liked": Counter(), "out_dis": Counter()})
     for d in active:
         f = ROOT / "docs" / "data" / f"{d}.json"
         if not f.exists():
@@ -76,18 +84,25 @@ def main() -> None:
             c = by_cat[sec["name"]]
             for it in sec["items"]:
                 n = likes.get((d, it["link"]), 0)
+                bad = dislikes.get((d, it["link"]), 0)
                 ws = words(it["title"])
                 c["shown"] += 1
                 c["out_shown"][it["outlet"]] += 1
-                if n:
+                rec = {"d": d, "title": it["title"], "outlet": it["outlet"], "link": it["link"], "likes": n, "dislikes": bad}
+                if n > bad:
                     c["liked"] += 1
                     c["likes"] += n
                     c["out_liked"][it["outlet"]] += 1
                     c["w_li"].update(ws)
-                    c["liked_items"].append({"d": d, "title": it["title"], "outlet": it["outlet"], "likes": n, "link": it["link"]})
+                    c["liked_items"].append(rec)
+                elif bad:
+                    c["disliked"] += 1
+                    c["out_dis"][it["outlet"]] += 1
+                    c["w_dis"].update(ws)
+                    c["disliked_items"].append(rec)
                 else:
                     c["w_un"].update(ws)
-                    c["unliked_items"].append({"d": d, "title": it["title"], "outlet": it["outlet"], "link": it["link"]})
+                    c["unliked_items"].append(rec)
 
     cats = []
     for kw in cfg["keywords"]:
@@ -97,15 +112,24 @@ def main() -> None:
             cats.append({"name": name, "shown": 0, "liked": 0, "rate": None})
             continue
         own = {w for g in _groups(kw) for w in g}
-        cand = [{"word": w, "unliked": n} for w, n in c["w_un"].most_common()
-                if n >= min_cnt and c["w_li"][w] == 0 and w not in own and not any(w in o or o in w for o in own)][:15]
-        weak_outlets = [{"outlet": o, "shown": n} for o, n in c["out_shown"].most_common()
+
+        def not_own(w: str) -> bool:
+            return w not in own and not any(w in o or o in w for o in own)
+
+        # 👎가 붙은 기사 단어 = 강한 신호(1건부터), 아무도 안 누른 기사 단어 = 약한 신호(min_cnt건 이상)
+        strong = [{"word": w, "disliked": n, "unliked": c["w_un"][w], "strength": "강"} for w, n in c["w_dis"].most_common()
+                  if c["w_li"][w] == 0 and not_own(w)][:10]
+        weak = [{"word": w, "disliked": 0, "unliked": n, "strength": "약"} for w, n in c["w_un"].most_common()
+                if n >= min_cnt and c["w_li"][w] == 0 and c["w_dis"][w] == 0 and not_own(w)][:10]
+        weak_outlets = [{"outlet": o, "shown": n, "disliked": c["out_dis"][o]} for o, n in c["out_shown"].most_common()
                         if n >= 5 and c["out_liked"][o] == 0][:8]
         cats.append({
-            "name": name, "shown": c["shown"], "liked": c["liked"], "likes": c["likes"],
+            "name": name, "shown": c["shown"], "liked": c["liked"], "likes": c["likes"], "disliked": c["disliked"],
             "rate": round(c["liked"] / c["shown"] * 100, 1),
+            "bad_rate": round(c["disliked"] / c["shown"] * 100, 1),
             "top_liked": sorted(c["liked_items"], key=lambda x: -x["likes"])[:5],
-            "exclude_candidates": cand,
+            "top_disliked": sorted(c["disliked_items"], key=lambda x: -x["dislikes"])[:8],
+            "exclude_candidates": strong + weak,
             "weak_outlets": weak_outlets,
             "unliked_sample": c["unliked_items"][-8:],
         })
@@ -113,12 +137,12 @@ def main() -> None:
     report = {
         "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"),
         "window_days": window, "active_days": len(active), "first_day": active[0] if active else None,
-        "users": len(users), "total_likes": sum(likes.values()), "categories": cats,
+        "users": len(users), "total_likes": sum(likes.values()), "total_dislikes": sum(dislikes.values()), "categories": cats,
     }
     out = ROOT / "reports" / "feedback.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[DONE] 활성일 {len(active)}일, 참여 기기 {len(users)}, 도움됐어요 {report['total_likes']}건 → reports/feedback.json")
+    print(f"[DONE] 활성일 {len(active)}일, 참여 기기 {len(users)}, 👍 {report['total_likes']} / 👎 {report['total_dislikes']} → reports/feedback.json")
 
 
 def _groups(kw: dict) -> list[list[str]]:

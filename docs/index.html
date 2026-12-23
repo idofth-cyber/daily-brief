@@ -28,8 +28,10 @@
     #mine { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #005b5c; background: #e0f2f1; border-radius: 6px; padding: 6px 12px; display: none; }
     #mine a { color: #005b5c; }
     #fbGuide { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #5b4a00; background: #fff7e0; border-radius: 6px; padding: 7px 12px; display: none; line-height: 1.5; }
-    .like { margin-left: 20px; margin-top: 5px; border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+    .fb { margin: 5px 0 0 20px; display: flex; gap: 6px; }
+    .like { border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
     .like.on { background: #e0f2f1; border-color: #008485; color: #005b5c; font-weight: 700; }
+    .like.bad.on { background: #fdecec; border-color: #d63031; color: #b42323; }
     #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
     #fx i { position: absolute; top: -20px; color: #a9d3d1; text-shadow: 0 0 2px #fff; font-style: normal; animation: fall linear infinite; opacity: .85; }
     @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(360deg); } }
@@ -85,7 +87,7 @@
   <button class="nav-btn" id="next" aria-label="다음 날 브리프">›<small>다음</small></button>
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
-  <div id="fbGuide">👍 <b>업무에 도움이 된 기사</b>에 '도움됐어요'를 눌러 주세요. 싫은 기사는 누르지 않으셔도 됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
+  <div id="fbGuide"><b>업무에 도움이 된 기사</b>엔 👍 도움됐어요, <b>업무와 관련 없는 기사</b>엔 👎 별로예요를 눌러 주세요. 다시 누르면 취소됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
   <button id="trendBtn" aria-label="지표 추이 보기" title="지표 추이 보기">📈</button>
   <div id="trend" role="dialog" aria-modal="true" aria-label="지표 추이">
     <div class="card">
@@ -139,24 +141,40 @@
 
     // ---- '도움됐어요' (익명 기기 ID, 이 기기에서 누른 기사는 기억)
     let FEEDBACK_URL = "";
-    const LIKE_KEY = "brief_likes_v1", UID_KEY = "brief_uid_v1";
+    const LIKE_KEY = "brief_likes_v1", VOTE_KEY = "brief_votes_v1", UID_KEY = "brief_uid_v1";
     const store = (k, v) => { try { v === undefined ? null : localStorage.setItem(k, JSON.stringify(v)); return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
     let uid = store(UID_KEY); if (!uid) uid = store(UID_KEY, Math.random().toString(36).slice(2, 12));
-    const liked = new Set(store(LIKE_KEY) || []);
+    const votes = store(VOTE_KEY) || {};
+    (store(LIKE_KEY) || []).forEach(k => { if (!votes[k]) votes[k] = "like"; });   // 예전 기록 옮기기
+    function send(t, tr, title) {
+      fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ t, d: tr.dataset.date, cat: tr.dataset.cat, title, link: tr.dataset.link, outlet: tr.dataset.outlet, uid }) }).catch(() => {});
+    }
     function addLikeButtons() {
       if (!FEEDBACK_URL) return;
       document.getElementById("fbGuide").style.display = "block";
       box.querySelectorAll("tr.it").forEach(tr => {
-        const td = tr.firstElementChild; if (!td || td.querySelector(".like")) return;
-        const a = td.querySelector("a[href]"); const key = tr.dataset.date + "|" + tr.dataset.link;
-        const btn = document.createElement("button"); btn.className = "like"; btn.type = "button";
-        const paint = () => { const on = liked.has(key); btn.classList.toggle("on", on); btn.textContent = on ? "👍 도움됐어요 ✓" : "👍 도움됐어요"; btn.setAttribute("aria-pressed", on); };
-        btn.onclick = () => {
-          const on = !liked.has(key); on ? liked.add(key) : liked.delete(key); store(LIKE_KEY, [...liked].slice(-2000)); paint();
-          fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ t: on ? "like" : "unlike", d: tr.dataset.date, cat: tr.dataset.cat, title: a ? a.textContent : "", link: tr.dataset.link, outlet: tr.dataset.outlet, uid }) }).catch(() => {});
+        const td = tr.firstElementChild; if (!td || td.querySelector(".fb")) return;
+        const a = td.querySelector("a[href]"); const key = tr.dataset.date + "|" + tr.dataset.link; const title = a ? a.textContent : "";
+        const wrap = document.createElement("div"); wrap.className = "fb";
+        const up = document.createElement("button"), down = document.createElement("button");
+        up.className = "like"; down.className = "like bad"; up.type = down.type = "button";
+        const paint = () => {
+          const v = votes[key];
+          up.classList.toggle("on", v === "like"); down.classList.toggle("on", v === "dislike");
+          up.textContent = v === "like" ? "👍 도움됐어요 ✓" : "👍 도움됐어요";
+          down.textContent = v === "dislike" ? "👎 별로예요 ✓" : "👎 별로예요";
+          up.setAttribute("aria-pressed", v === "like"); down.setAttribute("aria-pressed", v === "dislike");
         };
-        paint(); td.appendChild(btn);
+        const vote = want => {
+          const cur = votes[key];
+          if (cur === want) { delete votes[key]; send("un" + want, tr, title); }
+          else { if (cur) send("un" + cur, tr, title); votes[key] = want; send(want, tr, title); }
+          const keys = Object.keys(votes); if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach(k => delete votes[k]);
+          store(VOTE_KEY, votes); paint();
+        };
+        up.onclick = () => vote("like"); down.onclick = () => vote("dislike");
+        paint(); wrap.append(up, down); td.appendChild(wrap);
       });
     }
     fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); }).catch(() => {});

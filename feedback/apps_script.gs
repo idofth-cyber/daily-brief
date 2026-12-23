@@ -17,11 +17,11 @@ function sheet_() {
   return sh;
 }
 
-// 사이트에서 누를 때마다 한 줄 기록 (like / unlike)
+// 사이트에서 누를 때마다 한 줄 기록 (like / unlike / dislike / undislike)
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    const type = d.t === "unlike" ? "unlike" : "like";
+    const type = ["like", "unlike", "dislike", "undislike"].indexOf(d.t) >= 0 ? d.t : "like";
     const cut = (v, n) => String(v || "").slice(0, n);
     sheet_().appendRow([new Date(), type, cut(d.d, 10), cut(d.cat, 40), cut(d.title, 300), cut(d.link, 600), cut(d.outlet, 60), cut(d.uid, 40)]);
     return ContentService.createTextOutput("ok");
