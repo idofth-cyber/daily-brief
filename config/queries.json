@@ -225,7 +225,7 @@
     },
     {
       "name": "인프라 에너지",
-      "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지",
+      "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지 OR 에너콘 OR 지멘스 OR 두산에너빌리티 OR SOFC OR 터빈",
       "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사 NOT \"상 수상\" NOT \"표창 수상\"",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -240,7 +240,8 @@
         "에너지데일리",
         "일렉트릭파워"
       ],
-      "specialist_min": 3
+      "specialist_min": 5,
+      "max_items": 15
     },
     {
       "name": "하나금융",
