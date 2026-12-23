@@ -30,6 +30,10 @@
     #fbGuide { max-width: 720px; margin: 10px auto 0; font-size: 12px; color: #5b4a00; background: #fff7e0; border-radius: 6px; padding: 7px 12px; display: none; line-height: 1.5; }
     .like { margin-left: 20px; margin-top: 5px; border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
     .like.on { background: #e0f2f1; border-color: #008485; color: #005b5c; font-weight: 700; }
+    #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+    #fx i { position: absolute; top: -20px; color: #a9d3d1; text-shadow: 0 0 2px #fff; font-style: normal; animation: fall linear infinite; opacity: .85; }
+    @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #fx { display: none; } }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -110,6 +114,24 @@
     }
     fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); }).catch(() => {});
 
+    // ---- 명절 효과: 크리스마스엔 눈, 새해엔 반짝이 (브리프 머리말의 data-theme 기준)
+    function seasonFx() {
+      const old = document.getElementById("fx"); if (old) old.remove();
+      const head = box.querySelector(".brief-head"); const t = head && head.dataset.theme;
+      const set = { christmas: ["❄", "❅", "❆", "•"], newyear: ["✦", "✧", "•"] }[t];
+      if (!set) return;
+      const fx = document.createElement("div"); fx.id = "fx";
+      for (let i = 0; i < 28; i++) {
+        const f = document.createElement("i"); f.textContent = set[i % set.length];
+        f.style.left = Math.random() * 100 + "vw"; f.style.fontSize = (8 + Math.random() * 14) + "px";
+        f.style.animationDuration = (9 + Math.random() * 10) + "s"; f.style.animationDelay = (-Math.random() * 15) + "s";
+        f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+        if (t === "newyear") f.style.color = "#fbbf24";
+        fx.appendChild(f);
+      }
+      document.body.appendChild(fx);
+    }
+
     function label(d) { const w = new Date(d + "T00:00:00+09:00").getDay(); return `${d} (${WD[w]})`; }
 
     async function show(i) {
@@ -128,6 +150,7 @@
         box.innerHTML = await res.text();   // 저장소에서 생성한 HTML(제목 등은 생성 시 이스케이프됨)
         applyOrder();
         addLikeButtons();
+        seasonFx();
         box.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
         window.scrollTo(0, 0);
       } catch (e) {

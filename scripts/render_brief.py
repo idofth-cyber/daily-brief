@@ -22,6 +22,35 @@ GRAY = "#888888"
 LINE = "#e2eceb"
 
 
+# ---------------------------------------------------------------- 명절·기념일 테마
+THEMES = {
+    "christmas": {"bg": "#14532d", "sub": "#fde68a", "garland": "🎄 ❄ 🎁 ❄ ⭐ ❄ 🎁 ❄ 🎄", "icon": "🎅",
+                  "msg": "Merry Christmas · 따뜻하고 즐거운 성탄절 보내세요"},
+    "newyear":   {"bg": "#1e3a8a", "sub": "#fde68a", "garland": "✨ 🎉 ✨ 🎊 ✨ 🎉 ✨", "icon": "🌅",
+                  "msg": "새해 복 많이 받으세요 · 올 한 해도 함께 달려요"},
+    "seollal":   {"bg": "#9f1239", "sub": "#fde68a", "garland": "◆ 🧧 ◆ 🎎 ◆ 🧧 ◆", "icon": "🧧",
+                  "msg": "즐거운 설 명절 보내세요 · 새해 복 많이 받으세요"},
+    "chuseok":   {"bg": "#312e81", "sub": "#fde68a", "garland": "🌾 · 🌕 · 🍂 · 🌕 · 🌾", "icon": "🌕",
+                  "msg": "풍성하고 넉넉한 한가위 보내세요"},
+}
+
+
+def theme_for(date: str) -> str | None:
+    """config/queries.json 의 themes 에서 해당 날짜의 테마 이름을 찾음 (MM-DD 매년 반복 또는 YYYY-MM-DD 특정일)"""
+    try:
+        cfg = json.loads((ROOT / "config" / "queries.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    md = date[5:]
+    for t in cfg.get("themes", []):
+        if t.get("name") not in THEMES:
+            continue
+        for d in t.get("dates", []):
+            if d == date or d == md:
+                return t["name"]
+    return None
+
+
 def _safe_url(u: str) -> str:
     return escape(u) if u.startswith(("https://", "http://")) else "#"
 
@@ -56,9 +85,17 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
       f'border:1px solid #d9eae8;border-radius:8px;">')
 
     # 머리
-    a(f'<tr><td style="background:{TEAL_DARK};padding:22px 26px;border-radius:8px 8px 0 0;color:#ffffff;">')
+    th = THEMES.get(theme_for(p["date"]) or "")
+    bg = th["bg"] if th else TEAL_DARK
+    a(f'<tr><td class="brief-head" data-theme="{theme_for(p["date"]) or ""}" '
+      f'style="background:{bg};padding:22px 26px;border-radius:8px 8px 0 0;color:#ffffff;">')
+    if th:
+        a(f'<div style="font-size:15px;letter-spacing:3px;text-align:center;margin:-6px 0 10px;">{th["garland"]}</div>')
     a(f'<div style="font-size:12px;color:#cfe9e8;">부동산 · 시장 리서치</div>')
-    a(f'<div style="font-size:22px;font-weight:700;margin-top:4px;color:#ffffff;">{escape(p.get("title", "모닝 브리프"))}</div>')
+    icon = f' <span style="font-size:24px;">{th["icon"]}</span>' if th else ""
+    a(f'<div style="font-size:22px;font-weight:700;margin-top:4px;color:#ffffff;">{escape(p.get("title", "모닝 브리프"))}{icon}</div>')
+    if th:
+        a(f'<div style="font-size:13px;color:{th["sub"]};margin-top:6px;font-weight:700;">{th["msg"]}</div>')
     a(f'<div style="font-size:13px;color:#e6f4f3;margin-top:8px;">{escape(p["date"])} ({escape(p.get("weekday", ""))}) · '
       f'수집 기간 {escape(p["window"]["label"])} · 총 {p.get("total", 0)}건</div>')
     if for_email and site_url:
