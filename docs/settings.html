@@ -100,8 +100,8 @@
       order = saved ? saved.filter(n => base.includes(n)).concat(base.filter(n => !saved.includes(n))) : base.slice();
       render();
       try {
-        const cfg = await (await fetch(`https://raw.githubusercontent.com/idofth-cyber/daily-brief/main/config/queries.json?t=${Date.now()}`)).json();
-        requestEmail = (cfg.brief && cfg.brief.request_email) || "";
+        const site = await (await fetch(`data/site.json?t=${Date.now()}`)).json();
+        requestEmail = site.request_email || "";
       } catch (e) {}
       $("mailHint").textContent = requestEmail
         ? `'신청 메일 보내기'를 누르면 ${requestEmail} 앞으로 신청 메일 초안이 열립니다. 메일 앱이 없으면 '요청 코드 복사' 후 관리자에게 메신저로 보내 주세요.`
