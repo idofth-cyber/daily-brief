@@ -47,6 +47,26 @@
     #results .sum { font-size: 13px; color: #555; }
     tr.it.read a[href], #results .r.read a { color: #9aa5a4 !important; }
     tr.it.read td > div:first-child span:first-child::after { content: " 읽음"; font-size: 10px; color: #aab; }
+    #trendBtn { position: fixed; right: 18px; bottom: 22px; z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #008485; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 3px 10px #0003; }
+    #trend { position: fixed; inset: 0; z-index: 20; background: #0007; display: none; align-items: flex-end; justify-content: center; }
+    #trend .card { background: #fff; width: min(760px, 100%); max-height: 92vh; overflow: auto; border-radius: 14px 14px 0 0; padding: 14px 16px 18px; box-sizing: border-box; }
+    @media (min-width: 861px) { #trend { align-items: center; } #trend .card { border-radius: 12px; } }
+    #trend .hd { display: flex; align-items: center; justify-content: space-between; }
+    #trend .hd b { color: #005b5c; font-size: 16px; }
+    #trend .x { border: 0; background: none; font-size: 22px; cursor: pointer; color: #555; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+    .chips button { border: 1px solid #d9eae8; background: #fff; border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; color: #333; }
+    .chips button.on { background: #008485; border-color: #008485; color: #fff; }
+    #tStat { margin: 8px 0 6px; }
+    #tStat .ttl { font-size: 13px; color: #555; margin-bottom: 6px; }
+    #tStat .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    #tStat .c { background: #f1f6f5; border-radius: 8px; padding: 6px 8px; }
+    #tStat .c small { display: block; font-size: 11px; color: #777; }
+    #tStat .c b { font-size: 15px; color: #111; }
+    #tStat .up { color: #d63031 !important; } #tStat .down { color: #1a5fb4 !important; }
+    #tWrap { position: relative; height: 300px; touch-action: none; }
+    #tNote { font-size: 11px; color: #999; margin-top: 6px; }
+    @media (max-width: 860px) { #trendBtn { bottom: 72px; right: 12px; width: 48px; height: 48px; } }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -66,6 +86,17 @@
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
   <div id="fbGuide">👍 <b>업무에 도움이 된 기사</b>에 '도움됐어요'를 눌러 주세요. 싫은 기사는 누르지 않으셔도 됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
+  <button id="trendBtn" aria-label="지표 추이 보기" title="지표 추이 보기">📈</button>
+  <div id="trend" role="dialog" aria-modal="true" aria-label="지표 추이">
+    <div class="card">
+      <div class="hd"><b>지표 추이</b><button class="x" id="tClose" aria-label="닫기">✕</button></div>
+      <div class="chips" id="tInd"></div>
+      <div class="chips" id="tRange"></div>
+      <div id="tStat" aria-live="polite"></div>
+      <div id="tWrap"><canvas id="tChart" role="img" aria-label="지표 추이 그래프"></canvas></div>
+      <div id="tNote">두 손가락으로 벌리거나 오므려 기간을 늘리고 줄이세요. 끌면 옆으로 이동합니다. PC는 마우스 휠과 드래그로 할 수 있어요.</div>
+    </div>
+  </div>
   <div id="results" aria-live="polite"></div>
   <div id="brief"><div id="msg">불러오는 중…</div></div>
 
@@ -213,6 +244,112 @@
     qBox.addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(runSearch, 250); });
     qBox.addEventListener("keydown", e => { if (e.key === "Escape") { qBox.value = ""; runSearch(); } });
     document.getElementById("qClear").onclick = () => { qBox.value = ""; runSearch(); };
+
+    // ---- 지표 추이 그래프 (docs/data/markets.json, 필요할 때만 Chart.js 로드)
+    const T = { hist: null, chart: null, ind: null, days: 30 };
+    const RANGES = [["1주", 7], ["1개월", 30], ["3개월", 91], ["6개월", 182], ["1년", 365], ["전체", 0]];
+    const DAY = 86400000;
+    const loadJs = src => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    const fmtNum = (v, s) => s.kind === "rate" ? v.toFixed(s.decimals) + "%" : v.toLocaleString("ko-KR", { minimumFractionDigits: s.decimals, maximumFractionDigits: s.decimals });
+    async function openTrend() {
+      document.getElementById("trend").style.display = "flex";
+      document.getElementById("tStat").textContent = "불러오는 중…";
+      try {
+        if (!window.Chart) {
+          await loadJs("https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js");
+          await loadJs("https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js");
+          await loadJs("https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js");
+        }
+        if (!T.hist) T.hist = (await (await fetch(`data/markets.json?t=${Date.now()}`)).json()).series;
+      } catch (e) { document.getElementById("tStat").textContent = "그래프를 불러오지 못했습니다."; return; }
+      const names = Object.keys(T.hist);
+      if (!T.ind || !T.hist[T.ind]) T.ind = names[0];
+      document.getElementById("tInd").innerHTML = names.map(n => `<button data-n="${esc(n)}" class="${n === T.ind ? "on" : ""}">${esc(n)}</button>`).join("");
+      document.getElementById("tRange").innerHTML = RANGES.map(([l, d]) => `<button data-d="${d}" class="${d === T.days ? "on" : ""}">${l}</button>`).join("");
+      document.querySelectorAll("#tInd button").forEach(b => b.onclick = () => { T.ind = b.dataset.n; document.querySelectorAll("#tInd button").forEach(x => x.classList.toggle("on", x === b)); drawTrend(); });
+      document.querySelectorAll("#tRange button").forEach(b => b.onclick = () => { T.days = +b.dataset.d; document.querySelectorAll("#tRange button").forEach(x => x.classList.toggle("on", x === b)); setRange(); });
+      drawTrend();
+    }
+    const markPlugin = {
+      id: "marks",
+      afterDatasetsDraw(chart) {
+        const m = T.marks; if (!m) return;
+        const { ctx, chartArea: a, scales: { x, y } } = chart;
+        const items = [[m.max, "최고", "#d63031", -1], [m.min, "최저", "#1a5fb4", 1], [m.last, "최근", "#005b5c", -1]];
+        const seen = new Set();
+        ctx.save(); ctx.font = "bold 11px 'Malgun Gothic', sans-serif";
+        for (const [p, name, col, up] of items) {
+          if (!p || seen.has(p.x)) continue; seen.add(p.x);
+          const px = x.getPixelForValue(p.x), py = y.getPixelForValue(p.y);
+          if (px < a.left - 1 || px > a.right + 1) continue;
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+          const txt = `${name} ${fmtNum(p.y, m.s)}`, w = ctx.measureText(txt).width;
+          let tx = Math.min(Math.max(px - w / 2, a.left + 2), a.right - w - 2);
+          let ty = py + (up < 0 ? -10 : 18); if (ty < a.top + 10) ty = py + 18; if (ty > a.bottom - 2) ty = py - 10;
+          ctx.fillStyle = "#ffffffd9"; ctx.fillRect(tx - 3, ty - 11, w + 6, 15);
+          ctx.fillStyle = col; ctx.fillText(txt, tx, ty);
+        }
+        ctx.restore();
+      }
+    };
+    function drawTrend() {
+      const s = T.hist[T.ind]; const pts = s.points.map(([d, v]) => ({ x: Date.parse(d + "T00:00:00+09:00"), y: v }));
+      if (T.chart) T.chart.destroy();
+      const xmin = pts[0].x, xmax = pts[pts.length - 1].x;
+      T.chart = new Chart(document.getElementById("tChart"), {
+        type: "line",
+        plugins: [markPlugin],
+        data: { datasets: [{ data: pts, borderColor: "#008485", backgroundColor: "#00848522", fill: true, pointRadius: 0, borderWidth: 2, tension: 0.15 }] },
+        options: {
+          maintainAspectRatio: false, animation: false, parsing: false,
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            x: { type: "linear", min: xmin, max: xmax, ticks: { maxTicksLimit: 6, callback: v => { const d = new Date(v + 9 * 3600000); return `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`; } }, grid: { display: false } },
+            y: { ticks: { callback: v => fmtNum(v, s) }, grace: "5%" }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: it => new Date(it[0].parsed.x + 9 * 3600000).toISOString().slice(0, 10), label: it => " " + fmtNum(it.parsed.y, s) + (s.unit && s.kind !== "rate" ? " " + s.unit : "") } },
+            zoom: { limits: { x: { min: xmin, max: xmax, minRange: 5 * DAY } },
+                    pan: { enabled: true, mode: "x", onPanComplete: updStat },
+                    zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: "x", onZoomComplete: updStat } }
+          }
+        }
+      });
+      setRange();
+    }
+    function setRange() {
+      if (!T.chart) return;
+      const d = T.chart.data.datasets[0].data, xmax = d[d.length - 1].x, xmin0 = d[0].x;
+      T.chart.options.scales.x.min = T.days ? Math.max(xmin0, xmax - T.days * DAY) : xmin0;
+      T.chart.options.scales.x.max = xmax;
+      T.chart.update("none"); updStat();
+    }
+    function updStat() {
+      const c = T.chart, s = T.hist[T.ind]; const lo = c.scales.x.min, hi = c.scales.x.max;
+      const v = c.data.datasets[0].data.filter(p => p.x >= lo && p.x <= hi);
+      if (v.length < 2) return;
+      const a = v[0].y, b = v[v.length - 1].y, diff = b - a;
+      const ys = v.map(p => p.y), dir = diff > 0 ? "up" : diff < 0 ? "down" : "";
+      const ch = s.kind === "rate" ? `${diff >= 0 ? "▲" : "▼"}${Math.abs(diff).toFixed(2)}%p` : `${diff >= 0 ? "▲" : "▼"}${fmtNum(Math.abs(diff), s)} (${(diff / a * 100).toFixed(2)}%)`;
+      const day = x => new Date(x + 9 * 3600000).toISOString().slice(0, 10);
+      const iMax = ys.indexOf(Math.max(...ys)), iMin = ys.indexOf(Math.min(...ys));
+      T.marks = { last: v[v.length - 1], max: v[iMax], min: v[iMin], s };
+      const u = s.unit && s.kind !== "rate" ? ` ${esc(s.unit)}` : "";
+      document.getElementById("tStat").innerHTML =
+        `<div class="ttl"><b>${esc(T.ind)}</b>${u ? ` (${esc(s.unit)})` : ""} · ${day(v[0].x)} ~ ${day(v[v.length - 1].x)}</div>
+         <div class="cards">
+           <div class="c"><small>최근 (${day(v[v.length - 1].x).slice(5)})</small><b>${fmtNum(b, s)}</b></div>
+           <div class="c"><small>기간 변동</small><b class="${dir}">${ch}</b></div>
+           <div class="c"><small>최고 (${day(v[iMax].x).slice(5)})</small><b>${fmtNum(ys[iMax], s)}</b></div>
+           <div class="c"><small>최저 (${day(v[iMin].x).slice(5)})</small><b>${fmtNum(ys[iMin], s)}</b></div>
+         </div>`;
+      c.draw();
+      const cv = document.getElementById("tChart"); cv.setAttribute("aria-label", `${T.ind} 추이: ${day(v[0].x)} ${fmtNum(a, s)}에서 ${day(v[v.length - 1].x)} ${fmtNum(b, s)}`);
+    }
+    document.getElementById("trendBtn").onclick = openTrend;
+    document.getElementById("tClose").onclick = () => { document.getElementById("trend").style.display = "none"; };
+    document.getElementById("trend").addEventListener("click", e => { if (e.target.id === "trend") e.target.style.display = "none"; });
 
     function label(d) { const w = new Date(d + "T00:00:00+09:00").getDay(); return `${d} (${WD[w]})`; }
 

@@ -525,13 +525,14 @@ def series_opinet(col: str, start: dt.date, end: dt.date, timeout: int):
                     pass
             rows[day] = vals
         _OPINET_CACHE[key] = rows
-    return sorted((d, v[col]) for d, v in _OPINET_CACHE[key].items() if col in v)
+    return sorted((d, v[col]) for d, v in _OPINET_CACHE[key].items() if col in v and v[col] > 0)
 
 
-def series_kpx_smp(start: dt.date, end: dt.date, timeout: int):
+def series_kpx_smp(start: dt.date, end: dt.date, timeout: int, weeks_back: int = 0):
     """전력거래소 육지 SMP 일별 가중평균 (원/kWh). 한 번 조회에 기준일 포함 7일치."""
     out = {}
-    for anchor in (end, one_year_before(end) + dt.timedelta(days=3)):
+    anchors = [end, one_year_before(end) + dt.timedelta(days=3)] + [end - dt.timedelta(days=7 * k) for k in range(1, weeks_back + 1)]
+    for anchor in anchors:
         url = f"https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc&issue_date={anchor}"
         text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "|", http_get(url, timeout).decode("utf-8", "ignore")))
         heads = re.findall(r"(\d{2})\.(\d{2})\|\((.)\)", text)[:7]
@@ -573,12 +574,40 @@ def fmt_change(cur: float, ref: float, kind: str, dec: int):
     return text, direction
 
 
+SERIES_OUT: dict = {}
+SMP_WEEKS_BACK = 0
+HISTORY_FILE = DATA_DIR / "markets.json"
+
+
+def update_history(labels: list[str]) -> None:
+    """지표별 일별 값을 docs/data/markets.json 에 누적 (기존 값과 합침, 최근 3년 유지)"""
+    hist = {}
+    if HISTORY_FILE.exists():
+        try:
+            hist = json.loads(HISTORY_FILE.read_text(encoding="utf-8")).get("series", {})
+        except Exception:  # noqa: BLE001
+            hist = {}
+    cutoff = (dt.date.today() - dt.timedelta(days=365 * 3)).isoformat()
+    for label, s in SERIES_OUT.items():
+        old = {d: v for d, v in hist.get(label, {}).get("points", [])}
+        for d, v in s["points"]:
+            if v > 0 or s["kind"] == "rate":
+                old[d.isoformat()] = round(v, 4)
+        hist[label] = {k: s[k] for k in ("kind", "unit", "decimals")} | {
+            "points": sorted([d, v] for d, v in old.items() if d >= cutoff and (v > 0 or s["kind"] == "rate"))}
+    ordered = {l: hist[l] for l in labels if l in hist}
+    HISTORY_FILE.write_text(json.dumps({"updated": dt.datetime.now(KST).isoformat(timespec="minutes"),
+                                        "series": ordered}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def collect_markets(cfg: dict, base: dt.date):
     timeout = int(cfg["collector"].get("request_timeout_sec", 20))
     ecos_key = os.environ.get("ECOS_API_KEY", "").strip()
     fred_key = os.environ.get("FRED_API_KEY", "").strip() or None
     start = one_year_before(base) - dt.timedelta(days=20)
     rows, errors = [], []
+    global SERIES_OUT
+    SERIES_OUT = {}
     for m in cfg.get("markets", []):
         series, source, tried = None, None, []
         attempts = []
@@ -589,7 +618,7 @@ def collect_markets(cfg: dict, base: dt.date):
         if m.get("opinet"):
             attempts.append(("오피넷", lambda m=m: series_opinet(m["opinet"], start, base, timeout)))
         if m.get("kpx_smp"):
-            attempts.append(("전력거래소", lambda m=m: series_kpx_smp(start, base, timeout)))
+            attempts.append(("전력거래소", lambda m=m: series_kpx_smp(start, base, timeout, SMP_WEEKS_BACK)))
         if m.get("fred"):
             attempts.append(("FRED", lambda m=m: series_fred(m["fred"], start, base, fred_key, timeout)))
         if m.get("yahoo"):
@@ -606,6 +635,9 @@ def collect_markets(cfg: dict, base: dt.date):
         row = {"label": m["label"], "kind": m["kind"], "value": "-", "value_date": None,
                "change": "-", "change_dir": "flat", "yoy": "-", "yoy_dir": "flat", "source": source,
                "link": m.get("link") or ""}
+        if series:
+            SERIES_OUT[m["label"]] = {"kind": m["kind"], "unit": m.get("unit", "%" if m["kind"] == "rate" else ""),
+                                      "decimals": int(m.get("decimals", 2)), "source": source, "points": series}
         if not series:
             row["note"] = " / ".join(tried) or "데이터 없음"
             errors.append(f"{m['label']}: {row['note']}")
@@ -678,7 +710,15 @@ def main() -> None:
 
     print(f"[INFO] {issue} ({mode}) 수집 {start:%m-%d %H:%M} ~ {end:%m-%d %H:%M} KST")
     sections = collect_news(cfg, start, end, args.date)
+    global SMP_WEEKS_BACK
+    try:
+        have = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))["series"].get("SMP(육지 가중평균)", {}).get("points", [])
+    except Exception:  # noqa: BLE001
+        have = []
+    SMP_WEEKS_BACK = 52 if len(have) < 60 else 0   # 처음 한 번만 1년치 SMP를 주 단위로 채움
     markets, market_errors = collect_markets(cfg, market_base)
+    if mode == "auto":
+        update_history([m["label"] for m in cfg.get("markets", [])])
 
     payload = {
         "title": cfg["brief"]["title"],
