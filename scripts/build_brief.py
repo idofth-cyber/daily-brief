@@ -634,6 +634,29 @@ def collect_markets(cfg: dict, base: dt.date):
     return rows, errors
 
 
+# ---------------------------------------------------------------- 검색 색인
+
+def write_search_index() -> int:
+    """지난 브리프 기사를 월별 파일로 (홈페이지 검색창용, 검색할 때만 최근 달부터 불러옴)
+    docs/data/search/YYYY-MM.json = [[날짜, 카테고리, 제목, 언론사, 링크, 보도언론사수], ...]"""
+    out_dir = DATA_DIR / "search"
+    out_dir.mkdir(exist_ok=True)
+    months: dict[str, list] = {}
+    for f in sorted(DATA_DIR.glob("20??-??-??.json"), reverse=True):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        rows = months.setdefault(d["date"][:7], [])
+        for sec in d.get("sections", []):
+            for it in sec.get("items", []):
+                rows.append([d["date"], sec["name"], it["title"], it.get("outlet", ""), it["link"], it.get("outlet_count", 1)])
+    for m, rows in months.items():
+        (out_dir / f"{m}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out_dir / "months.json").write_text(json.dumps(sorted(months, reverse=True)), encoding="utf-8")
+    return sum(len(r) for r in months.values())
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> None:
@@ -682,6 +705,7 @@ def main() -> None:
     dates = sorted(set(dates) | {issue.isoformat()}, reverse=True)
     dates_path.write_text(json.dumps(dates, indent=1), encoding="utf-8")
 
+    write_search_index()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import render_brief
     render_brief.write_page(issue.isoformat())

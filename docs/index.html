@@ -34,6 +34,19 @@
     #fx i { position: absolute; top: -20px; color: #a9d3d1; text-shadow: 0 0 2px #fff; font-style: normal; animation: fall linear infinite; opacity: .85; }
     @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { #fx { display: none; } }
+    .search-in { max-width: 760px; margin: 0 auto; padding: 0 12px 8px; display: flex; gap: 6px; }
+    .search-in input { flex: 1; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    .search-in button { border: 1px solid #b6dcda; background: #fff; color: #005b5c; border-radius: 6px; padding: 0 10px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    #results { max-width: 720px; margin: 14px auto; background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 14px 20px; display: none; }
+    #results h3 { font-size: 14px; color: #005b5c; margin: 16px 0 4px; cursor: pointer; }
+    #results h3:hover { text-decoration: underline; }
+    #results .r { padding: 7px 0; border-bottom: 1px solid #eef4f3; font-size: 14px; line-height: 1.45; }
+    #results .r a { color: #111; text-decoration: none; }
+    #results .m { font-size: 12px; color: #888; margin-top: 2px; }
+    #results mark { background: #fff1a8; padding: 0 1px; }
+    #results .sum { font-size: 13px; color: #555; }
+    tr.it.read a[href], #results .r.read a { color: #9aa5a4 !important; }
+    tr.it.read td > div:first-child span:first-child::after { content: " 읽음"; font-size: 10px; color: #aab; }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -44,13 +57,16 @@
     <select id="dateSel" aria-label="날짜 선택"></select>
     <a href="settings.html">내 순서·구독</a>
     <a href="admin.html">관리자</a>
-  </div></div>
+  </div>
+  <div class="search-in"><input id="q" type="search" placeholder="지난 기사 검색 (예: BESS, 여수, 현대건설 수주)" aria-label="기사 검색" /><button id="qClear" type="button">닫기</button></div>
+  </div>
 
   <button class="nav-btn" id="prev" aria-label="전일 브리프">‹<small>전일</small></button>
   <button class="nav-btn" id="next" aria-label="다음 날 브리프">›<small>다음</small></button>
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
   <div id="fbGuide">👍 <b>업무에 도움이 된 기사</b>에 '도움됐어요'를 눌러 주세요. 싫은 기사는 누르지 않으셔도 됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
+  <div id="results" aria-live="polite"></div>
   <div id="brief"><div id="msg">불러오는 중…</div></div>
 
   <script>
@@ -132,6 +148,72 @@
       document.body.appendChild(fx);
     }
 
+    // ---- 읽은 기사 흐리게 (이 기기 기준)
+    const READ_KEY = "brief_read_v1";
+    let readSet;
+    try { readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]")); } catch (e) { readSet = new Set(); }
+    function markRead(link) {
+      if (!link || readSet.has(link)) return;
+      readSet.add(link);
+      try { localStorage.setItem(READ_KEY, JSON.stringify([...readSet].slice(-3000))); } catch (e) {}
+    }
+    function paintRead() {
+      box.querySelectorAll("tr.it").forEach(tr => tr.classList.toggle("read", readSet.has(tr.dataset.link)));
+    }
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("a[href^='http']");
+      if (!a) return;
+      const tr = a.closest("tr.it"), r = a.closest(".r");
+      if (tr) { markRead(tr.dataset.link); tr.classList.add("read"); }
+      if (r) { markRead(r.dataset.link); r.classList.add("read"); }
+    });
+
+    // ---- 지난 기사 검색 (월별 색인을 최근 달부터 필요할 때만 불러옴)
+    const qBox = document.getElementById("q"), res = document.getElementById("results");
+    const norm = t => String(t).toLowerCase().replace(/[^0-9a-z가-힣\s]/g, " ").replace(/\s+/g, " ").trim();
+    let months = null, loaded = {}, loadN = 3, qTimer = null;
+    async function ensureMonths(n) {
+      if (!months) months = await (await fetch(`data/search/months.json?t=${Date.now()}`)).json();
+      await Promise.all(months.slice(0, n).filter(m => !loaded[m]).map(async m => {
+        loaded[m] = (await (await fetch(`data/search/${m}.json?t=${Date.now()}`)).json()).map(r => ({ r, n: norm(r[2] + " " + r[3]) }));
+      }));
+    }
+    const hl = (text, words) => {
+      let h = esc(text);
+      for (const w of words) if (w) h = h.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+      return h;
+    };
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    async function runSearch() {
+      const q = qBox.value.trim();
+      const navs = [document.getElementById("prev"), document.getElementById("next")];
+      if (q.length < 2) { res.style.display = "none"; box.style.display = ""; navs.forEach(n => n.style.display = ""); return; }
+      res.style.display = "block"; box.style.display = "none"; navs.forEach(n => n.style.display = "none");
+      res.innerHTML = '<div class="sum">찾는 중…</div>';
+      try { await ensureMonths(loadN); } catch (e) { res.innerHTML = '<div class="sum">검색 색인을 불러오지 못했습니다.</div>'; return; }
+      if (qBox.value.trim() !== q) return;
+      const words = norm(q).split(" ").filter(Boolean);
+      const hits = [];
+      for (const m of months.slice(0, loadN)) for (const x of loaded[m] || []) if (words.every(w => x.n.includes(w))) hits.push(x.r);
+      hits.sort((a, b) => b[0].localeCompare(a[0]) || b[5] - a[5]);
+      const shown = hits.slice(0, 300);
+      let html = `<div class="sum">'${esc(q)}' 검색 결과 <b>${hits.length}</b>건 · 최근 ${Math.min(loadN, months.length)}개월${hits.length > 300 ? " (최근 300건 표시)" : ""}</div>`;
+      let cur = "";
+      for (const r of shown) {
+        if (r[0] !== cur) { cur = r[0]; html += `<h3 data-d="${esc(cur)}">${esc(label(cur))} ›</h3>`; }
+        html += `<div class="r${readSet.has(r[4]) ? " read" : ""}" data-link="${esc(r[4])}"><a href="${esc(r[4])}" target="_blank" rel="noopener">${hl(r[2], words)}</a>
+          <div class="m">${esc(r[3])} · ${esc(r[1])}${r[5] >= 2 ? ` · ${r[5]}개 언론 보도` : ""}</div></div>`;
+      }
+      if (!hits.length) html += '<div class="sum" style="margin-top:8px;">찾는 기사가 없습니다.</div>';
+      if (months.length > loadN) html += `<div style="margin-top:12px;"><button id="more" style="border:1px solid #b6dcda;background:#fff;color:#005b5c;border-radius:6px;padding:6px 12px;cursor:pointer;">더 이전 달까지 찾기</button></div>`;
+      res.innerHTML = html;
+      res.querySelectorAll("h3[data-d]").forEach(h => h.onclick = () => { qBox.value = ""; runSearch(); show(dates.indexOf(h.dataset.d)); });
+      const more = document.getElementById("more"); if (more) more.onclick = () => { loadN += 6; runSearch(); };
+    }
+    qBox.addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(runSearch, 250); });
+    qBox.addEventListener("keydown", e => { if (e.key === "Escape") { qBox.value = ""; runSearch(); } });
+    document.getElementById("qClear").onclick = () => { qBox.value = ""; runSearch(); };
+
     function label(d) { const w = new Date(d + "T00:00:00+09:00").getDay(); return `${d} (${WD[w]})`; }
 
     async function show(i) {
@@ -151,6 +233,7 @@
         applyOrder();
         addLikeButtons();
         seasonFx();
+        paintRead();
         box.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
         window.scrollTo(0, 0);
       } catch (e) {
@@ -176,7 +259,7 @@
     document.getElementById("prev").onclick = () => show(idx + 1);
     document.getElementById("next").onclick = () => show(idx - 1);
     document.addEventListener("keydown", e => {
-      if (e.target.tagName === "SELECT") return;
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
       if (e.key === "ArrowLeft") show(idx + 1);
       if (e.key === "ArrowRight") show(idx - 1);
     });
