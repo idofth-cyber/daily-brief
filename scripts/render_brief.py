@@ -18,6 +18,7 @@ OUT_DIR = ROOT / "docs" / "brief"
 TEAL_DARK = "#005b5c"
 TEAL = "#008485"
 UP = "#d63031"
+SUB_NAME = "청약 현황"
 DOWN = "#1a5fb4"
 GRAY = "#888888"
 LINE = "#e2eceb"
@@ -83,7 +84,8 @@ def apply_order(secs: list[dict], order: list[str] | None) -> list[dict]:
 
 
 def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[str] | None = None) -> str:
-    secs = apply_order(p.get("sections", []), order)
+    pre = [{"name": SUB_NAME, "items": [], "_sub": True}] if p.get("subscription") else []
+    secs = apply_order(pre + p.get("sections", []), order)
     out = []
     a = out.append
     a(f'<table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background:#f1f6f5;font-family:'
@@ -114,7 +116,8 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
     # 목차
     a('<tr><td id="toc" style="padding:16px 26px 0;">')
     for i, s in enumerate(secs):
-        n = len(s["items"])
+        sb = p.get("subscription") or {}
+        n = len(sb.get("new", [])) + len(sb.get("closed", [])) if s.get("_sub") else len(s["items"])
         color = TEAL if n else "#aaaaaa"
         a(f'<a href="#kw{i}" data-name="{escape(s["name"])}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #d9eae8;'
           f'border-radius:12px;font-size:12px;color:#333333;text-decoration:none;">{escape(s["name"])} '
@@ -147,60 +150,67 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
     a('<div style="font-size:11px;color:#999999;margin-top:6px;">기준일에 값이 없으면(휴장 등) 직전 값과 날짜를 표시. '
       '국내: 한국은행 ECOS · 미국: FRED · 유가: 한국석유공사 오피넷 · SMP: 전력거래소. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교. 지표명·수치를 누르면 시세 페이지로 이동.</div>')
 
-    # 청약 현황
-    sub = p.get("subscription")
-    if sub:
-        a(_section_head("청약 현황", f'(청약홈 · {escape(sub.get("base", ""))} 기준)'))
-        if sub.get("error"):
-            a(f'<div style="font-size:13px;color:#999999;padding:6px 0;">{escape(sub["error"])}</div>')
-        else:
-            def nm(x: dict) -> str:
-                t = escape(x.get("name") or "-")
-                u = x.get("url") or ""
-                return (f'<a href="{_safe_url(u)}" style="color:#111111;text-decoration:none;"><b>{t}</b></a>'
-                        if u.startswith("http") else f"<b>{t}</b>")
-            sub_th = f'padding:7px 6px;font-size:12px;color:#555555;font-weight:600;border-bottom:2px solid {TEAL_DARK};'
-            a('<div style="font-size:13px;font-weight:700;color:#333333;margin:6px 0 4px;">신규 분양공고</div>')
-            if sub.get("new"):
-                a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
-                a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
-                  f'<th style="{sub_th}text-align:right;">공급</th><th style="{sub_th}text-align:right;">청약 접수</th></tr>')
-                for x in sub["new"][:10]:
-                    hh = f'{int(float(x["households"])):,}세대' if x.get("households") not in (None, "") else "-"
-                    builder = f'<div style="font-size:11px;color:#999999;">{escape(x.get("builder") or "")}</div>' if x.get("builder") else ""
-                    a(f'<tr><td style="{td}">{nm(x)}{builder}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
-                      f'<td style="{td}{nw}text-align:right;">{hh}</td>'
-                      f'<td style="{td}{nw}text-align:right;color:#555555;">{escape(re.sub(r"\d{4}-", "", x.get("receipt") or ""))}</td></tr>')
-                a('</table></div>')
+    # 청약 현황 (카테고리와 같은 단계: 접기·순서 바꾸기 대상)
+    def sub_block():
+        sub = p.get("subscription")
+        if sub:
+            a(_section_head("청약 현황", f'(청약홈 · {escape(sub.get("base", ""))} 기준)'))
+            if sub.get("error"):
+                a(f'<div style="font-size:13px;color:#999999;padding:6px 0;">{escape(sub["error"])}</div>')
             else:
-                a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">기준일에 새로 나온 APT 분양공고가 없습니다.</div>')
-            a('<div style="font-size:13px;font-weight:700;color:#333333;margin:12px 0 4px;">최근 1주 접수 마감 · 1순위 경쟁률</div>')
-            if sub.get("closed"):
-                a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
-                a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
-                  f'<th style="{sub_th}text-align:right;">평균</th><th style="{sub_th}text-align:right;">최고 (주택형)</th></tr>')
-                for x in sub["closed"][:10]:
-                    avg = f'{x["avg_rate"]:,.2f} : 1' if x.get("avg_rate") is not None else "-"
-                    mx = f'{x["max_rate"]:,.2f} : 1' if x.get("max_rate") else "-"
-                    mt = f'<div style="font-size:11px;color:#999999;">{escape(x.get("max_type") or "")}</div>' if x.get("max_type") else ""
-                    meta = (f'<div style="font-size:11px;color:#999999;">마감 {escape((x.get("end_date") or "")[5:])}'
-                            + (f' · 1순위 {x["requests"]:,}건 / {x["supply"]:,}세대' if x.get("supply") else "") + '</div>')
-                    color = UP if (x.get("avg_rate") or 0) >= 1 else DOWN
-                    a(f'<tr><td style="{td}">{nm(x)}{meta}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
-                      f'<td style="{td}{nw}text-align:right;color:{color};"><b>{avg}</b></td>'
-                      f'<td style="{td}{nw}text-align:right;">{mx}{mt}</td></tr>')
-                a('</table></div>')
-                if any(x.get("cmpet_error") for x in sub["closed"][:10]):
-                    a('<div style="font-size:11px;color:#d63031;margin-top:4px;">경쟁률 조회 실패: 공공데이터포털에서 '
-                      "'청약접수 경쟁률' API 활용 승인이 아직 반영되지 않았거나 신청되지 않았습니다.</div>")
-            else:
-                a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">최근 1주 사이 접수를 마감한 APT 단지가 없습니다.</div>')
-            a('<div style="font-size:11px;color:#999999;margin-top:6px;">출처: 한국부동산원 청약홈(공공데이터포털). APT 일반공급 기준이며, '
-              '평균 경쟁률은 1순위 접수 건수 ÷ 일반공급 세대수(1 미만이면 미달, 파란색). 단지명을 누르면 청약홈 공고로 이동.</div>')
+                def nm(x: dict) -> str:
+                    t = escape(x.get("name") or "-")
+                    u = x.get("url") or ""
+                    return (f'<a href="{_safe_url(u)}" style="color:#111111;text-decoration:none;"><b>{t}</b></a>'
+                            if u.startswith("http") else f"<b>{t}</b>")
+                sub_th = f'padding:7px 6px;font-size:12px;color:#555555;font-weight:600;border-bottom:2px solid {TEAL_DARK};'
+                a('<div style="font-size:13px;font-weight:700;color:#333333;margin:6px 0 4px;">신규 분양공고</div>')
+                if sub.get("new"):
+                    a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
+                    a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
+                      f'<th style="{sub_th}text-align:right;">공급</th><th style="{sub_th}text-align:right;">청약 접수</th></tr>')
+                    for x in sub["new"][:10]:
+                        hh = f'{int(float(x["households"])):,}세대' if x.get("households") not in (None, "") else "-"
+                        builder = f'<div style="font-size:11px;color:#999999;">{escape(x.get("builder") or "")}</div>' if x.get("builder") else ""
+                        a(f'<tr><td style="{td}">{nm(x)}{builder}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
+                          f'<td style="{td}{nw}text-align:right;">{hh}</td>'
+                          f'<td style="{td}{nw}text-align:right;color:#555555;">{escape(re.sub(r"\d{4}-", "", x.get("receipt") or ""))}</td></tr>')
+                    a('</table></div>')
+                else:
+                    a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">기준일에 새로 나온 APT 분양공고가 없습니다.</div>')
+                a('<div style="font-size:13px;font-weight:700;color:#333333;margin:12px 0 4px;">최근 1주 접수 마감 · 1순위 경쟁률</div>')
+                if sub.get("closed"):
+                    a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
+                    a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
+                      f'<th style="{sub_th}text-align:right;">평균</th><th style="{sub_th}text-align:right;">최고 (주택형)</th></tr>')
+                    for x in sub["closed"][:10]:
+                        avg = f'{x["avg_rate"]:,.2f} : 1' if x.get("avg_rate") is not None else "-"
+                        mx = f'{x["max_rate"]:,.2f} : 1' if x.get("max_rate") else "-"
+                        mt = f'<div style="font-size:11px;color:#999999;">{escape(x.get("max_type") or "")}</div>' if x.get("max_type") else ""
+                        meta = (f'<div style="font-size:11px;color:#999999;">마감 {escape((x.get("end_date") or "")[5:])}'
+                                + (f' · 1순위 {x["requests"]:,}건 / {x["supply"]:,}세대' if x.get("supply") else "") + '</div>')
+                        color = UP if (x.get("avg_rate") or 0) >= 1 else DOWN
+                        a(f'<tr><td style="{td}">{nm(x)}{meta}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
+                          f'<td style="{td}{nw}text-align:right;color:{color};"><b>{avg}</b></td>'
+                          f'<td style="{td}{nw}text-align:right;">{mx}{mt}</td></tr>')
+                    a('</table></div>')
+                    if any(x.get("cmpet_error") for x in sub["closed"][:10]):
+                        a('<div style="font-size:11px;color:#d63031;margin-top:4px;">경쟁률 조회 실패: 공공데이터포털에서 '
+                          "'청약접수 경쟁률' API 활용 승인이 아직 반영되지 않았거나 신청되지 않았습니다.</div>")
+                else:
+                    a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">최근 1주 사이 접수를 마감한 APT 단지가 없습니다.</div>')
+                a('<div style="font-size:11px;color:#999999;margin-top:6px;">출처: 한국부동산원 청약홈(공공데이터포털). APT 일반공급 기준이며, '
+                  '평균 경쟁률은 1순위 접수 건수 ÷ 일반공급 세대수(1 미만이면 미달, 파란색). 단지명을 누르면 청약홈 공고로 이동.</div>')
+
 
     # 키워드별 기사
     a('<div id="secs">')
     for i, s in enumerate(secs):
+        if s.get("_sub"):
+            a(f'<div class="sec" data-name="{escape(SUB_NAME)}"><a name="kw{i}" id="kw{i}"></a>')
+            sub_block()
+            a('</div>')
+            continue
         a(f'<div class="sec" data-name="{escape(s["name"])}"><a name="kw{i}" id="kw{i}"></a>')
         a(_section_head(s["name"], f'{len(s["items"])}건'))
         if s.get("error"):

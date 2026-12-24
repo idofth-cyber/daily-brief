@@ -92,7 +92,8 @@
       try {
         const dates = await (await fetch(`data/dates.json?t=${Date.now()}`)).json();
         const latest = dates.sort().reverse()[0];
-        base = (await (await fetch(`data/${latest}.json?t=${Date.now()}`)).json()).sections.map(s => s.name);
+        const day = await (await fetch(`data/${latest}.json?t=${Date.now()}`)).json();
+        base = (day.subscription ? ["청약 현황"] : []).concat(day.sections.map(s => s.name));
       } catch (e) { $("list").innerHTML = "<li>카테고리를 불러오지 못했습니다.</li>"; return; }
       let saved = null;
       const code = new URLSearchParams(location.search).get("o");
