@@ -32,6 +32,15 @@
     .like { border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
     .like.on { background: #e0f2f1; border-color: #008485; color: #005b5c; font-weight: 700; }
     .like.bad.on { background: #fdecec; border-color: #d63031; color: #b42323; }
+    .like .th { display: inline-block; }
+    .like .th.go-up { animation: thUp .5s ease-out; }
+    .like .th.go-down { animation: thDown .5s ease-out; }
+    @keyframes thUp { 0% { transform: none; } 40% { transform: translateY(-7px) rotate(-18deg) scale(1.25); } 100% { transform: none; } }
+    @keyframes thDown { 0% { transform: none; } 40% { transform: translateY(6px) rotate(18deg) scale(1.25); } 100% { transform: none; } }
+    .sec > .sh { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .sh .fold-btn { margin-left: 8px; vertical-align: 2px; border: 1px solid #d9eae8; background: #fff; color: #555; border-radius: 10px; padding: 1px 9px; font-size: 11px; font-weight: 400; cursor: pointer; font-family: inherit; }
+    .sec.fold > :not(a):not(.sh) { display: none; }
+    .sec.fold > .sh { opacity: .75; }
     #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
     #fx i { position: absolute; top: -20px; color: #a9d3d1; text-shadow: 0 0 2px #fff; font-style: normal; animation: fall linear infinite; opacity: .85; }
     @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(360deg); } }
@@ -154,6 +163,31 @@
       fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ t, d: tr.dataset.date, cat: tr.dataset.cat, title, link: tr.dataset.link, outlet: tr.dataset.outlet, uid }) }).catch(() => {});
     }
+    // ---- 카테고리 접기/펼치기 (이 기기에 기억)
+    const FOLD_KEY = "brief_fold_v1";
+    let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLD_KEY) || "{}") || {}; } catch (e) { return {}; } })();
+    function setupFold() {
+      box.querySelectorAll(".sec").forEach(sec => {
+        const head = sec.querySelector(":scope > div"); if (!head || head.classList.contains("sh")) return;
+        head.classList.add("sh");
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "fold-btn";
+        head.appendChild(btn);
+        const name = sec.dataset.name;
+        const paint = () => { const f = !!folded[name]; sec.classList.toggle("fold", f); btn.textContent = f ? "펼치기 ▾" : "숨기기 ▴"; btn.setAttribute("aria-expanded", !f); };
+        head.onclick = () => {
+          if (folded[name]) delete folded[name]; else folded[name] = 1;
+          try { localStorage.setItem(FOLD_KEY, JSON.stringify(folded)); } catch (e) {}
+          paint();
+        };
+        paint();
+      });
+      // 목차에서 접힌 카테고리를 누르면 펼쳐서 보여줌
+      box.querySelectorAll("#toc a[data-name]").forEach(a => a.addEventListener("click", () => {
+        const sec = [...box.querySelectorAll(".sec")].find(x => x.dataset.name === a.dataset.name);
+        if (sec && sec.classList.contains("fold")) sec.querySelector(".sh").click();
+      }));
+    }
+
     function addLikeButtons() {
       if (!FEEDBACK_URL) return;
       document.getElementById("fbGuide").style.display = "block";
@@ -166,8 +200,8 @@
         const paint = () => {
           const v = votes[key];
           up.classList.toggle("on", v === "like"); down.classList.toggle("on", v === "dislike");
-          up.textContent = v === "like" ? "👍 도움됐어요 ✓" : "👍 도움됐어요";
-          down.textContent = v === "dislike" ? "👎 별로예요 ✓" : "👎 별로예요";
+          up.innerHTML = '<span class="th">👍</span> 도움됐어요' + (v === "like" ? " ✓" : "");
+          down.innerHTML = '<span class="th">👎</span> 별로예요' + (v === "dislike" ? " ✓" : "");
           up.setAttribute("aria-pressed", v === "like"); down.setAttribute("aria-pressed", v === "dislike");
         };
         const vote = want => {
@@ -177,7 +211,9 @@
           const keys = Object.keys(votes); if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach(k => delete votes[k]);
           store(VOTE_KEY, votes); paint();
         };
-        up.onclick = () => vote("like"); down.onclick = () => vote("dislike");
+        const bounce = (btn, cls) => { const t = btn.querySelector(".th"); if (t) { t.classList.remove(cls); void t.offsetWidth; t.classList.add(cls); } };
+        up.onclick = () => { vote("like"); bounce(up, "go-up"); };
+        down.onclick = () => { vote("dislike"); bounce(down, "go-down"); };
         paint(); wrap.append(up, down); td.appendChild(wrap);
       });
     }
@@ -390,6 +426,7 @@
         if (!res.ok) throw new Error(res.status);
         box.innerHTML = await res.text();   // 저장소에서 생성한 HTML(제목 등은 생성 시 이스케이프됨)
         applyOrder();
+        setupFold();
         addLikeButtons();
         seasonFx();
         paintRead();

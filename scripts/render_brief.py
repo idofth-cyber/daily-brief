@@ -98,7 +98,7 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
       f'style="background:{bg};padding:22px 26px;border-radius:8px 8px 0 0;color:#ffffff;">')
     if th:
         a(f'<div style="font-size:15px;letter-spacing:3px;text-align:center;margin:-6px 0 10px;">{th["garland"]}</div>')
-    a(f'<div style="font-size:12px;color:#cfe9e8;">부동산 · 시장 리서치</div>')
+    a(f'<div style="font-size:12px;color:#cfe9e8;">시장 리서치</div>')
     icon = f' <span style="font-size:24px;">{th["icon"]}</span>' if th else ""
     a(f'<div style="font-size:22px;font-weight:700;margin-top:4px;color:#ffffff;">{escape(p.get("title", "모닝 브리프"))}{icon}</div>')
     if th:
