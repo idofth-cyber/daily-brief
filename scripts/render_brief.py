@@ -190,6 +190,9 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
                       f'<td style="{td}{nw}text-align:right;color:{color};"><b>{avg}</b></td>'
                       f'<td style="{td}{nw}text-align:right;">{mx}{mt}</td></tr>')
                 a('</table>')
+                if any(x.get("cmpet_error") for x in sub["closed"][:10]):
+                    a('<div style="font-size:11px;color:#d63031;margin-top:4px;">경쟁률 조회 실패: 공공데이터포털에서 '
+                      "'청약접수 경쟁률' API 활용 승인이 아직 반영되지 않았거나 신청되지 않았습니다.</div>")
             else:
                 a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">최근 1주 사이 접수를 마감한 APT 단지가 없습니다.</div>')
             a('<div style="font-size:11px;color:#999999;margin-top:6px;">출처: 한국부동산원 청약홈(공공데이터포털). APT 일반공급 기준이며, '
