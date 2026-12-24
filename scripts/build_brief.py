@@ -719,6 +719,88 @@ def collect_markets(cfg: dict, base: dt.date):
 
 # ---------------------------------------------------------------- 검색 색인
 
+# ---------------------------------------------------------------- 청약 현황 (청약홈 · 공공데이터포털)
+ODCLOUD = "https://api.odcloud.kr/api"
+
+
+def _odcloud(path: str, params: dict, key: str, timeout: int) -> list[dict]:
+    q = {"page": 1, "perPage": 500, "returnType": "JSON", "serviceKey": key, **params}
+    raw = http_get(f"{ODCLOUD}/{path}?" + urllib.parse.urlencode(q), timeout)
+    j = json.loads(raw.decode("utf-8"))
+    if "data" not in j:
+        raise RuntimeError(f"{j.get('code')} {j.get('msg')}")
+    return j["data"]
+
+
+def _num(v) -> float | None:
+    try:
+        return float(str(v).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def collect_subscription(base: dt.date, timeout: int) -> dict:
+    """기준일 신규 APT 분양공고 + 최근 1주 청약 접수 마감 단지의 1순위 경쟁률"""
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    out = {"base": base.isoformat(), "new": [], "closed": [], "error": None}
+    if not key:
+        out["error"] = "공공데이터포털 인증키(DATA_GO_KR_KEY)가 없어 청약 현황을 건너뜀"
+        return out
+    try:
+        rows = _odcloud("ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail",
+                        {"cond[RCRIT_PBLANC_DE::GTE]": (base - dt.timedelta(days=60)).isoformat(),
+                         "cond[RCRIT_PBLANC_DE::LTE]": base.isoformat()}, key, timeout)
+    except Exception as exc:  # noqa: BLE001
+        out["error"] = f"청약홈 분양정보 수집 실패: {exc}"
+        return out
+
+    def info(r: dict) -> dict:
+        return {"name": r.get("HOUSE_NM", ""), "area": r.get("SUBSCRPT_AREA_CODE_NM", ""),
+                "address": r.get("HSSPLY_ADRES", ""), "households": r.get("TOT_SUPLY_HSHLDCO"),
+                "builder": r.get("CNSTRCT_ENTRPS_NM", ""), "developer": r.get("BSNS_MBY_NM", ""),
+                "notice_date": r.get("RCRIT_PBLANC_DE", ""), "receipt": f'{r.get("RCEPT_BGNDE", "")} ~ {r.get("RCEPT_ENDDE", "")}',
+                "end_date": r.get("RCEPT_ENDDE", ""), "url": r.get("PBLANC_URL", ""),
+                "house_no": r.get("HOUSE_MANAGE_NO"), "pblanc_no": r.get("PBLANC_NO")}
+
+    b = base.isoformat()
+    out["new"] = [info(r) for r in rows if r.get("RCRIT_PBLANC_DE") == b]
+    lo = (base - dt.timedelta(days=6)).isoformat()
+    closed = [info(r) for r in rows if lo <= (r.get("RCEPT_ENDDE") or "") <= b]
+    closed.sort(key=lambda x: x["end_date"], reverse=True)
+    for c in closed[:12]:
+        try:
+            cm = _odcloud("ApplyhomeInfoCmpetRtSvc/v1/getAPTLttotPblancCmpet",
+                          {"cond[HOUSE_MANAGE_NO::EQ]": c["house_no"], "cond[PBLANC_NO::EQ]": c["pblanc_no"]}, key, timeout)
+        except Exception as exc:  # noqa: BLE001
+            c["cmpet_error"] = str(exc)
+            out["closed"].append(c)
+            continue
+        supply: dict[str, float] = {}
+        req = 0.0
+        best = (0.0, "")
+        for r in cm:
+            if str(r.get("SUBSCRPT_RANK_CODE", "1")).strip() not in ("1", "1순위"):
+                continue
+            ty = str(r.get("HOUSE_TY") or r.get("MODEL_NO") or "").strip()
+            m_ty = re.match(r"^0*(\d+)(?:\.\d+)?\s*([A-Za-z]*)$", ty)
+            if m_ty:
+                ty = f"{m_ty[1]}{m_ty[2]}"   # 059.9900B → 59B (전용면적 ㎡ + 타입)
+            sup = _num(r.get("SUPLY_HSHLDCO"))
+            if sup:
+                supply[ty] = max(supply.get(ty, 0), sup)
+            req += _num(r.get("REQ_CNT")) or 0
+            rate = _num(r.get("CMPET_RATE"))
+            if rate and rate > best[0]:
+                best = (rate, ty)
+        tot = sum(supply.values())
+        c.update({"supply": int(tot) if tot else None, "requests": int(req),
+                  "avg_rate": round(req / tot, 2) if tot else None,
+                  "max_rate": best[0] or None, "max_type": best[1]})
+        out["closed"].append(c)
+        time.sleep(0.2)
+    return out
+
+
 def write_search_index() -> int:
     """지난 브리프 기사를 월별 파일로 (홈페이지 검색창용, 검색할 때만 최근 달부터 불러옴)
     docs/data/search/YYYY-MM.json = [[날짜, 카테고리, 제목, 언론사, 링크, 보도언론사수], ...]"""
@@ -768,6 +850,7 @@ def main() -> None:
         have = []
     SMP_WEEKS_BACK = 52 if len(have) < 60 else 0   # 처음 한 번만 1년치 SMP를 주 단위로 채움
     markets, market_errors = collect_markets(cfg, market_base)
+    subscription = collect_subscription(market_base, int(cfg["collector"].get("request_timeout_sec", 20)))
     if mode == "auto":
         update_history([m["label"] for m in cfg.get("markets", [])])
 
@@ -781,6 +864,7 @@ def main() -> None:
         "market_date": market_base.isoformat(),
         "markets": markets,
         "market_errors": market_errors,
+        "subscription": subscription,
         "sections": sections,
         "total": sum(len(s["items"]) for s in sections),
         "generated_at": now.isoformat(timespec="minutes"),

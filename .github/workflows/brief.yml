@@ -72,6 +72,7 @@ jobs:
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           IN_DATE: ${{ steps.plan.outputs.date }}
           IN_TO: ${{ steps.plan.outputs.date_to }}
         run: |
