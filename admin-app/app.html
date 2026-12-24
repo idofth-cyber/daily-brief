@@ -424,6 +424,8 @@
         allowed_outlets: card.querySelector(".k-allow").value.split(",").map(x => x.trim()).filter(Boolean),
         specialist_outlets: card.querySelector(".k-spec").value.split(",").map(x => x.trim()).filter(Boolean),
         specialist_min: Math.max(0, +card.querySelector(".k-specmin").value || 0) };
+      const broad = card.querySelector(".k-sbroad").value.trim();
+      if (broad) kw.specialist_search = broad; else delete kw.specialist_search;
       delete kw.queries; delete kw.exclude_words;
       if (max) kw.max_items = +max; else delete kw.max_items;
       return kw;
@@ -464,7 +466,7 @@
           <select class="k-mode" style="flex:0 0 200px;" title="일반 자리에 쓸 언론사 범위">
             <option value="major" ${mode === "major" ? "selected" : ""}>공통 화이트리스트만</option>
             <option value="all" ${mode === "all" ? "selected" : ""}>전체 언론사</option>
-            <option value="custom" ${mode === "custom" ? "selected" : ""}>지정한 언론사만</option>
+            <option value="custom" ${mode === "custom" ? "selected" : ""}>카테고리 화이트리스트 (우선)</option>
           </select>
           <input class="k-allow ${mode === "custom" ? "" : "hidden"}" value="${esc((k.allowed_outlets || []).join(", "))}" placeholder="예: 연합뉴스, 대한경제, thebell.co.kr (이름 또는 도메인, 쉼표 구분)" />
         </div>
@@ -473,6 +475,9 @@
           <input class="k-spec" value="${esc((k.specialist_outlets || []).join(", "))}" placeholder="예: 에너지타임즈, 전기신문, e2news.com" />
           <input class="k-specmin" type="number" min="0" max="20" style="flex:0 0 110px;" value="${k.specialist_min ?? 3}" title="최소 보장 자리 수" />
         </div>
+        <label>전문지 넓은 검색어 (선택 · 전문지 기사만 이 조건으로 한 번 더 수집)</label>
+        <input class="k-sbroad" value="${esc(k.specialist_search || "")}" placeholder="예: 에너지 OR 전력 OR 발전 (비우면 전문지도 위 검색 조건만 사용)" />
+        <div class="hint">'카테고리 화이트리스트'를 고르면 공통 목록 대신 여기 적은 언론사만 씁니다. 넓은 검색어는 전문지 사이트에서만 찾습니다(전문지 이름은 등록된 이름 또는 도메인).</div>
         <div class="hint">전문지 기사로 최소 N자리를 먼저 채우고(부족하면 일반 기사로 채움), 나머지는 위 언론사 범위에서 순위대로 뽑습니다. 전문지 기사엔 '전문지' 표시가 붙습니다.</div>
         <div class="hint k-prev"></div>
       </div>`; }).join("");
@@ -496,7 +501,7 @@
     list.forEach(k => { if (!k.search) k.search = k.name; });
     const cards = [...document.querySelectorAll(".kw-card")];
     if (!cards.every(previewKw)) return say("kwMsg", "조건식 오류가 있는 키워드가 있습니다 (빨간 글씨 확인).", false);
-    if (list.some(k => k.outlet_mode === "custom" && !k.allowed_outlets.length)) return say("kwMsg", "'지정한 언론사만'인데 언론사가 비어 있는 키워드가 있습니다.", false);
+    if (list.some(k => k.outlet_mode === "custom" && !k.allowed_outlets.length)) return say("kwMsg", "'카테고리 화이트리스트'인데 언론사가 비어 있는 키워드가 있습니다.", false);
     S.cfg.keywords = list;
     S.cfg.major_outlets = $("majors").value.split(",").map(x => x.trim()).filter(Boolean);
     S.cfg.collector.default_max_items = Math.max(1, +$("defMax").value || 10);
@@ -513,7 +518,7 @@
   }
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
   const csvCell = v => { const t = String(v ?? ""); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-  const MODE = { major: "공통 화이트리스트만", all: "전체 언론사", custom: "지정한 언론사만" };
+  const MODE = { major: "공통 화이트리스트만", all: "전체 언론사", custom: "카테고리 화이트리스트" };
   $("kwExportCsv").onclick = () => {
     const list = readKwForm(), def = +$("defMax").value || 10;
     const head = ["순서", "카테고리", "최대 건수", "검색 조건", "실제 구글 검색어", "검색어 수", "제목 조건", "언론사 범위", "지정 언론사", "전문지", "전문지 최소 자리"];

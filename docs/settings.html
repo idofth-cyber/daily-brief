@@ -97,6 +97,8 @@
       let saved = null;
       const code = new URLSearchParams(location.search).get("o");
       try { saved = code ? fromB64url(code) : JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) {}
+      const ALIAS = { "민투사업": "민간투자사업" };
+      if (Array.isArray(saved)) saved = saved.map(n => ALIAS[n] || n);
       order = saved ? saved.filter(n => base.includes(n)).concat(base.filter(n => !saved.includes(n))) : base.slice();
       render();
       try {

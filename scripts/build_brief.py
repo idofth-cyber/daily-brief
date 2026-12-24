@@ -95,7 +95,8 @@ def fetch_rss(query: str, scope: str, timeout: int) -> list[dict]:
 
 def build_filters(cfg: dict):
     f = cfg.get("filters", {})
-    ad_res = [re.compile(p, re.I) for p in f.get("ad_title_patterns", [])]
+    # 광고성 + 홍보성(수상·표창·봉사·기부 등) 제목 패턴 — 모든 카테고리 공통
+    ad_res = [re.compile(p, re.I) for p in f.get("ad_title_patterns", []) + f.get("promo_title_patterns", [])]
     bad_domains = [d.lower() for d in f.get("excluded_domains", [])]
     bad_outlets = {o.lower() for o in f.get("excluded_outlets", [])}
 
@@ -246,6 +247,55 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                 articles.append(it)
             time.sleep(0.3)
 
+    # 전문지 넓은 검색: 카테고리에 specialist_search 가 있으면 전문지 사이트별로 넓은 조건으로 한 번 더 검색
+    # (전문지 기사는 넓은 키워드만 맞아도 후보가 됨. 다른 언론사 기사는 여기서 받지 않음)
+    domains = {k: v.lower() for k, v in cfg.get("outlet_domains", {}).items()}
+    for ki, kw in enumerate(keywords):
+        broad = (kw.get("specialist_search") or "").strip()
+        specs = [x.strip() for x in kw.get("specialist_outlets", []) if x.strip()]
+        if not broad or not specs:
+            continue
+        try:
+            bq = boolexpr.to_google_queries(broad)
+        except boolexpr.ExprError as exc:
+            errors.setdefault(ki, []).append(f"전문지 넓은 검색어 오류: {exc}")
+            continue
+        or_q = bq[0] if len(bq) == 1 else "(" + " OR ".join(bq) + ")"
+        tf = title_filters.get(ki)
+        for sp in specs:
+            dom = sp.lower() if "." in sp else domains.get(sp)
+            if not dom:
+                continue
+            try:
+                fetched = fetch_rss(f"{or_q} site:{dom}", scope, timeout)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[WARN] {kw['name']} / 전문지 {sp}: {exc}", file=sys.stderr)
+                continue
+            n = max(len(fetched), 1)
+            for it in fetched:
+                d = it["domain"]
+                if not (d == dom or d.endswith("." + dom)):
+                    continue
+                if not it["title"] or it["published"] is None or not (start <= it["published"] < end):
+                    continue
+                if blocked(it, kw.get("exclude_words", [])):
+                    continue
+                if tf is not None and not boolexpr.evaluate(tf, it["title"]):
+                    continue
+                key = it["link"] or (it["outlet"] + it["title"])
+                score = 0.5 + it["rank"] / n / 2   # 본 검색보다 한 단계 낮은 관련도
+                if key in seen_links:
+                    a = articles[seen_links[key]]
+                    a["kw_rank"][ki] = min(a["kw_rank"].get(ki, 9), score)
+                    continue
+                it["kw_rank"] = {ki: score}
+                it["norm"] = norm_title(it["title"])
+                it["grams"] = bigrams(it["norm"])
+                it["major"] = is_major(it)
+                seen_links[key] = len(articles)
+                articles.append(it)
+            time.sleep(0.3)
+
     # 같은 소식 묶기: 글자 2-gram에 희소도(IDF) 가중치를 주고, 겹치는 비중이 크면 같은 소식으로 봄
     n_art = max(len(articles), 1)
     df: dict[str, int] = {}
@@ -371,7 +421,8 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                                    clusters[ci]["kw_rank"][ki]))
         # 전문지 쿼터: 카테고리별 전문지 그룹에서 최소 N자리 먼저 배정 → 나머지는 공통 목록(+전문지)에서 순위대로
         spec_list = [x for x in kw.get("specialist_outlets", []) if x.strip()]
-        is_spec = outlet_allowed_fn({"outlet_mode": "custom", "allowed_outlets": spec_list}, majors) \
+        spec_match = spec_list + [domains[x] for x in spec_list if x in domains]
+        is_spec = outlet_allowed_fn({"outlet_mode": "custom", "allowed_outlets": spec_match}, majors) \
             if spec_list else (lambda i: False)
         spec_min = min(int(kw.get("specialist_min", 3)) if spec_list else 0, limit)
 

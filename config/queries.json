@@ -58,7 +58,22 @@
       "브런치스토리",
       "로톡"
     ],
-    "min_title_length": 12
+    "min_title_length": 12,
+    "promo_title_patterns": [
+      "(상|대상)['’\"”]?\\s*수상",
+      "수상\\s*(영예|쾌거)",
+      "우수상",
+      "최우수",
+      "표창",
+      "시상식",
+      "우수\\s*(기관|기업)\\s*(선정|인증)",
+      "봉사",
+      "기부(?!채납)",
+      "성금",
+      "나눔",
+      "김장",
+      "연탄"
+    ]
   },
   "major_outlets": [
     "연합뉴스",
@@ -127,7 +142,7 @@
     },
     {
       "name": "시공사",
-      "search": "현대건설 OR GS건설 OR 호반건설 OR 포스코이앤씨 OR 포스코건설 OR 삼성물산 OR DL이앤씨",
+      "search": "시공사 OR 현대건설 OR GS건설 OR 호반건설 OR 포스코이앤씨 OR 포스코건설 OR 삼성물산 OR DL이앤씨",
       "title_filter": "NOT 원전",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -136,7 +151,7 @@
     },
     {
       "name": "자산운용사",
-      "search": "이지스자산운용 OR 코람코자산운용",
+      "search": "(자산운용사 부동산) OR 이지스자산운용 OR 코람코자산운용",
       "title_filter": "",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -154,7 +169,7 @@
     },
     {
       "name": "리츠",
-      "search": "리츠 OR 상장리츠 OR (\"리츠 자산\")",
+      "search": "리츠 (부동산 OR 상장리츠 OR 자산)",
       "title_filter": "NOT 리츠칼튼 NOT 리츠크래커 NOT 과자",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -163,7 +178,7 @@
     },
     {
       "name": "정비사업",
-      "search": "정비사업 OR 재건축 OR 재개발 OR 조합",
+      "search": "정비사업 (재건축 OR 재개발 OR 조합)",
       "title_filter": "NOT 농촌 NOT 자동차",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -216,8 +231,17 @@
       "specialist_min": 3
     },
     {
-      "name": "민투사업",
-      "search": "민간투자사업 OR 민자사업 OR 민투심 OR 민간투자사업기본계획 OR 실시협약 OR 제3자제안공고 OR 국가철도망 OR 도시철도망 OR BTO OR BTL OR 인프라펀드",
+      "name": "공모사업",
+      "search": "(공모사업 (부동산 OR 개발 OR 부지)) OR \"민간사업자 공모\" OR \"민간참여 공모\" OR \"공모형 PF\"",
+      "title_filter": "(공모 OR 민간사업자 OR 사업자 선정 OR 우선협상) NOT 공모주 NOT IPO NOT 청약증거금 NOT 수요예측 NOT 공모가 NOT 채용 NOT 본부장 NOT 원장 NOT 사장",
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3
+    },
+    {
+      "name": "도시개발사업",
+      "search": "도시개발사업",
       "title_filter": "",
       "outlet_mode": "major",
       "allowed_outlets": [],
@@ -226,23 +250,47 @@
     },
     {
       "name": "인프라 에너지",
-      "search": "육상풍력 OR 해상풍력 OR 한국수력원자력 OR 한국남동발전 OR 한국중부발전 OR 한국서부발전 OR 한국남부발전 OR 한국동서발전 OR 재생에너지 OR 복합화력 OR 태양광 OR 폐기물 OR 에너지 OR 에너콘 OR 지멘스 OR 두산에너빌리티 OR SOFC OR 터빈",
-      "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사 NOT \"상 수상\" NOT \"표창 수상\" NOT \"상' 수상\"",
+      "search": "해상풍력 OR 풍력 OR 태양광 OR 재생에너지 OR 복합화력 OR 집단에너지 OR 계통 OR 한전 OR LNG OR 터빈 OR 한국수력원자력 OR 발전공기업 OR 발전사 OR 남동발전 OR 중부발전 OR 남부발전 OR 서부발전 OR 동서발전 OR 두산에너빌리티 OR SOFC",
+      "title_filter": "NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사 NOT \"상 수상\" NOT \"표창 수상\" NOT \"상' 수상\" NOT 우수상 NOT 표창 NOT 시상 NOT 브랜드평판 NOT 초청 NOT 캠페인",
+      "outlet_mode": "custom",
+      "allowed_outlets": [
+        "딜북뉴스",
+        "딜사이트",
+        "조선일보",
+        "동아일보",
+        "SBS",
+        "MBC",
+        "JTBC",
+        "한겨레",
+        "한국경제",
+        "매일경제"
+      ],
+      "specialist_outlets": [
+        "이투뉴스",
+        "에너지신문",
+        "전기신문",
+        "가스신문",
+        "에너지경제",
+        "투데이에너지",
+        "에너지데일리",
+        "일렉트릭파워",
+        "에너지타임즈"
+      ],
+      "specialist_min": 5,
+      "max_items": 15,
+      "specialist_search": "에너지 OR 전력 OR 발전 OR 전기 OR 풍력 OR 태양광 OR 재생에너지 OR 수소 OR 가스 OR LNG OR 계통 OR 송전 OR 배전 OR ESS OR 집단에너지 OR 열병합 OR 원전 OR 원자력 OR 연료전지"
+    },
+    {
+      "name": "민간투자사업",
+      "search": "민간투자사업 OR 민자사업 OR 민투심 OR 민간투자사업기본계획 OR 실시협약 OR 제3자제안공고 OR 국가철도망 OR 도시철도망 OR BTO OR BTL OR 인프라펀드",
+      "title_filter": "",
       "outlet_mode": "major",
       "allowed_outlets": [],
       "specialist_outlets": [
-        "에너지타임즈",
-        "전기신문",
-        "이투뉴스",
-        "가스신문",
-        "에너지신문",
-        "투데이에너지",
-        "에너지경제",
-        "에너지데일리",
-        "일렉트릭파워"
+        "대한경제",
+        "머니투데이"
       ],
-      "specialist_min": 5,
-      "max_items": 15
+      "specialist_min": 3
     },
     {
       "name": "하나금융",
@@ -432,5 +480,21 @@
         "2030-09-13"
       ]
     }
-  ]
+  ],
+  "category_aliases": {
+    "민투사업": "민간투자사업"
+  },
+  "outlet_domains": {
+    "이투뉴스": "e2news.com",
+    "에너지신문": "energy-news.co.kr",
+    "전기신문": "electimes.com",
+    "가스신문": "gasnews.com",
+    "에너지경제": "ekn.kr",
+    "투데이에너지": "todayenergy.kr",
+    "에너지데일리": "energydaily.co.kr",
+    "일렉트릭파워": "epj.co.kr",
+    "에너지타임즈": "energytimes.kr",
+    "딜사이트": "dealsite.co.kr",
+    "딜북뉴스": "dealbook.co.kr"
+  }
 }

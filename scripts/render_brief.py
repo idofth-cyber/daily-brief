@@ -70,9 +70,15 @@ def apply_order(secs: list[dict], order: list[str] | None) -> list[dict]:
     """개인 순서: 지정한 이름 먼저, 나머지는 원래 순서대로"""
     if not order:
         return secs
-    by = {s["name"]: s for s in secs}
+    try:
+        alias = json.loads((ROOT / "config" / "queries.json").read_text(encoding="utf-8")).get("category_aliases", {})
+    except Exception:  # noqa: BLE001
+        alias = {}
+    # 이름이 바뀐 카테고리: 옛 이름으로 저장된 개인 순서도 새 이름으로 인식
+    order = [alias.get(n, n) for n in order]
+    by = {alias.get(s["name"], s["name"]): s for s in secs}
     first = [by[n] for n in order if n in by]
-    return first + [s for s in secs if s["name"] not in order]
+    return first + [s for s in secs if alias.get(s["name"], s["name"]) not in order]
 
 
 def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[str] | None = None) -> str:

@@ -124,10 +124,14 @@
       if (code) { myOrder = decodeOrder(code); if (myOrder) try { localStorage.setItem(ORDER_KEY, JSON.stringify(myOrder)); } catch (e) {} }
       if (!myOrder) try { myOrder = JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) { myOrder = null; }
     })();
+    // 이름이 바뀐 카테고리 (옛 이름 → 새 이름): 예전에 저장한 순서도 그대로 적용
+    const ALIAS = { "민투사업": "민간투자사업" };
+    const al = n => ALIAS[n] || n;
+    if (myOrder) myOrder = myOrder.map(al);
     function applyOrder() {
       document.getElementById("mine").style.display = myOrder && myOrder.length ? "block" : "none";
       if (!myOrder || !myOrder.length) return;
-      const rank = n => { const i = myOrder.indexOf(n); return i < 0 ? 1000 : i; };
+      const rank = n => { const i = myOrder.indexOf(al(n)); return i < 0 ? 1000 : i; };
       for (const [boxSel, itemSel] of [["#secs", ".sec"], ["#toc", "a[data-name]"]]) {
         const box = document.querySelector(boxSel); if (!box) continue;
         const items = [...box.querySelectorAll(":scope > " + itemSel)];
