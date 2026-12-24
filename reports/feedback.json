@@ -1,0 +1,101 @@
+{
+ "generated_at": "2026-12-24T12:16+09:00",
+ "window_days": 60,
+ "active_days": 1,
+ "first_day": "Thu Dec 24 2026 00:00:00 GMT+0900 (Korean Standard Time)",
+ "users": 2,
+ "total_likes": 5,
+ "total_dislikes": 3,
+ "categories": [
+  {
+   "name": "부동산PF",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "시행사",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "시공사",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "자산운용사",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "신탁사",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "리츠",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "정비사업",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "HUG",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "HF",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "부동산 정책",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "재건축",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "재개발",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "민투사업",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "인프라 에너지",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  },
+  {
+   "name": "하나금융",
+   "shown": 0,
+   "liked": 0,
+   "rate": null
+  }
+ ]
+}
