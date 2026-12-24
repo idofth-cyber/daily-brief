@@ -86,9 +86,9 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
     secs = apply_order(p.get("sections", []), order)
     out = []
     a = out.append
-    a(f'<table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f6f5;font-family:'
+    a(f'<table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;background:#f1f6f5;font-family:'
       f"'Malgun Gothic','Apple SD Gothic Neo',sans-serif;\"><tr><td align=\"center\" style=\"padding:20px 10px;\">")
-    a('<table width="100%" cellpadding="0" cellspacing="0" style="max-width:720px;background:#ffffff;'
+    a('<table width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;max-width:720px;background:#ffffff;'
       f'border:1px solid #d9eae8;border-radius:8px;">')
 
     # 머리
@@ -126,7 +126,7 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
     # 주요 금융지표
     a(_section_head("주요 금융지표 현황", f'({p.get("market_date", "")} 기준)'))
     th = (f'padding:8px 6px;font-size:12px;color:#555555;font-weight:600;border-bottom:2px solid {TEAL_DARK};')
-    a('<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">')
+    a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
     a(f'<tr><th style="{th}text-align:left;">주요 지표</th><th style="{th}text-align:right;">수치·종가</th>'
       f'<th style="{th}text-align:right;">전일 대비</th><th style="{th}text-align:right;">1년 전 동일 날짜 대비</th></tr>')
     td = f'padding:8px 6px;font-size:13px;border-bottom:1px solid {LINE};'
@@ -143,7 +143,7 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
           f'<td style="{td}{nw}text-align:right;color:#111111;">{_link(m, "<b>" + escape(m["value"]) + "</b>", "#111111")}{date_note}</td>'
           f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["change_dir"])};">{escape(m["change"])}</td>'
           f'<td style="{td}{nw}text-align:right;color:{_dir_color(m["yoy_dir"])};">{escape(m["yoy"])}</td></tr>')
-    a('</table>')
+    a('</table></div>')
     a('<div style="font-size:11px;color:#999999;margin-top:6px;">기준일에 값이 없으면(휴장 등) 직전 값과 날짜를 표시. '
       '국내: 한국은행 ECOS · 미국: FRED · 유가: 한국석유공사 오피넷 · SMP: 전력거래소. 1년 전 대비는 1년 전 같은 날(없으면 직전 거래일) 값과 비교. 지표명·수치를 누르면 시세 페이지로 이동.</div>')
 
@@ -162,7 +162,7 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
             sub_th = f'padding:7px 6px;font-size:12px;color:#555555;font-weight:600;border-bottom:2px solid {TEAL_DARK};'
             a('<div style="font-size:13px;font-weight:700;color:#333333;margin:6px 0 4px;">신규 분양공고</div>')
             if sub.get("new"):
-                a('<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">')
+                a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
                 a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
                   f'<th style="{sub_th}text-align:right;">공급</th><th style="{sub_th}text-align:right;">청약 접수</th></tr>')
                 for x in sub["new"][:10]:
@@ -171,12 +171,12 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
                     a(f'<tr><td style="{td}">{nm(x)}{builder}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
                       f'<td style="{td}{nw}text-align:right;">{hh}</td>'
                       f'<td style="{td}{nw}text-align:right;color:#555555;">{escape(re.sub(r"\d{4}-", "", x.get("receipt") or ""))}</td></tr>')
-                a('</table>')
+                a('</table></div>')
             else:
                 a('<div style="font-size:13px;color:#999999;padding:4px 0 8px;">기준일에 새로 나온 APT 분양공고가 없습니다.</div>')
             a('<div style="font-size:13px;font-weight:700;color:#333333;margin:12px 0 4px;">최근 1주 접수 마감 · 1순위 경쟁률</div>')
             if sub.get("closed"):
-                a('<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">')
+                a('<div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;min-width:460px;">')
                 a(f'<tr><th style="{sub_th}text-align:left;">단지</th><th style="{sub_th}text-align:left;">지역</th>'
                   f'<th style="{sub_th}text-align:right;">평균</th><th style="{sub_th}text-align:right;">최고 (주택형)</th></tr>')
                 for x in sub["closed"][:10]:
@@ -189,7 +189,7 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
                     a(f'<tr><td style="{td}">{nm(x)}{meta}</td><td style="{td}color:#555555;">{escape(x.get("area") or "")}</td>'
                       f'<td style="{td}{nw}text-align:right;color:{color};"><b>{avg}</b></td>'
                       f'<td style="{td}{nw}text-align:right;">{mx}{mt}</td></tr>')
-                a('</table>')
+                a('</table></div>')
                 if any(x.get("cmpet_error") for x in sub["closed"][:10]):
                     a('<div style="font-size:11px;color:#d63031;margin-top:4px;">경쟁률 조회 실패: 공공데이터포털에서 '
                       "'청약접수 경쟁률' API 활용 승인이 아직 반영되지 않았거나 신청되지 않았습니다.</div>")
