@@ -860,7 +860,7 @@ def main() -> None:
         "weekday": WEEKDAYS[issue.weekday()],
         "mode": mode,
         "window": {"start": start.isoformat(timespec="minutes"), "end": end.isoformat(timespec="minutes"),
-                   "label": f"{fmt_kst(start)} ~ {fmt_kst(end)} (KST)"},
+                   "label": f"{fmt_kst(start)} ~ {fmt_kst(min(end, now))} (KST)"},
         "market_date": market_base.isoformat(),
         "markets": markets,
         "market_errors": market_errors,
