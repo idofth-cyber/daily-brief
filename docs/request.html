@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#005b5c" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="모닝 브리프" />
+  <title>개선 요청 · 프로본부 모닝 브리프</title>
+  <style>
+    body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px 14px 60px; background: #f1f6f5; color: #111827; }
+    header { background: #005b5c; color: #fff; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 17px; } header a { color: #fff; font-size: 12px; }
+    .panel { background: #fff; border: 1px solid #d9eae8; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    h2 { font-size: 15px; color: #005b5c; margin: 0 0 6px; }
+    .hint { font-size: 12px; color: #6b7280; line-height: 1.6; }
+    ol { list-style: none; padding: 0; margin: 10px 0; }
+    li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid #e2eceb; border-radius: 6px; margin-bottom: 6px; background: #f9fcfc; font-size: 14px; }
+    li .n { width: 22px; color: #008485; font-weight: 700; }
+    li .nm { flex: 1; }
+    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #008485; background: #fff; color: #005b5c; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    li button { padding: 4px 9px; font-size: 13px; }
+    button.primary { background: #008485; color: #fff; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    label { display: block; font-weight: 700; font-size: 12px; margin: 10px 0 4px; color: #005b5c; }
+    input, select { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    textarea { width: 100%; box-sizing: border-box; font-size: 12px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: monospace; min-height: 60px; }
+    .msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; color: #008485; } .err { color: #d63031; }
+  </style>
+</head>
+<body>
+  <header><h1>💡 개선 요청</h1><a href="settings.html">← 설정으로</a></header>
+  <div class="panel">
+    <h2>이런 게 있으면 좋겠어요</h2>
+    <div class="hint">추가·삭제했으면 하는 키워드, 자주 보는 언론사, 빠졌으면 하는 기사 유형, 화면·메일 기능 등 무엇이든 적어 주세요. 관리자가 모아서 검토합니다. <b>따로 답장은 드리지 않아요.</b></div>
+    <label for="txt">요청 내용</label>
+    <textarea id="txt" maxlength="2000" style="font-family:inherit;font-size:14px;min-height:150px;" placeholder="예) 인프라 에너지에 '수소' 관련 기사도 넣어 주세요"></textarea>
+    <div class="hint" style="text-align:right;"><span id="cnt">0</span> / 2000</div>
+    <label for="nm">이름 또는 부서 (선택)</label><input id="nm" maxlength="60" placeholder="비워 두면 익명으로 접수돼요" />
+    <div class="row"><button class="primary" id="send">요청 보내기</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <script>
+    (() => {
+      const txt = document.getElementById("txt"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+      txt.oninput = () => { document.getElementById("cnt").textContent = txt.value.length; };
+      let url = "";
+      fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { url = j.feedback_url || ""; }).catch(() => {});
+      const uid = (() => { try { let u = localStorage.getItem("brief_uid_v1"); if (!u) { u = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("brief_uid_v1", u); } return u; } catch (e) { return ""; } })();
+      btn.onclick = async () => {
+        const text = txt.value.trim();
+        msg.className = "msg";
+        if (text.length < 5) { msg.className = "msg err"; msg.textContent = "요청 내용을 조금 더 적어 주세요."; return; }
+        if (!url.startsWith("https://script.google.com/")) { msg.className = "msg err"; msg.textContent = "지금은 요청을 받을 수 없습니다. 관리자에게 직접 알려 주세요."; return; }
+        btn.disabled = true; msg.textContent = "보내는 중…";
+        try {
+          await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ t: "request", text, name: document.getElementById("nm").value.trim(), uid }) });
+          msg.textContent = "접수됐어요. 의견 감사합니다! 🙏";
+          txt.value = ""; txt.oninput();
+        } catch (e) {
+          msg.className = "msg err"; msg.textContent = "보내지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        }
+        btn.disabled = false;
+      };
+    })();
+  </script>
+</body>
+</html>

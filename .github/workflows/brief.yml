@@ -108,6 +108,7 @@ jobs:
         continue-on-error: true
         env:
           FEEDBACK_KEY: ${{ secrets.FEEDBACK_KEY }}
+          RECIPIENTS_KEY: ${{ secrets.RECIPIENTS_KEY }}
         run: |
           python scripts/feedback_report.py
           git add reports 2>/dev/null || true
@@ -124,3 +125,17 @@ jobs:
           SEND: ${{ steps.plan.outputs.send }}
         run: |
           if [ "$SEND" = "test" ]; then python scripts/send_mail.py --date "$ISSUE" --test; else python scripts/send_mail.py --date "$ISSUE"; fi
+
+      - name: Admin notices (수신자 20명 초과, 월간 피드백 요약)
+        continue-on-error: true
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          RECIPIENTS_KEY: ${{ secrets.RECIPIENTS_KEY }}
+          FEEDBACK_KEY: ${{ secrets.FEEDBACK_KEY }}
+        run: |
+          python scripts/admin_mail.py
+          git add reports 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -q -m "admin notices"
+          for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && exit 0; sleep 5; done

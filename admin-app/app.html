@@ -84,6 +84,7 @@
       <button data-tab="run">수동 실행</button>
       <button data-tab="log">실행 기록</button>
       <button data-tab="fb">피드백</button>
+      <button data-tab="req">개선 요청</button>
       <button data-tab="pwd">비밀번호</button>
       <button id="logoutBtn" style="margin-left:auto;">로그아웃</button>
     </div>
@@ -131,6 +132,7 @@
       <div class="panel">
         <h2>수신자</h2>
         <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다. 기본 순서인 사람은 한 통(숨은참조)으로, 맞춤 순서인 사람은 각자 한 통씩 발송됩니다.</div>
+        <div id="rcptWarn" style="display:none;margin-top:8px;background:#fdecec;color:#b42323;border-radius:6px;padding:8px 10px;font-size:13px;"></div>
         <label for="reqPaste">구독 요청 코드 붙여넣기 (BRIEF-REQ:… · 여러 개면 줄바꿈)</label>
         <textarea id="reqPaste" style="min-height:50px;font-family:monospace;font-size:12px;"></textarea>
         <div class="row" style="margin-top:6px;"><button id="reqApply" class="small" style="flex:0 0 auto;">코드 적용</button></div>
@@ -199,6 +201,17 @@
         <div id="fbSummary" style="margin-top:10px;font-size:13px;"></div>
         <div id="fbBody"></div>
       </div>
+    </section>
+
+    <section id="tab-req" class="hidden">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0;">개선 요청</h2><button id="reqRefresh" class="small">새로고침</button></div>
+        <div class="hint">설정 화면의 '💡 개선 요청 보내기'로 들어온 요청입니다. 매일 아침 수집 때 구글 시트에서 가져와 <b>수신자 목록과 같은 키로 암호화</b>해 저장하므로 외부에는 보이지 않아요(구글 시트 <code>requests</code> 탭에서는 바로 볼 수 있음). 처리한 요청은 '완료'로 표시해 두세요.</div>
+        <div class="row" style="margin-top:8px;font-size:13px;"><label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400;color:#333;"><input type="checkbox" id="reqHideDone" style="width:auto;" checked /> 완료한 요청 숨기기</label></div>
+        <div id="reqSummary" style="margin-top:8px;font-size:13px;"></div>
+        <div id="reqBody"></div>
+      </div>
+      <div class="msg" id="reqMsg"></div>
     </section>
 
     <section id="tab-pwd" class="hidden">
@@ -409,6 +422,7 @@
     document.querySelectorAll("section[id^=tab-]").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
     if (b.dataset.tab === "log") loadRuns();
     if (b.dataset.tab === "fb") loadFb();
+    if (b.dataset.tab === "req") loadReq();
   });
 
   // ---------- 키워드
@@ -565,6 +579,8 @@
 
   // ---------- 수신자
   function renderRcpt() {
+    $("rcptWarn").style.display = S.rcpt.length > 20 ? "block" : "none";
+    $("rcptWarn").innerHTML = `⚠ 수신자가 <b>${S.rcpt.length}명</b>입니다. 네이버 개인 메일은 발송량 제한이 있어 일부가 막힐 수 있어요. 발송 방식 변경을 검토해 주세요.`;
     $("rcptList").innerHTML = S.rcpt.length ? S.rcpt.map((m, i) => {
       const ord = m.order && m.order.length ? `<span title="${esc(m.order.join(" > "))}">맞춤: ${esc(m.order.slice(0, 3).join(", "))}${m.order.length > 3 ? " …" : ""}</span>` : `<span style="color:#888;">기본</span>`;
       return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td style="font-size:12px;">${ord}</td>
@@ -675,6 +691,43 @@
       }).join("") || `<tr><td style="color:#888;">기록이 없습니다.</td></tr>`;
       say("logMsg", "");
     } catch (e) { say("logMsg", `불러오기 실패: ${e.message}`, false); }
+  }
+
+  // ---------- 개선 요청 (reports/requests.enc 를 수신자 키로 복호화, 완료 표시는 reports/requests_done.json)
+  const REQ = { list: [], done: [], doneSha: null };
+  $("reqRefresh").onclick = () => loadReq();
+  $("reqHideDone").onchange = () => drawReq();
+  async function loadReq() {
+    $("reqSummary").textContent = "불러오는 중…"; $("reqBody").innerHTML = "";
+    try {
+      const f = await getFile("reports/requests.enc");
+      const d = await getFile("reports/requests_done.json");
+      REQ.done = d.text ? JSON.parse(d.text) : []; REQ.doneSha = d.sha;
+      REQ.list = f.text ? JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(f.text))) : [];
+      drawReq();
+    } catch (e) { $("reqSummary").textContent = `불러오기 실패: ${e.message}`; }
+  }
+  function drawReq() {
+    const done = new Set(REQ.done), hide = $("reqHideDone").checked;
+    const open = REQ.list.filter(r => !done.has(r.id)).length;
+    $("reqSummary").innerHTML = REQ.list.length ? `전체 <b>${REQ.list.length}</b>건 · 미처리 <b style="color:#d63031;">${open}</b>건`
+      : "아직 들어온 요청이 없습니다. (요청은 다음 날 아침 수집 때 반영돼요)";
+    $("reqBody").innerHTML = REQ.list.filter(r => !hide || !done.has(r.id)).map(r => {
+      const ok = done.has(r.id), when = (r.ts || "").slice(0, 16).replace("T", " ");
+      return `<div class="card" style="${ok ? "opacity:.55;" : ""}"><div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div class="hint">${esc(when)} UTC · ${esc(r.name || "익명")}</div>
+        <button class="small" data-rid="${esc(r.id)}" style="flex:0 0 auto;">${ok ? "되돌리기" : "완료"}</button></div>
+        <div style="font-size:14px;white-space:pre-wrap;margin-top:4px;">${esc(r.text)}</div></div>`;
+    }).join("");
+    $("reqBody").querySelectorAll("button[data-rid]").forEach(b => b.onclick = async () => {
+      const id = b.dataset.rid, set = new Set(REQ.done);
+      set.has(id) ? set.delete(id) : set.add(id);
+      b.disabled = true;
+      try {
+        REQ.doneSha = await putFile("reports/requests_done.json", JSON.stringify([...set]), REQ.doneSha, "admin: request status");
+        REQ.done = [...set]; drawReq();
+      } catch (e) { say("reqMsg", `저장 실패: ${e.message}`, false); b.disabled = false; }
+    });
   }
 
   // ---------- 피드백 리포트

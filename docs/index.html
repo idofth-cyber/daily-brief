@@ -12,7 +12,22 @@
   <title>프로본부 모닝 브리프</title>
   <style>
     body { margin: 0; background: #f1f6f5; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif; color: #111827; }
-    html, body { overflow-x: clip; }   /* 눈송이 효과 등이 화면을 옆으로 밀지 않게 (sticky 유지) */
+    html, body { overflow-x: clip; }
+    #cal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; align-items: center; justify-content: center; }
+    #cal .cbox { background: #fff; border-radius: 14px; padding: 14px 14px 12px; width: 320px; max-width: 92vw; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    #cal .chead { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    #cal .chead select { font: inherit; font-size: 15px; font-weight: 700; border: 1px solid #d9eae8; border-radius: 8px; padding: 3px 6px; background: #fff; color: #0f5f58; }
+    #cal .nav { border: 0; background: #eef7f6; color: #0f5f58; width: 34px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    #cal .nav:disabled { opacity: .3; cursor: default; }
+    #cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    #cal .wd { font-size: 12px; color: #888; padding: 4px 0; }
+    #cal .wd:first-child { color: #d63031; } #cal .wd:last-child { color: #2b6cb0; }
+    #cal .dbtn { border: 0; background: #e6f4f2; color: #0f5f58; font: inherit; font-size: 14px; font-weight: 600; height: 36px; border-radius: 8px; cursor: pointer; }
+    #cal .dbtn:hover { background: #c9e9e5; }
+    #cal .dbtn.cur { background: #138a7f; color: #fff; }
+    #cal .dbtn:disabled { background: transparent; color: #c8c8c8; font-weight: 400; cursor: default; }
+    #cal .cfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: #888; }
+    #cal .cfoot button { border: 1px solid #d9eae8; background: #fff; border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }   /* 눈송이 효과 등이 화면을 옆으로 밀지 않게 (sticky 유지) */
     .bar { position: sticky; top: 0; z-index: 5; background: #ffffffee; border-bottom: 1px solid #d9eae8; backdrop-filter: blur(4px); }
     .bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
     .bar b { color: #005b5c; font-size: 15px; flex: 1; }
@@ -84,6 +99,13 @@
   </style>
 </head>
 <body>
+  <div id="cal" role="dialog" aria-label="달력에서 날짜 선택"><div class="cbox">
+    <div class="chead"><button class="nav" id="cPrev" aria-label="이전 달">‹</button>
+      <span><select id="cYear" aria-label="연도"></select> <select id="cMonth" aria-label="월"></select></span>
+      <button class="nav" id="cNext" aria-label="다음 달">›</button></div>
+    <div class="grid" id="cGrid"></div>
+    <div class="cfoot"><span>색칠된 날짜만 브리프가 있어요</span><button id="cClose">닫기</button></div>
+  </div></div>
   <div class="bar"><div class="bar-in">
     <b>프로본부 모닝 브리프</b>
     <select id="dateSel" aria-label="날짜 선택"></select>
@@ -416,7 +438,7 @@
       if (i < 0 || i >= dates.length) return;
       idx = i;
       const d = dates[i];
-      sel.value = d;
+      buildSel(d);
       document.getElementById("prev").disabled = i >= dates.length - 1;
       document.getElementById("next").disabled = i <= 0;
       const qs = new URLSearchParams(location.search); qs.set("d", d);
@@ -444,7 +466,6 @@
         dates = (await res.json()).sort().reverse();
       } catch (e) { dates = []; }
       if (!dates.length) { box.innerHTML = '<div id="msg">아직 생성된 브리프가 없습니다.</div>'; return; }
-      sel.innerHTML = dates.map(d => `<option value="${d}">${label(d)}</option>`).join("");
       const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
       const isReload = nav.type === "reload";
       const want = isReload ? null : new URLSearchParams(location.search).get("d");
@@ -452,7 +473,55 @@
       show(i >= 0 ? i : 0);
     }
 
-    sel.onchange = () => show(dates.indexOf(sel.value));
+    // ---- 날짜 목록: 최근 한 달 + '달력에서 선택'
+    const CAL = "__cal";
+    function buildSel(cur) {
+      const lim = new Date(new Date(dates[0] + "T00:00:00+09:00").getTime() - 30 * 864e5).toISOString().slice(0, 10);
+      const list = dates.filter(d => d >= lim);
+      if (cur && !list.includes(cur)) list.push(cur);
+      sel.innerHTML = list.map(d => `<option value="${d}">${label(d)}</option>`).join("")
+        + `<option value="${CAL}">📅 달력에서 선택…</option>`;
+      sel.value = cur;
+    }
+    let calY, calM;
+    const have = () => new Set(dates);
+    function drawCal() {
+      const set = have(), first = dates[dates.length - 1], last = dates[0];
+      const y0 = +first.slice(0, 4), y1 = +last.slice(0, 4);
+      const ys = document.getElementById("cYear"), ms = document.getElementById("cMonth");
+      ys.innerHTML = Array.from({ length: y1 - y0 + 1 }, (_, k) => y1 - k).map(y => `<option value="${y}">${y}년</option>`).join("");
+      ms.innerHTML = Array.from({ length: 12 }, (_, k) => `<option value="${k + 1}">${k + 1}월</option>`).join("");
+      ys.value = calY; ms.value = calM;
+      const key = (y, m) => y * 12 + m;
+      document.getElementById("cPrev").disabled = key(calY, calM) <= key(y0, +first.slice(5, 7));
+      document.getElementById("cNext").disabled = key(calY, calM) >= key(y1, +last.slice(5, 7));
+      const pad = n => String(n).padStart(2, "0");
+      const startW = new Date(calY, calM - 1, 1).getDay(), nDays = new Date(calY, calM, 0).getDate();
+      let h = "일월화수목금토".split("").map(w => `<div class="wd">${w}</div>`).join("");
+      for (let k = 0; k < startW; k++) h += "<div></div>";
+      for (let dd = 1; dd <= nDays; dd++) {
+        const ds = `${calY}-${pad(calM)}-${pad(dd)}`, ok = set.has(ds);
+        h += `<button class="dbtn${ds === dates[idx] ? " cur" : ""}" data-d="${ds}"${ok ? "" : " disabled"}>${dd}</button>`;
+      }
+      const g = document.getElementById("cGrid"); g.innerHTML = h;
+      g.querySelectorAll(".dbtn:not(:disabled)").forEach(b => b.onclick = () => { closeCal(); show(dates.indexOf(b.dataset.d)); });
+    }
+    function openCal() {
+      const cur = dates[idx] || dates[0]; calY = +cur.slice(0, 4); calM = +cur.slice(5, 7);
+      drawCal(); document.getElementById("cal").style.display = "flex";
+    }
+    function closeCal() { document.getElementById("cal").style.display = "none"; }
+    const shiftM = n => { calM += n; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } drawCal(); };
+    document.getElementById("cPrev").onclick = () => shiftM(-1);
+    document.getElementById("cNext").onclick = () => shiftM(1);
+    document.getElementById("cYear").onchange = e => { calY = +e.target.value; drawCal(); };
+    document.getElementById("cMonth").onchange = e => { calM = +e.target.value; drawCal(); };
+    document.getElementById("cClose").onclick = closeCal;
+    document.getElementById("cal").addEventListener("click", e => { if (e.target.id === "cal") closeCal(); });
+    sel.onchange = () => {
+      if (sel.value === CAL) { sel.value = dates[idx]; openCal(); return; }
+      show(dates.indexOf(sel.value));
+    };
     document.getElementById("prev").onclick = () => show(idx + 1);
     document.getElementById("next").onclick = () => show(idx - 1);
     document.addEventListener("keydown", e => {

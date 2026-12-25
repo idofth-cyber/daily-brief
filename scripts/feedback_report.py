@@ -60,15 +60,64 @@ def main() -> None:
     window = int(fcfg.get("window_days", 60))
     min_cnt = int(fcfg.get("min_word_count", 3))
 
-    req = urllib.request.Request(f"{url}?{urllib.parse.urlencode({'key': key})}", headers={"User-Agent": "morning-brief"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    data = fetch(url, key)
     if "rows" not in data:
         sys.exit(f"[ERROR] 피드백 읽기 실패: {data}")
+    today = dt.date.today()
+    report = build(cfg, data["rows"], (today - dt.timedelta(days=window)).isoformat(), today.isoformat(), min_cnt)
+    report["window_days"] = window
+    out = ROOT / "reports" / "feedback.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[DONE] 활성일 {report['active_days']}일, 참여 기기 {report['users']}, 👍 {report['total_likes']} / 👎 {report['total_dislikes']} → reports/feedback.json")
+    sync_requests(url, key)
 
+
+def fetch(url: str, key: str, what: str = "") -> dict:
+    q = {"key": key, **({"what": what} if what else {})}
+    req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(q)}", headers={"User-Agent": "morning-brief"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def sync_requests(url: str, key: str) -> None:
+    """개선 요청을 받아 수신자 목록과 같은 키(RECIPIENTS_KEY)로 암호화해 reports/requests.enc 에 저장 (관리자만 열람)"""
+    rkey = os.environ.get("RECIPIENTS_KEY", "").strip()
+    if not rkey:
+        print("[SKIP] RECIPIENTS_KEY가 없어 개선 요청을 저장하지 않습니다.")
+        return
+    try:
+        data = fetch(url, key, "requests")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[WARN] 개선 요청 읽기 실패: {exc}")
+        return
+    if "requests" not in data:
+        print(f"[WARN] 개선 요청 읽기 실패(스크립트 업데이트 필요?): {data}")
+        return
+    import base64
+    import hashlib
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    reqs = []
+    for r in data["requests"]:
+        rid = hashlib.sha1(f"{r.get('ts')}|{r.get('text')}".encode("utf-8")).hexdigest()[:12]
+        reqs.append({"id": rid, "ts": ts_key(r.get("ts", "")), "name": r.get("name", ""), "text": r.get("text", "")})
+    reqs.sort(key=lambda x: x["ts"], reverse=True)
+    iv = os.urandom(12)
+    ct = AESGCM(base64.b64decode(rkey)).encrypt(iv, json.dumps(reqs, ensure_ascii=False).encode("utf-8"), None)
+    out = ROOT / "reports" / "requests.enc"
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    if old.get("n") == len(reqs) and old.get("last") == (reqs[0]["id"] if reqs else ""):
+        print(f"[DONE] 개선 요청 변화 없음 ({len(reqs)}건)")
+        return
+    out.write_text(json.dumps({"n": len(reqs), "last": reqs[0]["id"] if reqs else "",
+                               "iv": base64.b64encode(iv).decode(), "data": base64.b64encode(ct).decode()}), encoding="utf-8")
+    print(f"[DONE] 개선 요청 {len(reqs)}건 → reports/requests.enc")
+
+
+def build(cfg: dict, rows: list, since: str, until: str, min_cnt: int = 3) -> dict:
     # 기기별 마지막 상태만 인정: like / dislike / (취소되면) 없음
     state: dict[tuple, str | None] = {}
-    for row in sorted(data["rows"], key=lambda x: ts_key(x.get("ts", ""))):
+    for row in sorted(rows, key=lambda x: ts_key(x.get("ts", ""))):
         k, t = (row.get("uid"), row.get("d"), row.get("link")), row.get("t")
         if t in ("like", "dislike"):
             state[k] = t
@@ -84,9 +133,7 @@ def main() -> None:
             dislikes[(d, link)] += 1
         if t:
             users.add(uid)
-    today = dt.date.today()
-    since = (today - dt.timedelta(days=window)).isoformat()
-    active = sorted({d for (d, _l), n in (likes + dislikes).items() if n and d >= since})
+    active = sorted({d for (d, _l), n in (likes + dislikes).items() if n and since <= d <= until})
     by_cat = defaultdict(lambda: {"shown": 0, "liked": 0, "likes": 0, "disliked": 0, "liked_items": [], "unliked_items": [],
                                   "disliked_items": [], "w_un": Counter(), "w_li": Counter(), "w_dis": Counter(),
                                   "out_shown": Counter(), "out_liked": Counter(), "out_dis": Counter()})
@@ -148,15 +195,14 @@ def main() -> None:
             "unliked_sample": c["unliked_items"][-8:],
         })
 
-    report = {
+    in_range = {k: v for k, v in state.items() if since <= (k[1] or "") <= until}
+    return {
         "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"),
-        "window_days": window, "active_days": len(active), "first_day": active[0] if active else None,
-        "users": len(users), "total_likes": sum(likes.values()), "total_dislikes": sum(dislikes.values()), "categories": cats,
+        "since": since, "until": until, "active_days": len(active), "first_day": active[0] if active else None,
+        "users": len({k[0] for k, v in in_range.items() if v}),
+        "total_likes": sum(1 for v in in_range.values() if v == "like"),
+        "total_dislikes": sum(1 for v in in_range.values() if v == "dislike"), "categories": cats,
     }
-    out = ROOT / "reports" / "feedback.json"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[DONE] 활성일 {len(active)}일, 참여 기기 {len(users)}, 👍 {report['total_likes']} / 👎 {report['total_dislikes']} → reports/feedback.json")
 
 
 def _groups(kw: dict) -> list[list[str]]:
