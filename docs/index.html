@@ -94,6 +94,9 @@
     #tWrap { position: relative; height: 300px; touch-action: none; }
     #tNote { font-size: 11px; color: #999; margin-top: 6px; }
     @media (max-width: 860px) { #trendBtn { bottom: 72px; right: 12px; width: 48px; height: 48px; } }
+    #topBtn { position: fixed; right: 22px; bottom: 84px; z-index: 6; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cfe3e0; background: #fffffff2; color: #005b5c; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px #0002; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    #topBtn.show { opacity: 1; pointer-events: auto; transform: none; }
+    @media (max-width: 860px) { #topBtn { bottom: 128px; right: 14px; } }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
     @media (max-width: 860px) { .nav-btn { top: auto; bottom: 14px; transform: none; height: 48px; } #prev { left: 10px; } #next { right: 10px; } }
   </style>
@@ -112,7 +115,7 @@
     <a href="settings.html">내 순서·구독</a>
     <a href="admin.html">관리자</a>
   </div>
-  <div class="search-in"><input id="q" type="search" placeholder="지난 기사 검색 (예: BESS, 여수, 현대건설 수주)" aria-label="기사 검색" /><button id="qClear" type="button">닫기</button></div>
+  <div class="search-in"><input id="q" type="search" placeholder="지난 기사 검색 (예: 재건축, 현대건설 수주, BESS)" aria-label="기사 검색" /><button id="qClear" type="button">닫기</button></div>
   </div>
 
   <button class="nav-btn" id="prev" aria-label="전일 브리프">‹<small>전일</small></button>
@@ -120,6 +123,7 @@
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
   <div id="fbGuide"><b>업무에 도움이 된 기사</b>엔 👍 도움됐어요, <b>업무와 관련 없는 기사</b>엔 👎 별로예요를 눌러 주세요. 다시 누르면 취소됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
+  <button id="topBtn" aria-label="맨 위로" title="맨 위로">↑</button>
   <button id="trendBtn" aria-label="지표 추이 보기" title="지표 추이 보기">📈</button>
   <div id="trend" role="dialog" aria-modal="true" aria-label="지표 추이">
     <div class="card">
@@ -429,6 +433,10 @@
       const cv = document.getElementById("tChart"); cv.setAttribute("aria-label", `${T.ind} 추이: ${day(v[0].x)} ${fmtNum(a, s)}에서 ${day(v[v.length - 1].x)} ${fmtNum(b, s)}`);
     }
     document.getElementById("trendBtn").onclick = openTrend;
+    // 맨 위로: 화면 한 개 정도 내려가면 나타남
+    const topBtn = document.getElementById("topBtn");
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > window.innerHeight * 0.8), { passive: true });
     document.getElementById("tClose").onclick = () => { document.getElementById("trend").style.display = "none"; };
     document.getElementById("trend").addEventListener("click", e => { if (e.target.id === "trend") e.target.style.display = "none"; });
 
