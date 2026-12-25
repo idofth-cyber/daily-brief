@@ -41,6 +41,18 @@ def ts_key(ts: str) -> str:
     return ts
 
 
+def day_key(v) -> str:
+    """시트가 날짜로 바꿔 버린 값('Thu Dec 24 2026 00:00:00 GMT+0900 …')도 YYYY-MM-DD(KST)로"""
+    v = str(v or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", v):
+        return v
+    iso = ts_key(v)
+    try:
+        return dt.datetime.fromisoformat(iso).astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    except ValueError:
+        return v[:10]
+
+
 def words(title: str) -> set[str]:
     toks = [t for t in boolexpr.normalize(title).split() if len(t) >= 2 and not t.isdigit()]
     # 조사 떼기(간단): 끝의 은/는/이/가/을/를/에/의/도/와/과/로
@@ -118,7 +130,7 @@ def build(cfg: dict, rows: list, since: str, until: str, min_cnt: int = 3) -> di
     # 기기별 마지막 상태만 인정: like / dislike / (취소되면) 없음
     state: dict[tuple, str | None] = {}
     for row in sorted(rows, key=lambda x: ts_key(x.get("ts", ""))):
-        k, t = (row.get("uid"), row.get("d"), row.get("link")), row.get("t")
+        k, t = (row.get("uid"), day_key(row.get("d")), row.get("link")), row.get("t")
         if t in ("like", "dislike"):
             state[k] = t
         elif t in ("unlike", "undislike") and state.get(k) == t[2:]:

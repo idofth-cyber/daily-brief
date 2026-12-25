@@ -739,8 +739,10 @@
       if (!f.text) { $("fbSummary").textContent = "아직 리포트가 없습니다. '도움됐어요'가 모이면 매일 아침 수집 때 함께 만들어집니다."; return; }
       const r = JSON.parse(f.text);
       $("fbSummary").innerHTML = `생성 ${esc(r.generated_at.replace("T", " "))} · 최근 ${r.window_days}일 중 피드백 있던 날 <b>${r.active_days}</b>일 · 참여 기기 <b>${r.users}</b>대 · 👍 <b>${r.total_likes}</b> / 👎 <b>${r.total_dislikes || 0}</b>건`;
-      $("fbBody").innerHTML = r.categories.map(c => {
-        if (!c.shown) return `<div class="card"><b>${esc(c.name)}</b> <span class="hint">· 집계할 기사 없음</span></div>`;
+      // 👍/👎가 하나라도 있는 카테고리만 카드로, 나머지는 한 줄로 묶어서
+      const quiet = r.categories.filter(c => !c.liked && !c.disliked);
+      const quietLine = quiet.length ? `<div class="card hint" style="font-size:13px;"><b style="color:#555;">아직 반응 없는 카테고리</b> (노출 건수): ${quiet.map(c => `${esc(c.name)} ${c.shown || 0}`).join(" · ")}</div>` : "";
+      $("fbBody").innerHTML = r.categories.filter(c => c.liked || c.disliked).map(c => {
         const cand = (c.exclude_candidates || []).map(x => `<code style="${x.strength === "강" ? "background:#fdecec;" : ""}">${esc(x.word)}</code> <span class="hint">${x.disliked ? "👎" + x.disliked : "무반응 " + x.unliked}</span>`).join(" · ") || '<span class="hint">없음</span>';
         const bad = (c.top_disliked || []).map(x => `<li>${esc(x.title)} <span class="hint">· ${esc(x.outlet)} · 👎${x.dislikes}</span></li>`).join("");
         const weak = (c.weak_outlets || []).map(x => `${esc(x.outlet)}(${x.shown})`).join(", ") || '<span class="hint">없음</span>';
@@ -750,7 +752,7 @@
           <div style="font-size:13px;margin-top:4px;">한 번도 안 눌린 언론사(노출 5건↑): ${weak}</div>
           ${top ? `<div style="font-size:13px;margin-top:4px;">👍 많이 받은 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${top}</ul>` : ""}
           ${bad ? `<div style="font-size:13px;margin-top:4px;color:#b42323;">👎 받은 기사</div><ul style="margin:2px 0 0 18px;font-size:13px;">${bad}</ul>` : ""}</div>`;
-      }).join("");
+      }).join("") + quietLine;
     } catch (e) { $("fbSummary").textContent = `불러오기 실패: ${e.message}`; }
   }
 
