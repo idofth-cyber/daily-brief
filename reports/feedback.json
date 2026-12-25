@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:16+09:00",
+ "generated_at": "2026-12-26T07:38+09:00",
  "since": "2026-10-26",
  "until": "2026-12-25",
  "active_days": 2,
@@ -395,13 +395,13 @@
    "top_disliked": [],
    "exclude_candidates": [
     {
-     "word": "통과",
+     "word": "중동",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "중동",
+     "word": "통과",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -787,13 +787,13 @@
      "strength": "약"
     },
     {
-     "word": "통과",
+     "word": "조건부",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "조건부",
+     "word": "통과",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -897,7 +897,7 @@
      "strength": "약"
     },
     {
-     "word": "내항",
+     "word": "인천 내항",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -909,7 +909,7 @@
      "strength": "약"
     },
     {
-     "word": "인천 내항",
+     "word": "내항",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1193,25 +1193,19 @@
    ],
    "exclude_candidates": [
     {
-     "word": "eu 집행위원회",
+     "word": "국가보조금 지원계획",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
     },
     {
-     "word": "집행위원회 체코",
+     "word": "지원계획",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
     },
     {
-     "word": "최종 승인",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "원전 2기",
+     "word": "최종",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
@@ -1223,33 +1217,39 @@
      "strength": "강"
     },
     {
-     "word": "승인",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "지원계획 최종",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "eu",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "두코바니",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
      "word": "국가보조금",
      "disliked": 1,
      "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "원전 2기",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "2기 국가보조금",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "체코 두코바니",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "두코바니 신규",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "신규",
+     "disliked": 1,
+     "unliked": 1,
      "strength": "강"
     },
     {
@@ -1375,13 +1375,13 @@
      "strength": "약"
     },
     {
-     "word": "통과",
+     "word": "정부",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "정부",
+     "word": "통과",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1491,19 +1491,7 @@
    ],
    "exclude_candidates": [
     {
-     "word": "기대",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "제도개선시 배당확대",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "제도개선시",
+     "word": "보험사",
      "disliked": 1,
      "unliked": 1,
      "strength": "강"
@@ -1515,25 +1503,25 @@
      "strength": "강"
     },
     {
-     "word": "해약환급금준비금",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "보험사 해약환급금준비금",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "보험사",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
      "word": "해약환급금준비금 제도개선시",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
+     "word": "제도개선시 배당확대",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
+     "word": "기대",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
+     "word": "해약환급금준비금",
      "disliked": 1,
      "unliked": 1,
      "strength": "강"
@@ -1545,13 +1533,25 @@
      "strength": "강"
     },
     {
+     "word": "보험사 해약환급금준비금",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
+     "word": "제도개선시",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
      "word": "체제",
      "disliked": 0,
      "unliked": 7,
      "strength": "약"
     },
     {
-     "word": "부회장",
+     "word": "3인",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
@@ -1563,13 +1563,13 @@
      "strength": "약"
     },
     {
-     "word": "부회장 체제",
+     "word": "부회장",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
     },
     {
-     "word": "3인",
+     "word": "부회장 체제",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
