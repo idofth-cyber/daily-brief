@@ -1,0 +1,540 @@
+{
+ "title": "프로본부 모닝 브리프",
+ "date": "2026-10-10",
+ "weekday": "토",
+ "mode": "manual",
+ "window": {
+  "start": "2026-10-10T00:00+09:00",
+  "end": "2026-10-11T00:00+09:00",
+  "label": "10-10 00:00 ~ 10-11 00:00 (KST)"
+ },
+ "market_date": "2026-10-10",
+ "markets": [
+  {
+   "label": "원/달러 환율",
+   "kind": "index",
+   "value": "1,339.20",
+   "value_date": "2026-10-08",
+   "change": "▼4.20 (-0.31%)",
+   "change_dir": "down",
+   "yoy": "▼62.70 (-4.47%)",
+   "yoy_dir": "down",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/currencies/usd-krw",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "코스피",
+   "kind": "index",
+   "value": "6,625.93",
+   "value_date": "2026-10-08",
+   "change": "▼177.97 (-2.62%)",
+   "change_dir": "down",
+   "yoy": "▲3,015.33 (+83.51%)",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/indices/kospi",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "코스닥",
+   "kind": "index",
+   "value": "892.27",
+   "value_date": "2026-10-08",
+   "change": "▼6.16 (-0.69%)",
+   "change_dir": "down",
+   "yoy": "▲32.78 (+3.81%)",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/indices/kosdaq",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "CD금리(91일물)",
+   "kind": "rate",
+   "value": "3.24%",
+   "value_date": "2026-10-08",
+   "change": "0.00%p",
+   "change_dir": "flat",
+   "yoy": "▲0.69%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://finance.naver.com/marketindex/interestDetail.naver?marketindexCd=IRR_CD91",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "한국 국고채 3년물",
+   "kind": "rate",
+   "value": "3.983%",
+   "value_date": "2026-10-08",
+   "change": "▲0.02%p",
+   "change_dir": "up",
+   "yoy": "▲1.39%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/rates-bonds/south-korea-3-year-bond-yield",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "한국 국고채 10년물",
+   "kind": "rate",
+   "value": "4.395%",
+   "value_date": "2026-10-08",
+   "change": "▲0.02%p",
+   "change_dir": "up",
+   "yoy": "▲1.43%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "미국 다우존스",
+   "kind": "index",
+   "value": "51,654.95",
+   "value_date": "2026-10-09",
+   "change": "▲423.31 (+0.83%)",
+   "change_dir": "up",
+   "yoy": "▲6,175.35 (+13.58%)",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/indices/us-30",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "미국 나스닥",
+   "kind": "index",
+   "value": "27,366.17",
+   "value_date": "2026-10-09",
+   "change": "▲172.83 (+0.64%)",
+   "change_dir": "up",
+   "yoy": "▲5,161.74 (+23.25%)",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/indices/nasdaq-composite",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "미국 국채 3년물",
+   "kind": "rate",
+   "value": "4.89%",
+   "value_date": "2026-10-09",
+   "change": "▲0.04%p",
+   "change_dir": "up",
+   "yoy": "▲1.37%p",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/rates-bonds/u.s.-3-year-bond-yield",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "미국 국채 10년물",
+   "kind": "rate",
+   "value": "5.24%",
+   "value_date": "2026-10-09",
+   "change": "▲0.02%p",
+   "change_dir": "up",
+   "yoy": "▲1.19%p",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield",
+   "yoy_date": "2025-10-10"
+  },
+  {
+   "label": "두바이유",
+   "kind": "index",
+   "value": "108.50",
+   "value_date": "2026-10-09",
+   "change": "▼2.20 (-1.99%)",
+   "change_dir": "down",
+   "yoy": "▲43.64 (+67.28%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://www.opinet.co.kr/glopcoilSelect.do",
+   "yoy_date": "2025-10-10",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "WTI",
+   "kind": "index",
+   "value": "91.85",
+   "value_date": "2026-10-09",
+   "change": "▲0.36 (+0.39%)",
+   "change_dir": "up",
+   "yoy": "▲32.95 (+55.94%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://kr.investing.com/commodities/crude-oil",
+   "yoy_date": "2025-10-10",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "SMP(육지 가중평균)",
+   "kind": "index",
+   "value": "105.14",
+   "value_date": null,
+   "change": "▼2.80 (-2.59%)",
+   "change_dir": "down",
+   "yoy": "▼1.91 (-1.78%)",
+   "yoy_dir": "down",
+   "source": "전력거래소",
+   "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc",
+   "yoy_date": "2025-10-10",
+   "unit": "원/kWh"
+  }
+ ],
+ "market_errors": [],
+ "subscription": {
+  "base": "2026-10-10",
+  "new": [],
+  "closed": [],
+  "error": null
+ },
+ "sections": [
+  {
+   "name": "부동산PF",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "시행사",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "시공사",
+   "items": [
+    {
+     "title": "'DL이앤씨 시공' 부천 공사장에서 크레인 무게추 맞아‥1명 사망·1명 부상",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5wRUlNX0NTRGE5VE80SnIwTTY5c2ZyR0JXTGNEWW9TUFltal8tWkpoOFl2aGVfWU5UWG5sQlZablNKY25lQmhnaHRlemptb29zZER5ZENyc3BUVnhwV2dzV05CMzlvV3dHdHJBb1gyaXVISDZMU2xV0gF3QVVfeXFMTUpYMklPZHBmTFk4ZEkxRTZIbHNQUWFsd1dZOThfeG5uT0xUWjVxYk9pV3I4OVdFQmxXVzVyakk4VFNjY1pHckZNUTFoS0pxTnZXQnhoaHY2dEJFaVBLU0t3UHBZQWVqcl9SQUdwdjlsNS1LdE5lWlU?oc=5",
+     "outlet": "MBC 뉴스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 8,
+     "specialist": false
+    },
+    {
+     "title": "GS건설 합작사 아문에너지, 롯데정밀화학과 그린암모니아 공급계약",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5DZVVEZl92b2hURVNiTW5EN2V4YzlHX01sUzJkbDFaUHRMZFpxUTVwTlZaV2l3M2tGUHZhNWVrQ0w2Z2tUNDd6V2NIaHV1YVJqZzVscEJrRzM0S3ZfOEc3anBrcHY?oc=5",
+     "outlet": "서울경제TV",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "DL이앤씨 부천 발전소 현장서 타워크레인 무게추 덮쳐… 노동자 1명 숨져",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5xNmcyNWZERGRNd1JZZWdiX0ZvYTJkakQ5UjlRRlZncDJDVXRqWm44SWsxSVFKTUt6ZDJDVlFJWlN1OV9NdGhDcENUc0tOeU1DS085XzVjbnnSAVRBVV95cUxPek9nbmVZZzJoMy1YMm9qMVU2SnA1cFdPR0lyWk40QXdEd3NORVRZWFJXSmtKRm96Q0xkZkd4Y3U2cThCRVJOSTN3NjdXbnI4ajFwRVE?oc=5",
+     "outlet": "세계일보",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "[챗집피티] 40년 된 송파 '알짜' 오금현대…1.6조에 삼성·포스코 경쟁",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SWGEtczE0OE5tOGJ2UkdZT0NhU0lsT1dqSjR5X21rNzZwUklKY2RCM0NlRnZXbU5iMXRPalJMUGlReEhyc0JENnJjazl3MlplSjBSM3FORC1yTWdpNnM2amVuTVFrWHRDMGfSAW9BVV95cUxPakxrWmZ2bXJEZXRMcTFTd3U4aHpJd0dabDJrWnZsYTZibGJrXzZwRFBjY09DNWU0bUVadlFsVE5fMmN5LS1lVGxCdFc1ZS05cjRiREVycktFMmtCbVE5cjNoTF9WYXpBVzJNb2preEk?oc=5",
+     "outlet": "머니투데이",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "부천 공사장 사망사고…노동부, 중처법 위반 조사",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9jckJBSEh4RDJaRzBDTkxmRGJzc3BoemFld2tZZ2tYS3Y1OEYzSnRIRUJTb2JiYklscVhUSUF4dkM4MEtJYU1odnhCYXFWVU1ZQTdETC1ZR1NKRnBlenpQN2Flek9UV1U?oc=5",
+     "outlet": "연합뉴스TV",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "부천 발전소 공사장서 크레인 무게추 사고... 1명 숨지고 1명 다쳐",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPN3dxb21GM0FSLW1pN3dLMDRwSk5PcW8yQ0pQakZPSzFDNnh1UHRubnE5OG5mT0dzWjFWdmROZGV3dFp4SHJBOEdrZXdFSEVwSVFuRHFWY1pDNW1iTDFZc2FHcnpmQmVQd3RtZHZTc1h3VzNqNzZCMzFoZWNsYUItMkpn?oc=5",
+     "outlet": "조선일보",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "교보문고·최인아 책방과 손잡은 건설사들…아파트 독서 공간 고급화",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xZFgzbFE1dUtGTXlvbElMRUJwbzVMc1A2OW9nMFJZcmQwQndsMWNQdlhKVmg0cC1UQmJjOGw5UDg2amtSYi1zVUthMmFkYmxqLVI1OVpFcWNLQ1k?oc=5",
+     "outlet": "뉴스1",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "경량 패딩 벌써 불티…8월 거래액 718% 급증에 신제품 경쟁",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mZzVaZHhkemlzellhMzdmTS1wSXdUanVHYjk0OElGZzlQWF9taWF6U2o5UWgzQUhTa3lQVlNDNUtZQUE2UzdyU2drTl9tSmRxX1hQSEExNnQ?oc=5",
+     "outlet": "세계일보",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "착공 시한 넘기고 시의회도 ‘제동’…전주 대한방직 개발 어디로",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92NmUySjk2a0g3dzF4U2I2SnRiOFpOUjhlNzZJZXNLODFSMkxpS01ITU1tQWdxTWdZZDhoVWVrbkViQjlrdnVCdWQzUER4NVhTQk5VZWxPVkdEZE5Hd3pvcQ?oc=5",
+     "outlet": "한겨레",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "노동자 덮친 크레인 무게추‥1명 사망·1명 중상",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ldkN6ODlURWRNTHQ3d2JiakhpUHh1NzdSOEZXNldMOVJObWNMQVc5X19rWG95N3MtdlRSaENOdU5FQTFtUDUwdzU1YWtwUUd4eWYxZ2NqbkNfcXVEM19MQVRzMjg1VU5NSXU0YmpTbmk5aEpCMVczZtIBeEFVX3lxTFBwVHU5cGdMQzFZYnBVVWlOUXJLNE0xT2NLZjl5V2ZDVERkMjNvdC1KdFQ0ZjNRSkswMExQaVdYNjByMEFBSHpnYkFfMzJGYXhPOW5WSnlzYVkyX0c1OVVlWTl5UzRkSWNUcFBiZE5KMVg3REs5SUJ3Uw?oc=5",
+     "outlet": "MBC 뉴스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "자산운용사",
+   "items": [
+    {
+     "title": "1터미널 리뉴얼 앞둔 인천공항, 대체 터미널 조성 방안 검토",
+     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PV1ZpUnhQaTN5Wms5M1N5SnczNGdWejY1U25FMmpIQXcwU2lSeEM5eFRWWm9OVFEyY2Z6cDdJMnpKMHdGYlJXcVBfZjJjSEVoMC1j0gFYQVVfeXFMT3hRa2VXdkY2c3RpWGVJYXdCQlJqUlA4emtBYjNqTmtrd3ctdEc3TURib0xwb09NZFlxWFVPVXdSTGVlSUNrRzMwZkNzUTlqLXhYR0hVY3NjWg?oc=5",
+     "outlet": "SBS Biz",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "신탁사",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "리츠",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "정비사업",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "HUG",
+   "items": [
+    {
+     "title": "\"전세금 못 받았는데 이자도 안 된다\" 세입자 울린 뜻밖의 조건[판례방]",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUm5RaDhaSWFJSmh5X0ZUNGljTzFmNkd3LVNPRjVjaW9CZDJiNnloU3VhM01DM3pFRmc5aWwzQmJGM0dPbS03cGJiNmpkOHV0clhRbWNVOVAzRW1LdnFMZHJVbjlUekczRENWdzB0QU9QSmxoYjZSTnJqSHE3a25mdw?oc=5",
+     "outlet": "이데일리",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "\"어차피 아파트 당첨돼도 수십억 못내요\" 요즘 20·30대, 청약통장 깨서 '여기' 투자한다",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vXzVkZDFVY3hfOUt0ZEpmTlhRSGVWNWM2Q2NFaFZhNmtnOGxRVlYxdFc2RURTSjBoRWFRMTB1ckw0bThWdEpmTWRsTUtCUHByaFRFbTVaU3hRQQ?oc=5",
+     "outlet": "파이낸셜뉴스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "“이 가격이면 기존 아파트 사지”…분양가 치솟자 생기는 일[손바닥부동산]",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcEgxSlNkQllRRmlCcUMtUzdNTW4xLXZWX0o5aWZJSkVnc0dvdEhDRy1uSk9iamtwaDJrR1dubFdjemViVU5MbkdNQ2tjRzRmc25YUExEdFhyV2FCLWZoR09UN1NSblROZGllUkJJUEU3dWJlXzd4UUVrZzlZeG01MQ?oc=5",
+     "outlet": "이데일리",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "HF",
+   "items": [
+    {
+     "title": "주택연금 구상채권 5년반에 10배로…회수율은 절반으로 뚝",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5haGxjYnFDN1RxVm1tTE9yU1FiZXhvVVlDN1dOdGtycHNKX1NHdVB5ZXFkRy1scGhLdGFNQVlFdGl3YUc4SElpX0xreXFySkF0bWNMaUk5RUY0TlnSAWBBVV95cUxOOTJLYTZRdTM5Z2wtVWJ3a29DeERSUlRyRXJjbWpGMUNzOHJvcFdUMHRhV0tTdnZITk1Mdk4tMDZRRVlRWV8xRWJHdXgwMWpoWTBnakhaNVAydUlsMHJiVW8?oc=5",
+     "outlet": "연합뉴스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "부동산 정책",
+   "items": [
+    {
+     "title": "[사설] 부동산·농지 이어 통상도 정책 유턴, 미래 성장까지 흔들어서야",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOR0FzQzRJeWNiU0k0alRYamVCMXlVU0U3YjJYbjVBQ2dMMlBSM1AyVGJ2aTN4UHQ5OE1jU24wU21odHFxd1JsSFFPZWhlZ0J1U3h5RzV4ajNMelU3SS1qYXVRMmJEMDVhc2RhYkNtTGltMHFQSHNyZGgtVWNVRWtxSHNVUnJ3UQ?oc=5",
+     "outlet": "조선일보",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "경제 정책 ‘잘못한다’ 47% ‘잘한다’ 35%…부정론 첫 역전 [갤럽]",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBBZlh3OGxFM2l3OG5EVzlBUmZVWGUtcUxGV3lBUVpBd095S1ZuZlBxbzVvRS03Q2FZRWpURk9ld0JTMWlrMXBHVW1tQTEtSnpOWGR1aTdYZ0lNMGtoRGNEOE90M001YnpyelZVbHA2OEJjMi1a?oc=5",
+     "outlet": "한겨레",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "재건축",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "재개발",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "공모사업",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "도시개발사업",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "인프라 에너지",
+   "items": [
+    {
+     "title": "고리원자력본부, 사회인 야구대회 개최… 11월28일까지 진행",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9tc1JLeEVrY2JpNVluUENpcm9EZDZLaXJpLXE3RmpBNmNJT1lrMnJvNUQtOFJXT25kMEQ2cFhnb3NCOXo5SWIxQm04UHVGb0YwUHdZYnRWOFVuYVg5Vjc2NDZNdnpMMU16RFNBeGU4TG9OZw?oc=5",
+     "outlet": "에너지데일리",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "원전 르네상스 왔는데…“일할 사람이 없다” 전문인력 부족에 발목",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82a1YwbVhjWktNeVktcE0xOGdwN0FDYzVBck9RNmM0RjZIWGhITGlVY3IzU2c2Y3RFTkdYdXFuOVhPN2dXdE9zUTgtYldvUm9XbjJEWTBMNG9fajB0bVJyeC1lTFhjWGk1UFVuZ9IBcEFVX3lxTE1LcXNXT2ZEc2RjU196V2YwN1lQMm1OVnlraUpkTXZVQXhWcXZKZWRhMnlXY0MycXA4cHI1cm85SGZ4ZmU1d1B1dmd6U3VhcVhFdFdvR2Fxc2kwREJMVlRLTGZUS2xJay16aVhObUF4bXo?oc=5",
+     "outlet": "전기신문",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "가스공사-석유공사 통합…가스공사노조 ‘빚 합친다고 사라지나?’ 반발",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6b2lPcDNUOHAwdnhIZ3JON3dMS21RUERROFQyYXd4RkpoNXRjcHFxcE1hbFJid3JFTUNVVGE1VDFoUE1GSVZNLUVTUW92ZFVNZ2dHcHBLM3hEZ0wtNngxNS1FRF9YbVoxRnRqMQ?oc=5",
+     "outlet": "에너지타임즈",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "미, 러 경유 대상 제재 완화 등에 10월9일 국제유가 상승",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9NcTJ3VllMdzVIVGNRcHA2SVU1d0NBQXVWeUNrSGxLVDVBaVVrZG43Smh0c1BJbWhrRlRjTlRGVVU0UUhzUHY2TkhUa0w3emZVZzVBMWxaOTJNakdaLU11bDVjTnFQZnNqSUZULW5ZX3d2Zw?oc=5",
+     "outlet": "에너지신문",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "경로의 날…새울원전, 울주 어르신 식사·선물 지원",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aSWhGWHh1QlBTczVRQmFSei1acm02dkZaM2hQNEN4X1RhR0FhVlp6N2FNSGRzaGMxTGdhTUtqeVY0Qk5mSjFWa2R0aVFMYjJTWDFERlF4S1E2dTYtX2d0bTJHRi1XYUliR2x0Zg?oc=5",
+     "outlet": "에너지타임즈",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    }
+   ],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "민간투자사업",
+   "items": [],
+   "error": null,
+   "warnings": []
+  },
+  {
+   "name": "하나금융",
+   "items": [
+    {
+     "title": "하나금융 청라시대 개막...\"새로운 100년 열 것\"",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE93dEhFZjN2d0F0ZWhEZHdKa3hZTVFTUjRQdk0wbTkzdm5ob0NDS1c3dDlQazJtMm5zSGl0VExTOUxCNzhKUmxPYzVLdFhheGNuNDNzcHhwekFxcGpHMmc?oc=5",
+     "outlet": "YTN",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "하림서 한솥밥 먹는 김영원-김준태, PBA 16강 맞대결 성사",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeFVCVnA3QWJhRVZ4b2FocFFHbVlBZVBOSERQeERKWFA1bGlEb3NUX0ZUckhyTHdLaGNxNWJDNnVMY19VMVBEOG5LVmgySmV0bFRGQ1dGQl9TRGRxbkJudnhTS2dobGtNdGt1TDRfVEVoWXg3am9hdE1QXzFkYTRLZw?oc=5",
+     "outlet": "이데일리",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 2,
+     "specialist": false
+    },
+    {
+     "title": "은행권 금리 경쟁…1년만기 예금 3%대 후반으로 속속 인상",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5xQXZPWk5JQmZBWGFJRXVhWVFicVNnV2o1Q0kyMXNtMUx3dDhhZzIzODRyMV96Ymc3Y3pZNkFHM3F6NDdqNE5wenkyWUZmUkZEUzRSQk12MG1UU2_SAWBBVV95cUxQcEdnMkZhMDN6dnhRQnlVSXdUbTgtOVlzNzBtU296VHAwMk5ScV96cmxxVjFuZFRmTzdjTE1aOUR2OGlCcnhkTmhxVUFFZ0hEbjhPa1YySTZacXdrb3J4dXU?oc=5",
+     "outlet": "연합뉴스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    },
+    {
+     "title": "당구 김가영, 히다에게 밀려 LPBA 8강 탈락…타이틀 방어 무산",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBncmVRVEpVRm9ZNmRvNUZZYUdYNmRTd1dtSXdoZ1RkTWdIWDNZNkkwc1FMbXFCdl9NaEdMalBsZ3czOVJzYkJGaFpJamlzWmsyak1SWV9zclZiTlByblQtZtIBeEFVX3lxTE1yUDVKcG13VWNjOWo1VklNLUJuMF9USG82Yk5MRVVpdDVxTnF6LU9PMzdGdjBHLW1sZXNfYUVJM3M4Wmo3U09HMC12SU04VkVDUDd3OTFubmprYmJwMXpaXzhlVEVmOUJnUnlkMGx6Y1ZTdWNocW5Eag?oc=5",
+     "outlet": "뉴시스",
+     "published": "2026-10-10T16:00+09:00",
+     "published_label": "10-10 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": []
+  }
+ ],
+ "total": 26,
+ "generated_at": "2026-12-26T22:48+09:00"
+}
