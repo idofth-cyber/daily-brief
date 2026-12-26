@@ -1,0 +1,753 @@
+{
+ "title": "프로본부 모닝 브리프",
+ "date": "2026-10-02",
+ "weekday": "금",
+ "mode": "manual",
+ "window": {
+  "start": "2026-10-02T00:00+09:00",
+  "end": "2026-10-03T00:00+09:00",
+  "label": "10-02 00:00 ~ 10-03 00:00 (KST)"
+ },
+ "market_date": "2026-10-02",
+ "markets": [
+  {
+   "label": "원/달러 환율",
+   "kind": "index",
+   "value": "1,359.60",
+   "value_date": null,
+   "change": "▲3.90 (+0.29%)",
+   "change_dir": "up",
+   "yoy": "▼46.40 (-3.30%)",
+   "yoy_dir": "down",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/currencies/usd-krw",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "코스피",
+   "kind": "index",
+   "value": "7,003.74",
+   "value_date": null,
+   "change": "▲32.39 (+0.46%)",
+   "change_dir": "up",
+   "yoy": "▲3,454.53 (+97.33%)",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/indices/kospi",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "코스닥",
+   "kind": "index",
+   "value": "893.29",
+   "value_date": null,
+   "change": "▼1.00 (-0.11%)",
+   "change_dir": "down",
+   "yoy": "▲39.04 (+4.57%)",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/indices/kosdaq",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "CD금리(91일물)",
+   "kind": "rate",
+   "value": "3.21%",
+   "value_date": null,
+   "change": "0.00%p",
+   "change_dir": "flat",
+   "yoy": "▲0.66%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://finance.naver.com/marketindex/interestDetail.naver?marketindexCd=IRR_CD91",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "한국 국고채 3년물",
+   "kind": "rate",
+   "value": "3.937%",
+   "value_date": null,
+   "change": "▼0.07%p",
+   "change_dir": "down",
+   "yoy": "▲1.36%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/rates-bonds/south-korea-3-year-bond-yield",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "한국 국고채 10년물",
+   "kind": "rate",
+   "value": "4.365%",
+   "value_date": null,
+   "change": "▼0.07%p",
+   "change_dir": "down",
+   "yoy": "▲1.41%p",
+   "yoy_dir": "up",
+   "source": "ECOS",
+   "link": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "미국 다우존스",
+   "kind": "index",
+   "value": "51,176.96",
+   "value_date": null,
+   "change": "▲250.40 (+0.49%)",
+   "change_dir": "up",
+   "yoy": "▲4,657.24 (+10.01%)",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/indices/us-30",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "미국 나스닥",
+   "kind": "index",
+   "value": "27,190.86",
+   "value_date": null,
+   "change": "▲319.26 (+1.19%)",
+   "change_dir": "up",
+   "yoy": "▲4,346.81 (+19.03%)",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/indices/nasdaq-composite",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "미국 국채 3년물",
+   "kind": "rate",
+   "value": "4.96%",
+   "value_date": null,
+   "change": "▲0.05%p",
+   "change_dir": "up",
+   "yoy": "▲1.40%p",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/rates-bonds/u.s.-3-year-bond-yield",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "미국 국채 10년물",
+   "kind": "rate",
+   "value": "5.28%",
+   "value_date": null,
+   "change": "▲0.04%p",
+   "change_dir": "up",
+   "yoy": "▲1.18%p",
+   "yoy_dir": "up",
+   "source": "FRED",
+   "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield",
+   "yoy_date": "2025-10-02"
+  },
+  {
+   "label": "두바이유",
+   "kind": "index",
+   "value": "108.79",
+   "value_date": null,
+   "change": "▲1.59 (+1.48%)",
+   "change_dir": "up",
+   "yoy": "▲43.49 (+66.60%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://www.opinet.co.kr/glopcoilSelect.do",
+   "yoy_date": "2025-10-02",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "WTI",
+   "kind": "index",
+   "value": "91.11",
+   "value_date": null,
+   "change": "▼1.76 (-1.90%)",
+   "change_dir": "down",
+   "yoy": "▲30.63 (+50.64%)",
+   "yoy_dir": "up",
+   "source": "오피넷",
+   "link": "https://kr.investing.com/commodities/crude-oil",
+   "yoy_date": "2025-10-02",
+   "unit": "$/bbl"
+  },
+  {
+   "label": "SMP(육지 가중평균)",
+   "kind": "index",
+   "value": "105.70",
+   "value_date": null,
+   "change": "▼3.45 (-3.16%)",
+   "change_dir": "down",
+   "yoy": "▼1.90 (-1.77%)",
+   "yoy_dir": "down",
+   "source": "전력거래소",
+   "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc",
+   "yoy_date": "2025-10-02",
+   "unit": "원/kWh"
+  }
+ ],
+ "market_errors": [],
+ "subscription": {
+  "base": "2026-10-02",
+  "new": [
+   {
+    "name": "천안 아이파크 시티 2단지(2회차)",
+    "area": "충남",
+    "address": "충청남도 천안시 서북구 부대동 409-1 외 46필지",
+    "households": 61,
+    "builder": "아이파크현대산업개발 주식회사",
+    "developer": "주식회사 하나자산신탁",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-14",
+    "end_date": "2026-10-14",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000498&pblancNo=2026000498",
+    "house_no": "2026000498",
+    "pblanc_no": "2026000498"
+   },
+   {
+    "name": "더샵 동인센트리체",
+    "area": "대구",
+    "address": "대구광역시 중구 동인동1가 9 일원",
+    "households": 314,
+    "builder": "(주)포스코이앤씨",
+    "developer": "주식회사 하나자산신탁",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-14",
+    "end_date": "2026-10-14",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000494&pblancNo=2026000494",
+    "house_no": "2026000494",
+    "pblanc_no": "2026000494"
+   },
+   {
+    "name": "쌍용 더 플래티넘 한강",
+    "area": "경기",
+    "address": "경기도 양평군 양서면 용담리 212-3번지 일원",
+    "households": 333,
+    "builder": "쌍용건설(주)",
+    "developer": "코리아신탁(주)",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-14",
+    "end_date": "2026-10-14",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000468&pblancNo=2026000468",
+    "house_no": "2026000468",
+    "pblanc_no": "2026000468"
+   },
+   {
+    "name": "향남역 그로브 스위첸",
+    "area": "경기",
+    "address": "경기도 화성특례시 만세구 향남읍 하길리 404-2번지 일원",
+    "households": 933,
+    "builder": "주식회사 케이씨씨건설",
+    "developer": "대신자산신탁 주식회사",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-14",
+    "end_date": "2026-10-14",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000463&pblancNo=2026000463",
+    "house_no": "2026000463",
+    "pblanc_no": "2026000463"
+   },
+   {
+    "name": "제주시 이도이동 아이린8차 아파트",
+    "area": "제주",
+    "address": "제주특별자치도 제주시 이도이동 1045-3번지",
+    "households": 45,
+    "builder": "(주)힘찬종합건설",
+    "developer": "(주)아뜨네",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-13",
+    "end_date": "2026-10-13",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000444&pblancNo=2026000444",
+    "house_no": "2026000444",
+    "pblanc_no": "2026000444"
+   },
+   {
+    "name": "용인 양지 서희스타힐스 하이뷰 (조합원 취소분)",
+    "area": "경기",
+    "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+    "households": 48,
+    "builder": "(주)서희건설",
+    "developer": "양지지구 2블럭 지역주택조합",
+    "notice_date": "2026-10-02",
+    "receipt": "2026-10-12 ~ 2026-10-14",
+    "end_date": "2026-10-14",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000386&pblancNo=2026000386",
+    "house_no": "2026000386",
+    "pblanc_no": "2026000386"
+   }
+  ],
+  "closed": [
+   {
+    "name": "광명 시티프라디움 에듀하임",
+    "area": "경기",
+    "address": "경기도 광명시 소하동 광명 구름산지구 도시개발사업지구 A6BL",
+    "households": 426,
+    "builder": "(주)시티건설, (주)시티종합건설, (주)시티",
+    "developer": "(주)시티글로벌",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-29 ~ 2026-10-02",
+    "end_date": "2026-10-02",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000453&pblancNo=2026000453",
+    "house_no": "2026000453",
+    "pblanc_no": "2026000453",
+    "supply": 273,
+    "requests": 460,
+    "avg_rate": 1.68,
+    "max_rate": 3.6,
+    "max_type": "59A"
+   },
+   {
+    "name": "인천계양지구 A6블록 공공분양주택(본청약)",
+    "area": "인천",
+    "address": "인천광역시 계양구 귤현동, 동양동, 박촌동, 병방동, 상야동 및 경기도 부천시 대장동, 서울특별시 강서구 오곡동 일원 인천계양 테크노밸리 공공주택지구 내 A6블록",
+    "households": 663,
+    "builder": "(주)케이알산업, 우암건설(주)",
+    "developer": "한국토지주택공사 인천지역본부",
+    "notice_date": "2026-08-31",
+    "receipt": "2026-09-17 ~ 2026-10-02",
+    "end_date": "2026-10-02",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000414&pblancNo=2026000414",
+    "house_no": "2026000414",
+    "pblanc_no": "2026000414",
+    "supply": null,
+    "requests": 0,
+    "avg_rate": null,
+    "max_rate": null,
+    "max_type": ""
+   },
+   {
+    "name": "숭의역 노르웨이숲 더 스카이",
+    "area": "인천",
+    "address": "인천광역시 미추홀구 숭의동 350-1번지 일원",
+    "households": 35,
+    "builder": "주식회사 유림E&C",
+    "developer": "숭의역2단지지역주택조합",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000448&pblancNo=2026000448",
+    "house_no": "2026000448",
+    "pblanc_no": "2026000448",
+    "supply": 29,
+    "requests": 18,
+    "avg_rate": 0.62,
+    "max_rate": 1.29,
+    "max_type": "69"
+   },
+   {
+    "name": "진주 판문지구 레이크써밋 웰가",
+    "area": "경남",
+    "address": "경상남도 진주시 판문동 241-1번지 일원",
+    "households": 690,
+    "builder": "흥한주택종합건설(주)",
+    "developer": "주식회사 하나자산신탁",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000446&pblancNo=2026000446",
+    "house_no": "2026000446",
+    "pblanc_no": "2026000446",
+    "supply": 346,
+    "requests": 12091,
+    "avg_rate": 34.95,
+    "max_rate": 61.69,
+    "max_type": "84A"
+   },
+   {
+    "name": "삼천 하늘채 라비엘",
+    "area": "전북",
+    "address": "전북특별자치도 전주시 완산구 삼천동1가 585-4번지 일원",
+    "households": 116,
+    "builder": "코오롱글로벌 주식회사",
+    "developer": "삼천주공3 재건축정비사업조합",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000445&pblancNo=2026000445",
+    "house_no": "2026000445",
+    "pblanc_no": "2026000445",
+    "supply": 51,
+    "requests": 754,
+    "avg_rate": 14.78,
+    "max_rate": 111.0,
+    "max_type": "74A"
+   },
+   {
+    "name": "에코델타시티 금강펜테리움 에코리버",
+    "area": "부산",
+    "address": "부산광역시 강서구 강동동 5048-5번지 일원 에코델타시티 공동6BL",
+    "households": 358,
+    "builder": "(주)금강주택",
+    "developer": "(주)펜토건설",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000443&pblancNo=2026000443",
+    "house_no": "2026000443",
+    "pblanc_no": "2026000443",
+    "supply": 348,
+    "requests": 8,
+    "avg_rate": 0.02,
+    "max_rate": null,
+    "max_type": ""
+   },
+   {
+    "name": "더샵 시에르네(조합원취소분)(2회차)",
+    "area": "울산",
+    "address": "울산광역시 중구 학성동 397-1번지 일원",
+    "households": 29,
+    "builder": "㈜포스코이앤씨",
+    "developer": "학성동지역주택조합",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000436&pblancNo=2026000436",
+    "house_no": "2026000436",
+    "pblanc_no": "2026000436",
+    "supply": 13,
+    "requests": 1284,
+    "avg_rate": 98.77,
+    "max_rate": 147.0,
+    "max_type": "84A"
+   },
+   {
+    "name": "쌍용 더 플래티넘 센텀",
+    "area": "부산",
+    "address": "부산광역시 수영구 망미동 253-1번지 일원",
+    "households": 53,
+    "builder": "쌍용건설(주)",
+    "developer": "수영구 망미동 지역주택조합",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-30",
+    "end_date": "2026-09-30",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000424&pblancNo=2026000424",
+    "house_no": "2026000424",
+    "pblanc_no": "2026000424",
+    "supply": 46,
+    "requests": 27,
+    "avg_rate": 0.59,
+    "max_rate": 1.0,
+    "max_type": "63A"
+   },
+   {
+    "name": "시흥하중지구 A-4블록 신혼희망타운(공공분양) 추가입주자모집",
+    "area": "경기",
+    "address": "경기도 시흥시 하중동 일원 (시흥하중 공공주택지구 내 A-4블록)",
+    "households": 61,
+    "builder": "한신공영(주)",
+    "developer": "한국토지주택공사 경기남부지역본부",
+    "notice_date": "2026-09-18",
+    "receipt": "2026-09-28 ~ 2026-09-29",
+    "end_date": "2026-09-29",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820011&pblancNo=2026820011",
+    "house_no": "2026820011",
+    "pblanc_no": "2026820011",
+    "supply": null,
+    "requests": 0,
+    "avg_rate": null,
+    "max_rate": null,
+    "max_type": ""
+   },
+   {
+    "name": "천안 용곡 두산위브(조합원 취소분)",
+    "area": "충남",
+    "address": "충청남도 천안시 동남구 풍세로 801(용곡동 617번지)",
+    "households": 7,
+    "builder": "두산건설(주)",
+    "developer": "용곡두산위브지역주택조합",
+    "notice_date": "2026-09-17",
+    "receipt": "2026-09-28 ~ 2026-09-29",
+    "end_date": "2026-09-29",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000454&pblancNo=2026000454",
+    "house_no": "2026000454",
+    "pblanc_no": "2026000454",
+    "supply": 7,
+    "requests": 6,
+    "avg_rate": 0.86,
+    "max_rate": 2.0,
+    "max_type": "84A"
+   },
+   {
+    "name": "더샵 분당하이스트",
+    "area": "경기",
+    "address": "경기도 성남시 분당구 정자동 90번지",
+    "households": 143,
+    "builder": "(주)포스코이앤씨",
+    "developer": "느티마을4단지 리모델링주택조합",
+    "notice_date": "2026-09-11",
+    "receipt": "2026-09-21 ~ 2026-09-28",
+    "end_date": "2026-09-28",
+    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000103&pblancNo=2026000103",
+    "house_no": "2026000103",
+    "pblanc_no": "2026000103",
+    "supply": 68,
+    "requests": 618,
+    "avg_rate": 9.09,
+    "max_rate": 10.0,
+    "max_type": "84F"
+   }
+  ],
+  "error": null
+ },
+ "sections": [
+  {
+   "name": "부동산PF",
+   "items": [],
+   "error": "수집 실패: '부동산PF' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "시행사",
+   "items": [],
+   "error": "수집 실패: '시행사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '엠디엠' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'HM그룹' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "시공사",
+   "items": [],
+   "error": "수집 실패: '시공사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '현대건설' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'GS건설' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '호반건설' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '포스코이앤씨' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '포스코건설' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '삼성물산' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'DL이앤씨' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "자산운용사",
+   "items": [],
+   "error": "수집 실패: '자산운용사 부동산' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '이지스자산운용' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '코람코자산운용' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "신탁사",
+   "items": [],
+   "error": "수집 실패: '신탁사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "리츠",
+   "items": [],
+   "error": "수집 실패: '리츠 부동산' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '리츠 상장리츠' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '리츠 자산' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "정비사업",
+   "items": [],
+   "error": "수집 실패: '정비사업 재건축' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '정비사업 재개발' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '정비사업 조합' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "HUG",
+   "items": [],
+   "error": "수집 실패: 'HUG' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '주택도시보증공사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "HF",
+   "items": [],
+   "error": "수집 실패: '한국주택금융공사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '주택금융공사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '보금자리론' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "부동산 정책",
+   "items": [],
+   "error": "수집 실패: '부동산 정책' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "재건축",
+   "items": [],
+   "error": "수집 실패: '재건축' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "재개발",
+   "items": [],
+   "error": "수집 실패: '재개발' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "공모사업",
+   "items": [],
+   "error": "수집 실패: '공모사업 부동산' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '공모사업 개발' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '공모사업 부지' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '\"민간사업자 공모\"' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '\"민간참여 공모\"' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '\"공모형 PF\"' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "도시개발사업",
+   "items": [],
+   "error": "수집 실패: '도시개발사업' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "인프라 에너지",
+   "items": [
+    {
+     "title": "이현빈 남동발전 사장 취임…“에너지전환·AX로 새 성장”",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGNURKUjc2ekRES0RWNVpJX2toWWs5ZVd0S3N6NGlrQldqeDRuaVFHa2pocC1zZDJoQjFOdW5YcVdJWGhHOGRZcWxKcWZGQlJFLXpHQXJRSHZqR3pQUkxfRUhpc3Q5dFZpMWJPRNIBcEFVX3lxTE9SYkFNeF81ZU9sQXJkekN2dVRldkZzellPTTVfQjdvMVV2YmViTHlUVU1md25Qd09BRzVrbDUwT0FmMDZ4V2Viai1lYkFyUGRhT1J2WVJvYl85N2tBZXdkWnpUR3IxX0V0M2JpZFJHY0c?oc=5",
+     "outlet": "전기신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 5,
+     "specialist": true
+    },
+    {
+     "title": "서부발전, 전남개발공사와 광주·전남 육·해상풍력 공동개발 협력한다",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FVE5mM0pHd1BNN21FYTBjaXpJaHB3TW92UXJlM19JX1NYOHM5cnVQMWk2UjlPMXhHT2JYOXcxLXJ3OVhxYW02V1lSV1NJZ3FDUXNiRU93M2tfb0gxM1JoN01raFBTWFVLMlU3WEZjQnBxQQ?oc=5",
+     "outlet": "에너지데일리",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 4,
+     "specialist": true
+    },
+    {
+     "title": "한전, 변전소 AI 감시에 ‘국산 NPU’ 쓴다...성능검증 착수",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE84dDJuY25yZVc3d0lRT3VDc2RoQ25XQzJvU00ydFdsMDZEbmxlQXY1NjNya09WVEVMQm1PbW8tZDZJN1FFdDV6Tk5iYU9paS1NdmZtYWlidE1sb2tRdWlFN3lFMjRUck5kYzQ0dXlB?oc=5",
+     "outlet": "투데이에너지",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 3,
+     "specialist": true
+    },
+    {
+     "title": "제주에너지공사, 재생에너지 변동성 청정수소로 대응",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ZYTdycGUzWmdPZEo1WmdtVGpjVm40elc5bE1iMVoxa3hCNjFNaE9fZkVFUnNtcG9QZGVuYnFxWGRQTGhEVEZqTno4VlRDbElySzhOenlkUVVBUG5oU0x3akQ2SDJIUQ?oc=5",
+     "outlet": "일렉트릭파워",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 2,
+     "specialist": true
+    },
+    {
+     "title": "남부발전, 토건시설물에 'AI 기반 예측진단체계' 구축 추진",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KLXJCX1lQR2dmU3NBU0dIVnhzeTM3ejFqeks3bE5Zc1l6UUM0WFQtZGdveGpiLUJBdlk2b3N3ZEkzYlpFdVgwY3lGLWdqRVkwTGZoc1dEVzg1QWVpbjBGdnN5UmF1QjlqNnA0YXFzQktKZw?oc=5",
+     "outlet": "에너지데일리",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 2,
+     "specialist": true
+    },
+    {
+     "title": "‘전력수급기본계획 원전 공론화위원회’ 출범",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTdUxyTDlwWFhPZXNmNEd6c0NBaFh4Vko0YVZXWl9ULTNZbm9ZTlluVGZ0TmNHeUw3bGpyVG03eThsTzdscWhMYkstQ3k5SVQtZVZMQ1YxRWwyamxNT1p4TnlxSXFSSVkybG1ZLXRB?oc=5",
+     "outlet": "투데이에너지",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 3,
+     "specialist": true
+    },
+    {
+     "title": "발전사 통합 법안 누적 6건…9월 전기·에너지 법률안 22건 발의",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSamxsNllKeWtzVGczcW5feFFGWnAwVTdXTWxnNGFZV3luUFlFTzRIdzNhbkt3QWlpR0FQdzhWakFXLUIxT2dpVWREdGpjSGtqU1VRRGtTUWhOS2NWaEZFVW9kWEFQUzVKT2tVdNIBcEFVX3lxTFB3T20tcE5qMGQxdkhJWUZ5a2dDU0hlLVFIZmVsWDhsWG92SF9rajR0UVFzYXV3MURTWnNQeU9JTVphcUZKSVZjbW1IV2FRSVZGU2c5c0xYWDcxRENsZDc0ZThjVGlTYlQxOTNxdXRwMVU?oc=5",
+     "outlet": "전기신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "英, 한국 러시아산 LNG 제재 면제…2028년까지",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9DZDU4V2ZEYnZHWWxvbGNXTS1fdjRQckx5MnphT3d2bTNKNHY5amtWcFozaEF3YUREb0QtbzVxM2FxeHJPQXRaNTZHVGtNRENRU0NTUm5HWEFpbTVOams0S2FsNldUaEZXUTdQZTB3OWhDZw?oc=5",
+     "outlet": "에너지신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "[기자칼럼] 서남 집단에너지사업, 민간 참여로 재원 안정성 높여야",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XM2ZjRmJOM3lCaVp4SVFOVzFsVi1yTFBJYzBydjZycVhYaTFNeGFzXzh2VERCMTBWMHBKbE52QlBWRkx2WVhMS3RVWXpkejgyR0xzeTZ2Y3htSWZ1Y3ZvcWl6MURfUnJkaGfSAW5BVV95cUxON1RZZ2I2TmpOQ1lkaVdoMzlFV1dUTnpyQld0V0thcGkzYlA3QWpzNkFvYnhKVWV6RnJWMEUtcFhwM2ZvZ1h1SGI4QXFYOEU3eFZCUExpekVSYWlMQ2owVUFPZGVwV29reUpfN1dOZw?oc=5",
+     "outlet": "가스신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "한전, 리벨리온·TTA와 변전소 관제에 K반도체 도입…SK하닉과는 전력망 안정화 협약",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBPMWZoMkdaTlViQkVMYWtDanQtd0t6UnY3a05DUUFlVjRtVE9uVXY3d3BVbGtiZ0VJUEhpOEJvUzRkUmM1ZEVKYXExYm5Ja2c4RWRFSjRKRTlmWGZmVkE?oc=5",
+     "outlet": "기후에너지데이터뱅크",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "전기안전공사, 인공지능으로 ESS 화재 막는다",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZLXE4cG9YUGpfTnlfRFowLXJCSmFqNUxIUDhfTENzRjhMcHIxU1hkaHdXOTdNTnBuVEFpcHZIQzl4OEN4WDB1clJHN0c2a3drbHJIZGxjRFgzTmltX1hsdFZVN2hRUQ?oc=5",
+     "outlet": "일렉트릭파워",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 2,
+     "specialist": true
+    },
+    {
+     "title": "태안 500MW 해상풍력 송전 거점 짓는다",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9RSkF1a3FaYVFkVURaMTFNVi03NUViZnFGRjBaeXBqRUhPdHM3VU1tR3hTWkNXbEloNkNNTGlHN0x2NHcxVnA2QlNLZU9SZ3BrZkFiOTM2bkNaYVZtSzFwclMxTmUwQS1OemExWHpSeWpzUQ?oc=5",
+     "outlet": "에너지신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "예스코, ‘2026 한국산업의 고객만족도(KCSI)’ 도시가스 부문 1위 선정",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0zbnNFVmhsM0pjeWJfbWZ3NFhLTC1paVJjbldHVEUzVmdmbGZyX3R1Ty1QNEJlbTJVWXljQlBOV1B0S0dRU0Z6VHJ1RHZxOW1IeHM1eHRPWXlYMzB4LVo0UDdhakw0LXQ5T2fSAW5BVV95cUxNT1I0eTFhLWs5OU1BcGRHWUkxTWNLY0JxbWx2dFNac1VUbTZHTEQtenRRQVU0Nk10TkJYaTFGUnplUHpReXBDTWRNYk90dXNpYlMtSjVhcTg4VWg3TEl0aFpXMjVJZm1YR2N4ekFkQQ?oc=5",
+     "outlet": "가스신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 2,
+     "specialist": true
+    },
+    {
+     "title": "벙커링용 LNG 수요 2030년까지 연평균 26% 늘어난다",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HY3BvNFJOX1dqekJHajd6OS1lZGpSSEpWSDJxdFlnY1FCcUJhcl93VWRiTjc2N0trd2VCdk1pNl9lNVF4UUNWa05Cbks3YjVvYWI3UVdaSDU2b2ZRR01XNUMtUnlxWjTSAWtBVV95cUxNODVFdWVQU1d4MUVyVkNUVzBGOWZqSXZfTUpHNFhsbnVMUGtlbEVLaDUxS0U4Um4xNWhkaUs3b3RWc1h6S1Q0Y1hrZXdPcDNMdEFNNWkydE5tYlhySURXUy10S2ZWMHc0LVc3Zw?oc=5",
+     "outlet": "이투뉴스",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    },
+    {
+     "title": "“겨울 다가오는데 어쩌나”…LNG 큰손의 ‘공급난 경고’",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBOcmpIQWJ0SWoyeUphS2lRR0MwNzEzamJodHRFLVpFUXB4dVMtYlJlWFh1VjJRMk1LUm9ISWJ4X25EZ3lkQk5QRUZBbkNDOWVXNnN0WXNiSm1pRXM?oc=5",
+     "outlet": "에너지경제신문",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": true
+    }
+   ],
+   "error": "수집 실패: '해상풍력' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '풍력' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '태양광' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '재생에너지' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '복합화력' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '집단에너지' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '계통' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '한전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'LNG' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '터빈' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '한국수력원자력' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '발전공기업' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '발전사' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '남동발전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '중부발전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '남부발전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '서부발전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '동서발전' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '두산에너빌리티' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'SOFC' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "민간투자사업",
+   "items": [],
+   "error": "수집 실패: '민간투자사업' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '민자사업' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '민투심' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '민간투자사업기본계획' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '실시협약' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '제3자제안공고' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '국가철도망' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '도시철도망' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'BTO' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; 'BTL' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable; '인프라펀드' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+   "warnings": []
+  },
+  {
+   "name": "하나금융",
+   "items": [
+    {
+     "title": "함영주 하나금융 회장 \"청라 헤드쿼터 오픈, 새로운 100년 열겠다\"",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1BcHU2bjg1TEJ5Z2c4SmZ5NFhldUR6NjM3SEJERGl2WUxZYllHQ2dVMlFNZ0lxM01JYXBwaXdFdnMwUWo0a2cydmxjeDhGWFhpczVTZnU5VHhzdHZv?oc=5",
+     "outlet": "뉴스핌",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 7,
+     "specialist": false
+    },
+    {
+     "title": "청라에 펼쳐진 '3만평'의 협업 공간…하나금융의 조직문화 실험",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qSWdzOXRLQ1RFOGlPUG91N1p4SXo4WVZRd25IUlRZQVdGc3lhMDB4NUx2Y0s0eXJDRGFoNTlOd2VMWDM5UmFwZm9MYUhVN2xrSnJUME9VVnVqYnVpUkFzOERjb2hYaDJzOFdFeE9vOGo?oc=5",
+     "outlet": "연합인포맥스",
+     "published": "2026-10-02T16:00+09:00",
+     "published_label": "10-02 16:00",
+     "outlet_count": 1,
+     "specialist": false
+    }
+   ],
+   "error": null,
+   "warnings": [
+    "'하나금융' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+    "'하나은행' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable",
+    "'하나증권' 수집 실패: HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  }
+ ],
+ "total": 17,
+ "generated_at": "2026-12-26T22:01+09:00"
+}
