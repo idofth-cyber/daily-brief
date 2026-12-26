@@ -251,7 +251,7 @@
     {
       "name": "인프라 에너지",
       "search": "해상풍력 OR 풍력 OR 태양광 OR 재생에너지 OR 복합화력 OR 집단에너지 OR 계통 OR 한전 OR LNG OR 터빈 OR 한국수력원자력 OR 발전공기업 OR 발전사 OR 남동발전 OR 중부발전 OR 남부발전 OR 서부발전 OR 동서발전 OR 두산에너빌리티 OR SOFC",
-      "title_filter": "(에너지 OR 전력 OR 전기요금 OR 전기료 OR 발전소 OR 발전사 OR 발전공기업 OR 남동발전 OR 중부발전 OR 남부발전 OR 서부발전 OR 동서발전 OR 한수원 OR 한국수력원자력 OR 한전 OR 계통 OR 송전 OR 배전 OR 풍력 OR 태양광 OR 재생에너지 OR 신재생 OR 수소 OR LNG OR 가스 OR 집단에너지 OR 열병합 OR 복합화력 OR 터빈 OR ESS OR BESS OR 원전 OR 원자력 OR SMR OR 연료전지 OR SMP OR REC OR 탄소중립 OR 두산에너빌리티 OR SOFC OR 전력망 OR 분산에너지) NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사 NOT \"상 수상\" NOT \"표창 수상\" NOT \"상' 수상\" NOT 우수상 NOT 표창 NOT 시상 NOT 브랜드평판 NOT 초청 NOT 캠페인",
+      "title_filter": "(에너지 OR 전력 OR 전기요금 OR 전기료 OR 발전소 OR 발전사 OR 발전공기업 OR 남동발전 OR 중부발전 OR 남부발전 OR 서부발전 OR 동서발전 OR 한수원 OR 한국수력원자력 OR 한전 OR 계통 OR 송전 OR 배전 OR 풍력 OR 태양광 OR 재생에너지 OR 신재생 OR 수소 OR LNG OR 가스 OR 집단에너지 OR 열병합 OR 복합화력 OR 터빈 OR ESS OR BESS OR 원전 OR 원자력 OR SMR OR 연료전지 OR SMP OR REC OR 탄소중립 OR 두산에너빌리티 OR SOFC OR 전력망 OR 분산에너지 OR 집단E OR 한난 OR 지역난방 OR 난방공사 OR 석유 OR 유가 OR 원유) NOT 경영혁신 NOT 경영평가 NOT 기부 NOT 봉사 NOT \"상 수상\" NOT \"표창 수상\" NOT \"상' 수상\" NOT 우수상 NOT 표창 NOT 시상 NOT 브랜드평판 NOT 초청 NOT 캠페인",
       "outlet_mode": "custom",
       "allowed_outlets": [
         "딜북뉴스",
