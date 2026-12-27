@@ -2,7 +2,7 @@ name: Morning Brief
 
 on:
   schedule:
-    - cron: "50 21 * * *"   # 매일 06:50 KST (관리자 페이지에서 설정)
+    - cron: "40 21 * * *"   # 매일 06:40 KST (관리자 페이지에서 설정)
   workflow_dispatch:
     inputs:
       date:
