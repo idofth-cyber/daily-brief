@@ -777,6 +777,7 @@ def collect_subscription(base: dt.date, timeout: int) -> dict:
             continue
         supply: dict[str, float] = {}
         req = 0.0
+        req_ty: dict[str, float] = {}
         best = (0.0, "")
         for r in cm:
             if str(r.get("SUBSCRPT_RANK_CODE", "1")).strip() not in ("1", "1순위"):
@@ -788,10 +789,16 @@ def collect_subscription(base: dt.date, timeout: int) -> dict:
             sup = _num(r.get("SUPLY_HSHLDCO"))
             if sup:
                 supply[ty] = max(supply.get(ty, 0), sup)
-            req += _num(r.get("REQ_CNT")) or 0
+            rc = _num(r.get("REQ_CNT")) or 0
+            req += rc
+            req_ty[ty] = req_ty.get(ty, 0) + rc
             rate = _num(r.get("CMPET_RATE"))
             if rate and rate > best[0]:
                 best = (rate, ty)
+        if not best[0]:   # 공식 경쟁률이 '미달' 등 숫자가 아니면 주택형별 접수÷공급으로 계산
+            for ty, sup in supply.items():
+                if sup and req_ty.get(ty, 0) / sup > best[0]:
+                    best = (round(req_ty[ty] / sup, 2), ty)
         tot = sum(supply.values())
         c.update({"supply": int(tot) if tot else None, "requests": int(req),
                   "avg_rate": round(req / tot, 2) if tot else None,
