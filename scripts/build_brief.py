@@ -711,6 +711,7 @@ def collect_markets(cfg: dict, base: dt.date):
         yoy = last_on_or_before(series, one_year_before(base))
         row["value"] = f"{cur[1]:,.{dec}f}%" if m["kind"] == "rate" else f"{cur[1]:,.{dec}f}"
         row["value_date"] = cur[0].isoformat() if cur[0] != base else None
+        row["data_date"] = cur[0].isoformat()   # 해외지표·유가·SMP는 항상 기준일자를 보여 줌
         if prev:
             row["change"], row["change_dir"] = fmt_change(cur[1], prev[1], m["kind"], dec)
         if yoy:

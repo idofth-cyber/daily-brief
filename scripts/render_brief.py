@@ -136,8 +136,10 @@ def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[
     nw = 'white-space:nowrap;'
     for m in p.get("markets", []):
         date_note = ""
-        if m.get("value_date"):
-            date_note = f'<div style="font-size:11px;color:#999999;font-weight:400;">({escape(m["value_date"][5:])})</div>'
+        # 해외(미국 주가·채권)·유가·SMP는 값의 날짜를 항상 회색으로, 국내 지표는 휴장 등으로 날짜가 다를 때만
+        show_d = m.get("value_date") or (m.get("data_date") if (m.get("source") or "") not in ("ECOS", "한국은행 ECOS") else None)
+        if show_d:
+            date_note = f'<div style="font-size:11px;color:#999999;font-weight:400;">({escape(show_d[5:])})</div>'
         unit = f' <span style="font-size:11px;color:#999999;">({escape(m["unit"])})</span>' if m.get("unit") else ""
         note = ""
         if m.get("note") and m.get("value") == "-":
