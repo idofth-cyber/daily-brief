@@ -122,14 +122,28 @@
     "땅집고",
     "Chosunbiz",
     "biz.chosun.com",
-    "edaily.co.kr"
+    "edaily.co.kr",
+    "이투데이",
+    "데일리안",
+    "아이뉴스24",
+    "디지털타임스",
+    "dt.co.kr",
+    "아시아투데이",
+    "서울파이낸스",
+    "쿠키뉴스",
+    "EBN",
+    "ebn.co.kr",
+    "글로벌이코노믹",
+    "뉴스웨이",
+    "비즈워치",
+    "한국경제신문"
   ],
   "keywords": [
     {
       "name": "부동산PF",
       "search": "부동산PF",
       "title_filter": "",
-      "outlet_mode": "major",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -147,7 +161,7 @@
       "name": "시공사",
       "search": "시공사 OR 현대건설 OR GS건설 OR 호반건설 OR 포스코이앤씨 OR 포스코건설 OR 삼성물산 OR DL이앤씨",
       "title_filter": "NOT 원전",
-      "outlet_mode": "major",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -191,8 +205,8 @@
     {
       "name": "HUG",
       "search": "HUG OR 주택도시보증공사",
-      "title_filter": "",
-      "outlet_mode": "major",
+      "title_filter": "NOT 채용",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -200,8 +214,8 @@
     {
       "name": "HF",
       "search": "한국주택금융공사 OR 주택금융공사 OR 보금자리론",
-      "title_filter": "",
-      "outlet_mode": "major",
+      "title_filter": "NOT 채용",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -210,7 +224,7 @@
       "name": "부동산 정책",
       "search": "부동산 정책",
       "title_filter": "",
-      "outlet_mode": "major",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -219,7 +233,7 @@
       "name": "재건축",
       "search": "재건축",
       "title_filter": "",
-      "outlet_mode": "major",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
@@ -228,7 +242,7 @@
       "name": "재개발",
       "search": "재개발",
       "title_filter": "",
-      "outlet_mode": "major",
+      "outlet_mode": "all",
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
