@@ -176,6 +176,50 @@ def outlet_allowed_fn(kw: dict, majors: list[str]):
     return ok
 
 
+# ---------------------------------------------------------------- 오래된 기사 걸러내기
+# 구글 뉴스가 몇 년 전 기사를 새 날짜로 다시 띄우는 경우가 있음 → 혼자 보도된(1개 언론) 기사만 원문을 열어 실제 게재일 확인
+_STALE_CACHE: dict[str, bool] = {}
+_STALE_BUDGET = {"until": 0.0, "n": 0}
+_DATE_PATTERNS = [
+    r'(?:article:published_time|datePublished|og:regDate|pubdate|article:published)["\'][^>]{0,40}?(?:content=)?["\']?\s*["\']?(20\d{2})[-./](\d{1,2})[-./](\d{1,2})',
+    r'"datePublished"\s*:\s*"(20\d{2})-(\d{2})-(\d{2})',
+    r'(?:입력|등록|기사입력|승인|게재)\s*[:：]?\s*(20\d{2})[-./](\d{1,2})[-./](\d{1,2})',
+    r'(?:created|publish|regdate|reg_date|writedate|pubdate|pub_date|issued)[\w"\'\s.:=-]{0,40}?(20\d{2})[-./](\d{1,2})[-./](\d{1,2})',
+]
+
+
+def article_is_stale(link: str, start: dt.datetime, timeout: int) -> bool:
+    """원문 게재일이 수집 기간 시작보다 3일 넘게 이전이면 True. 확인 못 하면 False(그대로 둠)"""
+    if link in _STALE_CACHE:
+        return _STALE_CACHE[link]
+    if not _STALE_BUDGET["until"]:
+        _STALE_BUDGET["until"] = time.time() + 300   # 한 번 실행에 최대 5분만 확인
+    if time.time() > _STALE_BUDGET["until"] or _STALE_BUDGET["n"] >= 200:
+        return False
+    _STALE_BUDGET["n"] += 1
+    stale = False
+    try:
+        url = link
+        if "news.google.com" in link:
+            from googlenewsdecoder import gnewsdecoder  # Actions에서 설치
+            r = gnewsdecoder(link, interval=0)
+            url = r.get("decoded_url") if r.get("success") else None
+        if url:
+            html = http_get(url, min(timeout, 8)).decode("utf-8", "ignore")[:300000]
+            for pat in _DATE_PATTERNS:
+                m = re.search(pat, html, re.I)
+                if m:
+                    d = dt.date(int(m[1]), int(m[2]), int(m[3]))
+                    stale = d < (start.astimezone(KST).date() - dt.timedelta(days=3))
+                    break
+    except Exception as exc:  # noqa: BLE001
+        print(f"[WARN] 게재일 확인 실패: {exc}", file=sys.stderr)
+    _STALE_CACHE[link] = stale
+    if stale:
+        print(f"[INFO] 오래된 기사 제외: {link}", file=sys.stderr)
+    return stale
+
+
 def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: str | None):
     col = cfg["collector"]
     timeout = int(col.get("request_timeout_sec", 20))
@@ -445,6 +489,9 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
                                                     ki not in i["kw_rank"], i["kw_rank"].get(ki, 9), i["published"]))
             rep = next((i for i in reps if ok(i) and outlet_count.get(i["outlet"], 0) < per_outlet), None)
             if rep is None:
+                return False
+            if len(c["outlets"]) == 1 and article_is_stale(rep["link"], start, timeout):
+                used.add(ci)   # 몇 년 전 기사를 구글이 새 날짜로 띄운 것 → 건너뛰고 다음 순위로
                 return False
             outlet_count[rep["outlet"]] = outlet_count.get(rep["outlet"], 0) + 1
             used.add(ci)
