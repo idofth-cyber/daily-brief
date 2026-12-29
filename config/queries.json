@@ -276,8 +276,8 @@
         "일렉트릭파워",
         "에너지타임즈"
       ],
-      "specialist_min": 5,
-      "max_items": 15,
+      "specialist_min": 3,
+      "max_items": 10,
       "specialist_search": "에너지 OR 전력 OR 발전 OR 전기 OR 풍력 OR 태양광 OR 재생에너지 OR 수소 OR 가스 OR LNG OR 계통 OR 송전 OR 배전 OR ESS OR 집단에너지 OR 열병합 OR 원전 OR 원자력 OR 연료전지"
     },
     {
