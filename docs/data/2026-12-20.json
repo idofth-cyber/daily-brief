@@ -21,7 +21,8 @@
    "yoy_dir": "down",
    "source": "ECOS",
    "link": "https://kr.investing.com/currencies/usd-krw",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "코스피",
@@ -34,7 +35,8 @@
    "yoy_dir": "up",
    "source": "ECOS",
    "link": "https://kr.investing.com/indices/kospi",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "코스닥",
@@ -47,7 +49,8 @@
    "yoy_dir": "down",
    "source": "ECOS",
    "link": "https://kr.investing.com/indices/kosdaq",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "CD금리(91일물)",
@@ -60,7 +63,8 @@
    "yoy_dir": "up",
    "source": "ECOS",
    "link": "https://finance.naver.com/marketindex/interestDetail.naver?marketindexCd=IRR_CD91",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "한국 국고채 3년물",
@@ -73,7 +77,8 @@
    "yoy_dir": "up",
    "source": "ECOS",
    "link": "https://kr.investing.com/rates-bonds/south-korea-3-year-bond-yield",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "한국 국고채 10년물",
@@ -86,7 +91,8 @@
    "yoy_dir": "up",
    "source": "ECOS",
    "link": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "미국 다우존스",
@@ -99,7 +105,8 @@
    "yoy_dir": "up",
    "source": "FRED",
    "link": "https://kr.investing.com/indices/us-30",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "미국 나스닥",
@@ -112,7 +119,8 @@
    "yoy_dir": "up",
    "source": "FRED",
    "link": "https://kr.investing.com/indices/nasdaq-composite",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "미국 국채 3년물",
@@ -125,7 +133,8 @@
    "yoy_dir": "up",
    "source": "FRED",
    "link": "https://kr.investing.com/rates-bonds/u.s.-3-year-bond-yield",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "미국 국채 10년물",
@@ -138,7 +147,8 @@
    "yoy_dir": "up",
    "source": "FRED",
    "link": "https://kr.investing.com/rates-bonds/u.s.-10-year-bond-yield",
-   "yoy_date": "2025-12-19"
+   "yoy_date": "2025-12-19",
+   "data_date": "2026-12-18"
   },
   {
    "label": "두바이유",
@@ -152,7 +162,8 @@
    "source": "오피넷",
    "link": "https://www.opinet.co.kr/glopcoilSelect.do",
    "yoy_date": "2025-12-19",
-   "unit": "$/bbl"
+   "unit": "$/bbl",
+   "data_date": "2026-12-18"
   },
   {
    "label": "WTI",
@@ -166,7 +177,8 @@
    "source": "오피넷",
    "link": "https://kr.investing.com/commodities/crude-oil",
    "yoy_date": "2025-12-19",
-   "unit": "$/bbl"
+   "unit": "$/bbl",
+   "data_date": "2026-12-18"
   },
   {
    "label": "SMP(육지 가중평균)",
@@ -180,7 +192,8 @@
    "source": "전력거래소",
    "link": "https://new.kpx.or.kr/smpInland.es?mid=a10606080100&device=pc",
    "yoy_date": "2025-12-20",
-   "unit": "원/kWh"
+   "unit": "원/kWh",
+   "data_date": "2026-12-20"
   }
  ],
  "market_errors": [],
