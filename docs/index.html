@@ -95,6 +95,18 @@
     #tNote { font-size: 11px; color: #999; margin-top: 6px; }
     @media (max-width: 860px) { #trendBtn { bottom: 72px; right: 12px; width: 48px; height: 48px; } }
     #topBtn { position: fixed; right: 22px; bottom: 84px; z-index: 6; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cfe3e0; background: #fffffff2; color: #005b5c; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px #0002; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    /* ---- 임시: 설치 가이드 (2026-12-31까지만 표시) ---- */
+    #guideBtn { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 7; border: 0; border-radius: 24px; background: #f2b134; color: #1b2b2b; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px; box-shadow: 0 3px 12px #0003; cursor: pointer; display: none; }
+    #guide { display: none; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); align-items: center; justify-content: center; }
+    #guide .gbox { background: #fff; border-radius: 14px; width: 380px; max-width: 94vw; max-height: 94vh; overflow: auto; padding: 14px 14px 12px; }
+    #guide .ghead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    #guide .ghead b { color: #00494a; font-size: 16px; }
+    #guide .gtabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    #guide .gtabs button { flex: 1; border: 1px solid #d9eae8; background: #fff; color: #00494a; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    #guide .gtabs button.on { background: #00494a; color: #fff; border-color: #00494a; }
+    #guide video { display: block; width: 100%; max-height: 58vh; object-fit: contain; background: #000; border-radius: 10px; }
+    #guide ol { margin: 8px 0 4px; padding-left: 20px; font-size: 13px; line-height: 1.6; color: #333; }
+    #guide .gclose { border: 1px solid #d9eae8; background: #fff; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
     #topBtn.show { opacity: 1; pointer-events: auto; transform: none; }
     @media (max-width: 860px) { #topBtn { bottom: 128px; right: 14px; } }
     #msg { text-align: center; color: #888; padding: 60px 0; font-size: 14px; }
@@ -123,6 +135,13 @@
 
   <div id="mine">내가 정한 카테고리 순서로 보는 중 · <a href="settings.html">바꾸기</a> · <a href="#" id="resetOrder">기본 순서로</a></div>
   <div id="fbGuide"><b>업무에 도움이 된 기사</b>엔 👍 도움됐어요, <b>업무와 관련 없는 기사</b>엔 👎 별로예요를 눌러 주세요. 다시 누르면 취소됩니다. 모인 의견은 이름 없이 집계되어, 검색어와 제외어를 다듬는 데만 쓰입니다.</div>
+  <button id="guideBtn" aria-label="설치 가이드 보기">📲 설치 가이드</button>
+  <div id="guide" role="dialog" aria-label="설치 가이드"><div class="gbox">
+    <div class="ghead"><b>📲 홈 화면에 앱처럼 설치하기</b><button class="gclose" id="gClose">닫기</button></div>
+    <div class="gtabs"><button data-g="android_chrome">안드로이드<br>크롬</button><button data-g="iphone_safari">아이폰<br>사파리</button><button data-g="iphone_chrome">아이폰<br>크롬</button></div>
+    <video id="gVideo" muted playsinline autoplay loop controls preload="metadata"></video>
+    <ol id="gSteps"></ol>
+  </div></div>
   <button id="topBtn" aria-label="맨 위로" title="맨 위로">↑</button>
   <button id="trendBtn" aria-label="지표 추이 보기" title="지표 추이 보기">📈</button>
   <div id="trend" role="dialog" aria-modal="true" aria-label="지표 추이">
@@ -433,6 +452,32 @@
       const cv = document.getElementById("tChart"); cv.setAttribute("aria-label", `${T.ind} 추이: ${day(v[0].x)} ${fmtNum(a, s)}에서 ${day(v[v.length - 1].x)} ${fmtNum(b, s)}`);
     }
     document.getElementById("trendBtn").onclick = openTrend;
+    // ---- 임시: 설치 가이드 (KST 2026-12-31까지만, 이미 앱으로 연 경우는 숨김)
+    (() => {
+      const UNTIL = "2026-12-31";
+      const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const standalone = window.matchMedia && matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      if (todayKst > UNTIL || standalone) return;
+      const STEPS = {
+        android_chrome: ["크롬으로 사이트 열기", "오른쪽 위 <b>점 3개(⋮)</b> 메뉴", "<b>설치 및 바로가기 만들기</b> → <b>설치</b>", "홈 화면에 생긴 <b>'모닝'</b> 아이콘으로 접속"],
+        iphone_safari: ["<b>Safari</b>로 사이트 열기 (카톡 링크는 'Safari로 열기')", "아래쪽 <b>공유(□↑)</b> 버튼", "메뉴를 내려 <b>홈 화면에 추가</b>", "오른쪽 위 <b>추가</b>"],
+        iphone_chrome: ["크롬으로 사이트 열기", "주소창 오른쪽 <b>공유(□↑)</b> 버튼", "<b>홈 화면에 추가</b>", "오른쪽 위 <b>추가</b>"],
+      };
+      const btn = document.getElementById("guideBtn"), box = document.getElementById("guide"), v = document.getElementById("gVideo");
+      btn.style.display = "block";
+      const pick = k => {
+        box.querySelectorAll(".gtabs button").forEach(b => b.classList.toggle("on", b.dataset.g === k));
+        v.poster = `media/${k}.jpg`; v.src = `media/${k}.mp4`; v.play().catch(() => {});
+        document.getElementById("gSteps").innerHTML = STEPS[k].map(x => `<li>${x}</li>`).join("");
+      };
+      const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+      const auto = ios ? (/CriOS/.test(ua) ? "iphone_chrome" : "iphone_safari") : "android_chrome";
+      btn.onclick = () => { box.style.display = "flex"; pick(auto); };
+      box.querySelectorAll(".gtabs button").forEach(b => b.onclick = () => pick(b.dataset.g));
+      const close = () => { box.style.display = "none"; v.pause(); };
+      document.getElementById("gClose").onclick = close;
+      box.addEventListener("click", e => { if (e.target === box) close(); });
+    })();
     // 맨 위로: 화면 한 개 정도 내려가면 나타남
     const topBtn = document.getElementById("topBtn");
     topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });

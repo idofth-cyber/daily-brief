@@ -85,9 +85,11 @@
       <button data-tab="log">실행 기록</button>
       <button data-tab="fb">피드백</button>
       <button data-tab="req">개선 요청</button>
+      <button data-tab="hist">설정 기록</button>
       <button data-tab="pwd">비밀번호</button>
       <button id="logoutBtn" style="margin-left:auto;">로그아웃</button>
     </div>
+    <div class="hint" style="margin:-4px 0 10px;">작업자: <b id="whoName">-</b> <a href="#" id="whoEdit" style="font-size:12px;">변경</a> · 저장할 때마다 이 이름이 설정 기록에 남습니다.</div>
 
     <section id="tab-kw">
       <div class="panel">
@@ -201,6 +203,15 @@
         <div id="fbSummary" style="margin-top:10px;font-size:13px;"></div>
         <div id="fbBody"></div>
       </div>
+    </section>
+
+    <section id="tab-hist" class="hidden">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0;">설정 기록 · 복원</h2><button id="histRefresh" class="small">새로고침</button></div>
+        <div class="hint">키워드·언론사·지표·발송 설정(<code>config/queries.json</code>)이 바뀔 때마다 GitHub에 버전이 하나씩 쌓입니다. 지난 버전은 <b>고칠 수 없고</b>, '이 버전으로 복원'을 누르면 그 내용을 <b>새 버전으로 다시 저장</b>합니다(기존 기록은 그대로 남음). 실수로 바꿨을 때 프리셋처럼 되돌리세요.</div>
+        <div id="histBody" style="margin-top:8px;"></div>
+      </div>
+      <div class="msg" id="histMsg"></div>
     </section>
 
     <section id="tab-req" class="hidden">
@@ -328,7 +339,21 @@
     try { const d = await gh(`/contents/${path}?ref=${BRANCH}&t=${Date.now()}`, {}, token); return { sha: d.sha, text: unb64utf8(d.content) }; }
     catch (e) { if (String(e).includes("404")) return { sha: null, text: null }; throw e; }
   }
+  // 작업자 이름: 이 기기에 기억하고, 모든 저장 기록(커밋 메시지) 앞에 붙임
+  const WHO_KEY = "brief_admin_who";
+  const getWho = () => { try { return localStorage.getItem(WHO_KEY) || ""; } catch (e) { return ""; } };
+  function askWho(force) {
+    let w = getWho();
+    if (!w || force) {
+      w = (prompt("작업자 이름을 입력해 주세요. 설정을 바꿀 때마다 기록에 남습니다.", w) || w || "").trim().slice(0, 20);
+      try { if (w) localStorage.setItem(WHO_KEY, w); } catch (e) {}
+    }
+    const el = document.getElementById("whoName"); if (el) el.textContent = w || "-";
+    return w;
+  }
   async function putFile(path, text, sha, message, token) {
+    const who = askWho(false);
+    if (who && !message.startsWith("[")) message = `[${who}] ${message}`;
     const body = { message, content: b64utf8(text), branch: BRANCH }; if (sha) body.sha = sha;
     const d = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify(body) }, token);
     return d.content.sha;
@@ -406,6 +431,7 @@
   }
 
   async function enterApp() {
+    askWho(false);
     const c = await getFile(CFG_PATH);
     S.cfg = JSON.parse(c.text); S.cfgSha = c.sha;
     const r = await getFile(RCPT_PATH);
@@ -423,6 +449,7 @@
     if (b.dataset.tab === "log") loadRuns();
     if (b.dataset.tab === "fb") loadFb();
     if (b.dataset.tab === "req") loadReq();
+    if (b.dataset.tab === "hist") loadHist();
   });
 
   // ---------- 키워드
@@ -691,6 +718,75 @@
       }).join("") || `<tr><td style="color:#888;">기록이 없습니다.</td></tr>`;
       say("logMsg", "");
     } catch (e) { say("logMsg", `불러오기 실패: ${e.message}`, false); }
+  }
+
+  // ---------- 설정 기록 · 복원
+  $("whoEdit").onclick = (e) => { e.preventDefault(); askWho(true); };
+  $("histRefresh").onclick = () => loadHist();
+  const kstStr = iso => new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "2-digit", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  async function cfgAt(ref) {
+    const d = await gh(`/contents/${CFG_PATH}?ref=${ref}`);
+    return unb64utf8(d.content);
+  }
+  function cfgDiff(a, b) {   // a: 이전, b: 이후 → 바뀐 점 요약
+    const out = [];
+    const ka = Object.fromEntries((a.keywords || []).map(k => [k.name, k])), kb = Object.fromEntries((b.keywords || []).map(k => [k.name, k]));
+    Object.keys(kb).filter(n => !ka[n]).forEach(n => out.push(`카테고리 추가: ${n}`));
+    Object.keys(ka).filter(n => !kb[n]).forEach(n => out.push(`카테고리 삭제: ${n}`));
+    const lab = { search: "검색어", title_filter: "제목 조건", outlet_mode: "언론사 방식", allowed_outlets: "카테고리 언론사", specialist_outlets: "전문지", specialist_min: "전문지 자리", max_items: "최대 건수", specialist_search: "전문지 넓은 검색어" };
+    Object.keys(kb).filter(n => ka[n]).forEach(n => {
+      const ch = Object.keys(lab).filter(f => JSON.stringify(ka[n][f] ?? null) !== JSON.stringify(kb[n][f] ?? null)).map(f => lab[f]);
+      if (ch.length) out.push(`${n}: ${ch.join(", ")} 변경`);
+    });
+    const ma = new Set(a.major_outlets || []), mb = new Set(b.major_outlets || []);
+    const addM = [...mb].filter(x => !ma.has(x)), delM = [...ma].filter(x => !mb.has(x));
+    if (addM.length) out.push(`공통 언론사 추가: ${addM.slice(0, 8).join(", ")}${addM.length > 8 ? ` 외 ${addM.length - 8}` : ""}`);
+    if (delM.length) out.push(`공통 언론사 삭제: ${delM.slice(0, 8).join(", ")}${delM.length > 8 ? ` 외 ${delM.length - 8}` : ""}`);
+    if (JSON.stringify(a.markets) !== JSON.stringify(b.markets)) out.push("금융지표 설정 변경");
+    if (JSON.stringify(a.schedule) !== JSON.stringify(b.schedule)) out.push("발송 설정 변경");
+    if (JSON.stringify(a.collector) !== JSON.stringify(b.collector)) out.push("수집 기본값 변경");
+    if (JSON.stringify(a.filters) !== JSON.stringify(b.filters)) out.push("광고·제외 규칙 변경");
+    if (JSON.stringify(a.brief) !== JSON.stringify(b.brief)) out.push("기본 정보 변경");
+    return out.length ? out : ["눈에 띄는 차이 없음(서식·순서 등)"];
+  }
+  async function loadHist() {
+    $("histBody").innerHTML = '<div class="hint">불러오는 중…</div>';
+    try {
+      const list = await gh(`/commits?path=${encodeURIComponent(CFG_PATH)}&sha=${BRANCH}&per_page=60`);
+      $("histBody").innerHTML = list.map((c, i) => {
+        const msg = c.commit.message.split("\n")[0];
+        const m = msg.match(/^\[([^\]]+)\]\s*/);
+        const who = m ? m[1] : (c.author && c.author.login === "github-actions[bot]" ? "자동" : (c.commit.author.name === "Claude" ? "Claude" : (c.author ? c.author.login : c.commit.author.name)));
+        return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div><b>${esc(kstStr(c.commit.author.date))}</b> · ${esc(who)} ${i === 0 ? '<span style="color:#0e7c72;font-weight:700;">· 현재 버전</span>' : ""}
+            <div class="hint" style="margin-top:2px;">${esc(m ? msg.slice(m[0].length) : msg)} · <a href="${esc(c.html_url)}" target="_blank" rel="noopener">${c.sha.slice(0, 7)}</a></div>
+            <div class="hint" id="hd-${c.sha}" style="margin-top:4px;color:#333;"></div></div>
+          <div style="display:flex;gap:6px;flex:0 0 auto;">
+            <button class="small" data-diff="${c.sha}" data-parent="${(c.parents[0] || {}).sha || ""}">바뀐 점</button>
+            ${i === 0 ? "" : `<button class="small" data-restore="${c.sha}" data-when="${esc(kstStr(c.commit.author.date))}">이 버전으로 복원</button>`}</div></div></div>`;
+      }).join("") || '<div class="hint">기록이 없습니다.</div>';
+      $("histBody").querySelectorAll("button[data-diff]").forEach(b => b.onclick = async () => {
+        const box = $(`hd-${b.dataset.diff}`); box.textContent = "비교 중…";
+        try {
+          const after = JSON.parse(await cfgAt(b.dataset.diff));
+          const before = b.dataset.parent ? JSON.parse(await cfgAt(b.dataset.parent).catch(() => "{}")) : {};
+          box.innerHTML = cfgDiff(before, after).map(x => `• ${esc(x)}`).join("<br>");
+        } catch (e) { box.textContent = `비교 실패: ${e.message}`; }
+      });
+      $("histBody").querySelectorAll("button[data-restore]").forEach(b => b.onclick = async () => {
+        if (!confirm(`${b.dataset.when} 버전으로 설정을 되돌릴까요?\n지금 설정은 기록에 그대로 남아 있어서 언제든 다시 복원할 수 있습니다.`)) return;
+        b.disabled = true;
+        try {
+          const text = await cfgAt(b.dataset.restore);
+          const cur = await getFile(CFG_PATH);
+          S.cfgSha = await putFile(CFG_PATH, text, cur.sha, `restore config to ${b.dataset.restore.slice(0, 7)} (${b.dataset.when})`);
+          S.cfg = JSON.parse(text);
+          if (typeof renderKw === "function") renderKw();
+          say("histMsg", "복원했습니다. 다음 수집부터 이 설정이 쓰입니다.", true);
+          loadHist();
+        } catch (e) { say("histMsg", `복원 실패: ${e.message}`, false); b.disabled = false; }
+      });
+    } catch (e) { $("histBody").innerHTML = `<div class="hint">불러오기 실패: ${esc(e.message)}</div>`; }
   }
 
   // ---------- 개선 요청 (reports/requests.enc 를 수신자 키로 복호화, 완료 표시는 reports/requests_done.json)
