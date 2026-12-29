@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -45,6 +46,12 @@ def http_get(url: str, timeout: int, retries: int = 2) -> bytes:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code in (429, 503):   # 일시 차단(요청 과다) → 더 길게 쉬었다가 재시도
+                time.sleep((8, 20, 40)[min(attempt, 2)])
+            else:
+                time.sleep(1.5 * (attempt + 1))
         except Exception as exc:  # noqa: BLE001
             last = exc
             time.sleep(1.5 * (attempt + 1))
@@ -850,6 +857,13 @@ def main() -> None:
 
     print(f"[INFO] {issue} ({mode}) 수집 {start:%m-%d %H:%M} ~ {end:%m-%d %H:%M} KST")
     sections = collect_news(cfg, start, end, args.date)
+    # 구글 뉴스가 일시적으로 막으면(503 등) 전부 0건이 됨 → 5분 쉬고 최대 2번 다시 수집
+    for retry in (1, 2):
+        if sum(len(sec["items"]) for sec in sections) > 0:
+            break
+        print(f"[WARN] 기사 0건(수집 차단 의심) → 5분 후 재수집 {retry}/2", file=sys.stderr)
+        time.sleep(300)
+        sections = collect_news(cfg, start, end, args.date)
     global SMP_WEEKS_BACK
     try:
         have = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))["series"].get("SMP(육지 가중평균)", {}).get("points", [])

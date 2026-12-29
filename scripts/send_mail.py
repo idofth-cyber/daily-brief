@@ -61,6 +61,21 @@ def main() -> None:
     title = cfg["brief"]["title"]
     site = cfg["brief"].get("site_url", "")
 
+    if not args.test and not p.get("total"):
+        # 기사 0건(수집 실패) 브리프는 본부원에게 보내지 않고 관리자에게만 알림
+        notice = EmailMessage()
+        notice["Subject"] = f"[모닝 브리프] {args.date} 수집 실패 — 본부원 메일 보류"
+        notice["From"] = formataddr(("모닝 브리프 알림", user))
+        notice["To"] = user
+        errs = sorted({(sec.get("error") or "")[:120] for sec in p.get("sections", []) if sec.get("error")})[:3]
+        notice.set_content("오늘 브리프 기사가 0건이라 본부원에게 메일을 보내지 않았습니다.\n"
+                           "관리자 페이지 → 수동 실행(기준일 비움, 발송: 전체)으로 다시 돌려 주세요.\n\n" + "\n".join(errs))
+        with smtplib.SMTP("smtp.naver.com", 587, timeout=30) as s:
+            s.starttls()
+            s.login(user, pw)
+            s.send_message(notice)
+        print("[SKIP] 기사 0건 → 본부원 발송 보류, 관리자에게 알림")
+        return
     rcpts = [] if args.test else load_recipients()
     if not args.test and not rcpts:
         print("[WARN] 수신자가 없어 보내는 사람에게만 발송합니다.")
