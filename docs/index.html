@@ -228,9 +228,15 @@
         paint();
       });
       // 목차에서 접힌 카테고리를 누르면 펼쳐서 보여줌
-      box.querySelectorAll("#toc a[data-name]").forEach(a => a.addEventListener("click", () => {
+      // 상단 고정 바(제목·검색) 높이만큼 띄워서 카테고리 제목이 가려지지 않게 이동
+      box.querySelectorAll("#toc a[data-name]").forEach(a => a.addEventListener("click", (e) => {
         const sec = [...box.querySelectorAll(".sec")].find(x => x.dataset.name === a.dataset.name);
-        if (sec && sec.classList.contains("fold")) sec.querySelector(".sh").click();
+        if (!sec) return;
+        e.preventDefault();
+        if (sec.classList.contains("fold")) sec.querySelector(".sh").click();
+        const bar = document.querySelector(".bar");
+        const offset = (bar ? bar.getBoundingClientRect().height : 0) + 10;
+        window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
       }));
     }
 
