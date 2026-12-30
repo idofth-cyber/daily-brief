@@ -494,9 +494,13 @@
       buildSel(d);
       document.getElementById("prev").disabled = i >= dates.length - 1;
       document.getElementById("next").disabled = i <= 0;
-      const qs = new URLSearchParams(location.search); qs.set("d", d);
-      history.replaceState(null, "", "?" + qs.toString());
-      document.title = `프로본부 모닝 브리프 ${label(d)}`;
+      // 최신 날짜면 주소에서 날짜를 빼고, 제목에도 날짜를 넣지 않음
+      // (PC 크롬 '바로가기 만들기'가 지금 주소·제목을 그대로 저장해 과거 날짜로 고정되는 것 방지)
+      const qs = new URLSearchParams(location.search);
+      if (i === 0) qs.delete("d"); else qs.set("d", d);
+      const q = qs.toString();
+      history.replaceState(null, "", q ? "?" + q : location.pathname);
+      document.title = "프로본부 모닝 브리프";
       try {
         const res = await fetch(`brief/${d}.html?t=${Date.now()}`);
         if (!res.ok) throw new Error(res.status);
@@ -521,7 +525,10 @@
       if (!dates.length) { box.innerHTML = '<div id="msg">아직 생성된 브리프가 없습니다.</div>'; return; }
       const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
       const isReload = nav.type === "reload";
-      const want = isReload ? null : new URLSearchParams(location.search).get("d");
+      // 앱(홈 화면·바로가기 창)으로 열면 항상 최신 날짜부터
+      const asApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone
+        || (window.matchMedia && matchMedia("(display-mode: minimal-ui)").matches);
+      const want = (isReload || asApp) ? null : new URLSearchParams(location.search).get("d");
       const i = dates.indexOf(want);
       show(i >= 0 ? i : 0);
     }
