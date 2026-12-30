@@ -134,6 +134,7 @@
       <div class="panel">
         <h2>수신자</h2>
         <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다. 기본 순서인 사람은 한 통(숨은참조)으로, 맞춤 순서인 사람은 각자 한 통씩 발송됩니다.</div>
+        <label style="display:flex;align-items:center;gap:6px;font-weight:400;color:#333;margin-top:6px;"><input type="checkbox" id="showMail" style="width:auto;" /> 메일 주소 전체 보기 <span class="hint">(평소엔 가려서 표시)</span></label>
         <div id="rcptWarn" style="display:none;margin-top:8px;background:#fdecec;color:#b42323;border-radius:6px;padding:8px 10px;font-size:13px;"></div>
         <div class="card" style="margin-top:10px;background:#f4faf9;">
           <div class="row" style="justify-content:space-between;align-items:center;"><b>📥 대기 중인 구독 신청</b><button id="subRefresh" class="small" style="flex:0 0 auto;">새로고침</button></div>
@@ -615,17 +616,24 @@
   };
 
   // ---------- 수신자
+  // 화면에서는 메일 주소 가운데를 가림 (ab***@hanafn.com). '전체 보기'를 켤 때만 그대로 표시
+  const maskMail = e => {
+    if ($("showMail") && $("showMail").checked) return e;
+    const [u, d] = String(e).split("@");
+    return d ? `${u.slice(0, Math.min(2, u.length))}${"*".repeat(Math.max(3, u.length - 2))}@${d}` : e;
+  };
   function renderRcpt() {
     $("rcptWarn").style.display = S.rcpt.length > 20 ? "block" : "none";
     $("rcptWarn").innerHTML = `⚠ 수신자가 <b>${S.rcpt.length}명</b>입니다. 네이버 개인 메일은 발송량 제한이 있어 일부가 막힐 수 있어요. 발송 방식 변경을 검토해 주세요.`;
     $("rcptList").innerHTML = S.rcpt.length ? S.rcpt.map((m, i) => {
       const ord = m.order && m.order.length ? `<span title="${esc(m.order.join(" > "))}">맞춤: ${esc(m.order.slice(0, 3).join(", "))}${m.order.length > 3 ? " …" : ""}</span>` : `<span style="color:#888;">기본</span>`;
-      return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td style="font-size:12px;">${ord}</td>
+      return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(maskMail(m.email))}</td><td style="font-size:12px;">${ord}</td>
         <td style="text-align:right;white-space:nowrap;">${m.order && m.order.length ? `<button class="small" data-reset="${i}">기본 순서로</button> ` : ""}<button class="small danger" data-del="${i}">삭제</button></td></tr>`;
     }).join("") : `<tr><td colspan="5" style="color:#888;">아직 수신자가 없습니다.</td></tr>`;
     $("rcptList").querySelectorAll("button[data-del]").forEach(b => b.onclick = () => { S.rcpt.splice(+b.dataset.del, 1); renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다."); });
     $("rcptList").querySelectorAll("button[data-reset]").forEach(b => b.onclick = () => { S.rcpt[+b.dataset.reset].order = []; renderRcpt(); say("rcptMsg", "저장을 눌러야 반영됩니다."); });
   }
+  $("showMail").onchange = () => { renderRcpt(); if (SUB.list.length) loadSubs(); };
   const validMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   function upsert(email, name, order) {
     const cur = S.rcpt.find(x => x.email === email);
@@ -710,7 +718,7 @@
         const what = r.act === "remove" ? '<b style="color:#d63031;">해지</b>' : (cur ? "순서 변경" : "<b>신규</b>");
         const ord = r.act === "remove" ? "" : (r.order && r.order.length ? `맞춤: ${esc(r.order.slice(0, 3).join(", "))}${r.order.length > 3 ? " …" : ""}` : "기본 순서");
         return `<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid #e3eeec;padding:6px 0;">
-          <div>${what} · ${esc(r.name || "-")} &lt;${esc(r.email)}&gt;<div class="hint">${esc(kstStr(r.ts))} · ${ord}</div></div>
+          <div>${what} · ${esc(r.name || "-")} &lt;${esc(maskMail(r.email))}&gt;<div class="hint">${esc(kstStr(r.ts))} · ${ord}</div></div>
           <div style="display:flex;gap:6px;flex:0 0 auto;"><button class="small" data-sok="${i}">승인</button><button class="small danger" data-sno="${i}">거절</button></div></div>`;
       }).join("");
       const finish = async (i, ok) => {
