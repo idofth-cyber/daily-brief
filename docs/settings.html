@@ -56,14 +56,14 @@
 
   <div class="panel">
     <h2>3. 메일로 받기 (구독 신청)</h2>
-    <div class="hint">매일 아침 위 순서대로 정리된 브리프를 메일로 받습니다. 신청하면 관리자가 확인 후 등록합니다. 이미 받고 있다면 같은 메일로 다시 신청하면 순서가 바뀝니다.</div>
+    <div class="hint">매일 아침 위 순서대로 정리된 브리프를 메일로 받습니다. <b>신청하기</b>를 누르면 바로 접수되고, 관리자가 승인하면 다음 날 아침부터 메일이 갑니다. 이미 받고 있다면 같은 메일로 다시 신청하면 순서가 바뀝니다.</div>
     <label for="nm">이름</label><input id="nm" placeholder="홍길동" />
     <label for="em">받을 메일 주소</label><input id="em" type="email" placeholder="name@hanafn.com" />
     <label for="act">요청</label>
     <select id="act"><option value="add">구독 신청 / 순서 변경</option><option value="remove">구독 해지</option></select>
     <div class="row">
-      <button class="primary" id="mailReq">신청 메일 보내기</button>
-      <button id="copyReq">요청 코드 복사</button>
+      <button class="primary" id="subReq">신청하기</button>
+      <button id="copyReq">요청 코드 복사 (예비용)</button>
     </div>
     <div class="hint" id="mailHint" style="margin-top:6px;"></div>
     <textarea id="reqCode" readonly style="margin-top:8px;display:none;"></textarea>
@@ -110,10 +110,7 @@
         const site = await (await fetch(`data/site.json?t=${Date.now()}`)).json();
         requestEmail = site.request_email || "";
       } catch (e) {}
-      $("mailHint").textContent = requestEmail
-        ? `'신청 메일 보내기'를 누르면 ${requestEmail} 앞으로 신청 메일 초안이 열립니다. 메일 앱이 없으면 '요청 코드 복사' 후 관리자에게 메신저로 보내 주세요.`
-        : "'요청 코드 복사'를 누른 뒤 관리자에게 메일이나 메신저로 보내 주세요.";
-      if (!requestEmail) $("mailReq").style.display = "none";
+      $("mailHint").textContent = "'요청 코드 복사'는 신청하기가 안 될 때만 쓰세요. 코드를 관리자에게 메신저로 보내면 됩니다.";
     })();
 
     $("reset").onclick = () => { order = base.slice(); render(); };
@@ -142,12 +139,20 @@
       try { await navigator.clipboard.writeText(r.code); say("reqMsg", "요청 코드를 복사했습니다. 관리자에게 보내 주세요."); }
       catch (e) { $("reqCode").select(); say("reqMsg", "아래 코드를 직접 복사해 주세요."); }
     };
-    $("mailReq").onclick = () => {
+    let feedbackUrl = "";
+    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { feedbackUrl = j.feedback_url || ""; }).catch(() => {});
+    $("subReq").onclick = async () => {
       const r = buildReq(); if (!r) return;
-      const what = r.act === "remove" ? "구독 해지" : "구독 신청";
-      const lines = [`${r.name} (${r.email}) ${what} 요청입니다.`, "", r.act === "remove" ? "" : `카테고리 순서: ${order.map((n, i) => `${i + 1}.${n}`).join(" ")}`, "", "아래 코드를 관리자 페이지 > 수신자 > 요청 코드 붙여넣기에 넣어 주세요.", r.code];
-      location.href = `mailto:${requestEmail}?subject=${encodeURIComponent(`[모닝 브리프] ${what} - ${r.name}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      say("reqMsg", "메일 초안을 열었습니다. 보내기를 눌러 주세요.");
+      $("reqCode").style.display = "none";
+      if (!feedbackUrl.startsWith("https://script.google.com/")) { say("reqMsg", "지금은 바로 접수할 수 없습니다. '요청 코드 복사'로 관리자에게 보내 주세요.", false); return; }
+      const uid = (() => { try { let u = localStorage.getItem("brief_uid_v1"); if (!u) { u = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("brief_uid_v1", u); } return u; } catch (e) { return ""; } })();
+      $("subReq").disabled = true;
+      try {
+        await fetch(feedbackUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ t: "subscribe", act: r.act, name: r.name, email: r.email, order: isDefault() ? [] : order, uid }) });
+        say("reqMsg", r.act === "remove" ? "해지 신청이 접수됐습니다." : "신청이 접수됐습니다. 관리자 승인 후 메일이 발송됩니다. 🙌");
+      } catch (e) { say("reqMsg", "접수하지 못했습니다. 잠시 후 다시 시도해 주세요.", false); }
+      $("subReq").disabled = false;
     };
   </script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>

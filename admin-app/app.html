@@ -135,7 +135,16 @@
         <h2>수신자</h2>
         <div class="hint">목록은 암호화되어 저장소에 저장되므로 외부에 주소가 공개되지 않습니다. 기본 순서인 사람은 한 통(숨은참조)으로, 맞춤 순서인 사람은 각자 한 통씩 발송됩니다.</div>
         <div id="rcptWarn" style="display:none;margin-top:8px;background:#fdecec;color:#b42323;border-radius:6px;padding:8px 10px;font-size:13px;"></div>
-        <label for="reqPaste">구독 요청 코드 붙여넣기 (BRIEF-REQ:… · 여러 개면 줄바꿈)</label>
+        <div class="card" style="margin-top:10px;background:#f4faf9;">
+          <div class="row" style="justify-content:space-between;align-items:center;"><b>📥 대기 중인 구독 신청</b><button id="subRefresh" class="small" style="flex:0 0 auto;">새로고침</button></div>
+          <div class="hint">사이트 '내 순서·구독 → 신청하기'로 들어온 요청입니다. <b>승인</b>을 누르면 수신자 목록에 바로 저장되고 다음 발송부터 반영됩니다.</div>
+          <div id="subKeyBox" class="hidden" style="margin-top:6px;">
+            <div class="hint">처음 한 번만: 구글 시트 읽기 키(GitHub Secret <code>FEEDBACK_KEY</code>와 같은 값)를 넣어 주세요. 수신자 키로 암호화해 저장합니다.</div>
+            <div class="row"><input id="subKey" type="password" placeholder="FEEDBACK_KEY 값" /><button id="subKeySave" class="small" style="flex:0 0 auto;">저장</button></div>
+          </div>
+          <div id="subList" style="margin-top:6px;font-size:13px;"></div>
+        </div>
+        <label for="reqPaste">구독 요청 코드 붙여넣기 (예비용 · BRIEF-REQ:… · 여러 개면 줄바꿈)</label>
         <textarea id="reqPaste" style="min-height:50px;font-family:monospace;font-size:12px;"></textarea>
         <div class="row" style="margin-top:6px;"><button id="reqApply" class="small" style="flex:0 0 auto;">코드 적용</button></div>
         <label>직접 추가</label>
@@ -450,6 +459,7 @@
     if (b.dataset.tab === "fb") loadFb();
     if (b.dataset.tab === "req") loadReq();
     if (b.dataset.tab === "hist") loadHist();
+    if (b.dataset.tab === "rcpt") loadSubs();
   });
 
   // ---------- 키워드
@@ -647,13 +657,83 @@
     }
     $("reqPaste").value = ""; renderRcpt(); say("rcptMsg", done.join(" · ") + " — 저장을 눌러야 반영됩니다.");
   };
+  async function saveRcpt(msg = "admin: update recipients (encrypted)") {
+    const blob = await aesEncrypt(await rawKey(S.rkey, ["encrypt"]), JSON.stringify(S.rcpt));
+    S.rcptSha = await putFile(RCPT_PATH, JSON.stringify(blob) + "\n", S.rcptSha, msg);
+  }
   $("rcptSave").onclick = async () => {
     try {
-      const blob = await aesEncrypt(await rawKey(S.rkey, ["encrypt"]), JSON.stringify(S.rcpt));
-      S.rcptSha = await putFile(RCPT_PATH, JSON.stringify(blob) + "\n", S.rcptSha, "admin: update recipients (encrypted)");
+      await saveRcpt();
       say("rcptMsg", `저장했습니다. 수신자 ${S.rcpt.length}명 (맞춤 순서 ${S.rcpt.filter(x => x.order.length).length}명).`);
     } catch (e) { say("rcptMsg", `저장 실패: ${e.message}`, false); }
   };
+
+  // ---------- 대기 중인 구독 신청 (구글 시트 subscribe 탭 → 승인 시 수신자 목록에 바로 저장)
+  const KEYS_PATH = "reports/admin_keys.enc", SUBDONE_PATH = "reports/subscribe_done.json";
+  const SUB = { key: "", keysSha: null, done: [], doneSha: null, list: [] };
+  async function sha12(t) {
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(h)].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function loadSubKey() {
+    const f = await getFile(KEYS_PATH);
+    SUB.keysSha = f.sha;
+    SUB.key = f.text ? (JSON.parse(await aesDecrypt(await rawKey(S.rkey, ["decrypt"]), JSON.parse(f.text))).feedback_key || "") : "";
+  }
+  $("subKeySave").onclick = async () => {
+    const k = $("subKey").value.trim(); if (!k) return;
+    try {
+      const blob = await aesEncrypt(await rawKey(S.rkey, ["encrypt"]), JSON.stringify({ feedback_key: k }));
+      SUB.keysSha = await putFile(KEYS_PATH, JSON.stringify(blob) + "\n", SUB.keysSha, "admin: store sheet read key (encrypted)");
+      SUB.key = k; $("subKey").value = ""; loadSubs();
+    } catch (e) { $("subList").textContent = `키 저장 실패: ${e.message}`; }
+  };
+  $("subRefresh").onclick = () => loadSubs();
+  async function loadSubs() {
+    const box = $("subList"); box.textContent = "불러오는 중…";
+    try {
+      if (!SUB.keysSha && !SUB.key) await loadSubKey();
+      const url = (S.cfg.brief || {}).feedback_url || "";
+      if (!url) { box.textContent = "발송 설정에 피드백 수집 주소가 없습니다."; return; }
+      $("subKeyBox").classList.toggle("hidden", !!SUB.key);
+      if (!SUB.key) { box.textContent = ""; return; }
+      const d = await getFile(SUBDONE_PATH); SUB.done = d.text ? JSON.parse(d.text) : []; SUB.doneSha = d.sha;
+      const j = await (await fetch(`${url}?key=${encodeURIComponent(SUB.key)}&what=subscribe&t=${Date.now()}`)).json();
+      if (!j.subscribe) { box.textContent = j.error === "forbidden" ? "읽기 키가 맞지 않습니다." : "구글 스크립트 업데이트가 필요합니다(구독 기능)."; if (j.error === "forbidden") $("subKeyBox").classList.remove("hidden"); return; }
+      const done = new Set(SUB.done);
+      SUB.list = [];
+      for (const r of j.subscribe) { r.id = await sha12(`${r.ts}|${r.email}`); if (!done.has(r.id)) SUB.list.push(r); }
+      SUB.list.reverse();
+      if (!SUB.list.length) { box.innerHTML = '<span class="hint">대기 중인 신청이 없습니다.</span>'; return; }
+      box.innerHTML = SUB.list.map((r, i) => {
+        const cur = S.rcpt.find(x => x.email === r.email.toLowerCase());
+        const what = r.act === "remove" ? '<b style="color:#d63031;">해지</b>' : (cur ? "순서 변경" : "<b>신규</b>");
+        const ord = r.act === "remove" ? "" : (r.order && r.order.length ? `맞춤: ${esc(r.order.slice(0, 3).join(", "))}${r.order.length > 3 ? " …" : ""}` : "기본 순서");
+        return `<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid #e3eeec;padding:6px 0;">
+          <div>${what} · ${esc(r.name || "-")} &lt;${esc(r.email)}&gt;<div class="hint">${esc(kstStr(r.ts))} · ${ord}</div></div>
+          <div style="display:flex;gap:6px;flex:0 0 auto;"><button class="small" data-sok="${i}">승인</button><button class="small danger" data-sno="${i}">거절</button></div></div>`;
+      }).join("");
+      const finish = async (i, ok) => {
+        const r = SUB.list[i];
+        if (ok) {
+          const email = r.email.toLowerCase();
+          if (r.act === "remove") S.rcpt = S.rcpt.filter(x => x.email !== email);
+          else {
+            const names = (S.cfg.keywords || []).map(k => k.name).concat(["청약 현황"]);
+            upsert(email, String(r.name || "").slice(0, 30), (r.order || []).map(String).filter(n => names.includes(n)));
+          }
+          await saveRcpt(`admin: ${r.act === "remove" ? "unsubscribe" : "approve subscription"}`);
+          renderRcpt();
+        }
+        SUB.done.push(r.id);
+        SUB.doneSha = await putFile(SUBDONE_PATH, JSON.stringify(SUB.done), SUB.doneSha, `admin: subscription ${ok ? "approved" : "rejected"}`);
+        say("rcptMsg", `${r.name || r.email} ${ok ? (r.act === "remove" ? "해지 완료" : "승인·저장 완료") : "거절"}`);
+        loadSubs();
+      };
+      box.querySelectorAll("button[data-sok]").forEach(b => b.onclick = () => { b.disabled = true; finish(+b.dataset.sok, true).catch(e => say("rcptMsg", `실패: ${e.message}`, false)); });
+      box.querySelectorAll("button[data-sno]").forEach(b => b.onclick = () => { b.disabled = true; finish(+b.dataset.sno, false).catch(e => say("rcptMsg", `실패: ${e.message}`, false)); });
+    } catch (e) { box.textContent = `불러오기 실패: ${e.message}`; }
+  }
 
   // ---------- 발송 설정
   function renderSched() {

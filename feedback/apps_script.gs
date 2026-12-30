@@ -27,10 +27,28 @@ function reqSheet_() {
   return sh;
 }
 
+function subSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("subscribe");
+  if (!sh) {
+    sh = ss.insertSheet("subscribe");
+    sh.appendRow(["시각", "요청", "이름", "메일", "카테고리 순서", "기기ID"]);
+  }
+  return sh;
+}
+
 // 사이트에서 누를 때마다 한 줄 기록 (like / unlike / dislike / undislike), 개선 요청은 requests 탭에
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.t === "subscribe") {
+      const email = String(d.email || "").trim().toLowerCase().slice(0, 120);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        subSheet_().appendRow([new Date(), d.act === "remove" ? "remove" : "add", String(d.name || "").slice(0, 30), email,
+          JSON.stringify(Array.isArray(d.order) ? d.order.slice(0, 40) : []), String(d.uid || "").slice(0, 40)]);
+      }
+      return ContentService.createTextOutput("ok");
+    }
     if (d.t === "request") {
       const txt = String(d.text || "").trim().slice(0, 2000);
       if (txt) reqSheet_().appendRow([new Date(), String(d.name || "").slice(0, 60), txt, String(d.uid || "").slice(0, 40)]);
@@ -50,6 +68,13 @@ function doGet(e) {
   const key = PropertiesService.getScriptProperties().getProperty("READ_KEY");
   if (!key || !e.parameter || e.parameter.key !== key) {
     return ContentService.createTextOutput(JSON.stringify({ error: "forbidden" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (e.parameter.what === "subscribe") {
+    const subs = subSheet_().getDataRange().getValues().slice(1).map(r => ({
+      ts: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), act: String(r[1] || "add"), name: String(r[2] || ""),
+      email: String(r[3] || ""), order: (() => { try { return JSON.parse(r[4] || "[]"); } catch (x) { return []; } })()
+    }));
+    return ContentService.createTextOutput(JSON.stringify({ subscribe: subs })).setMimeType(ContentService.MimeType.JSON);
   }
   if (e.parameter.what === "requests") {
     const reqs = reqSheet_().getDataRange().getValues().slice(1).map(r => ({
