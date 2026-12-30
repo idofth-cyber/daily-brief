@@ -82,10 +82,11 @@
 
     function render() {
       $("list").innerHTML = order.map((n, i) => `<li><span class="n">${i + 1}</span><span class="nm">${esc(n)}</span>
-        <button data-i="${i}" data-d="top" title="맨 위로">⤒</button><button data-i="${i}" data-d="-1" aria-label="위로">▲</button><button data-i="${i}" data-d="1" aria-label="아래로">▼</button></li>`).join("");
+        <button data-i="${i}" data-d="top" title="맨 위로" aria-label="맨 위로">⤒</button><button data-i="${i}" data-d="bottom" title="맨 아래로" aria-label="맨 아래로">⤓</button><button data-i="${i}" data-d="-1" aria-label="위로">▲</button><button data-i="${i}" data-d="1" aria-label="아래로">▼</button></li>`).join("");
       $("list").querySelectorAll("button").forEach(b => b.onclick = () => {
         const i = +b.dataset.i, d = b.dataset.d;
         if (d === "top") order.unshift(order.splice(i, 1)[0]);
+        else if (d === "bottom") order.push(order.splice(i, 1)[0]);
         else { const j = i + +d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; }
         render(); $("reqCode").style.display = "none";
       });
