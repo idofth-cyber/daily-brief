@@ -85,6 +85,7 @@
       <button data-tab="log">실행 기록</button>
       <button data-tab="fb">피드백</button>
       <button data-tab="req">개선 요청</button>
+      <button data-tab="use">사용 통계</button>
       <button data-tab="hist">설정 기록</button>
       <button data-tab="pwd">비밀번호</button>
       <button id="logoutBtn" style="margin-left:auto;">로그아웃</button>
@@ -212,6 +213,14 @@
         <div class="hint">누군가 피드백을 남긴 날에 노출된 기사만 셉니다. 빨간 '제외어 후보'는 👎 받은 기사에 나온 단어(강한 신호), 회색은 아무도 안 누른 기사에 자주 나온 단어(약한 신호)이고, 둘 다 👍 받은 기사에는 한 번도 안 나온 단어만 골랐어요. 자동 반영은 하지 않으니, 맞다 싶은 것만 키워드 탭의 제목 조건에 <code>NOT 단어</code>로 넣으세요.</div>
         <div id="fbSummary" style="margin-top:10px;font-size:13px;"></div>
         <div id="fbBody"></div>
+      </div>
+    </section>
+
+    <section id="tab-use" class="hidden">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0;">사용 통계</h2><button id="useRefresh" class="small">새로고침</button></div>
+        <div class="hint">사이트를 연 기기(익명 기기ID)와 기사 열람을 매일 아침 집계합니다. 이름·메일은 모으지 않고, 같은 브라우저를 한 대로 셉니다(시크릿 모드·다른 브라우저는 따로 셈). 메일로만 읽는 분은 여기 잡히지 않아요.</div>
+        <div id="useBody" style="margin-top:10px;"></div>
       </div>
     </section>
 
@@ -460,6 +469,7 @@
     if (b.dataset.tab === "fb") loadFb();
     if (b.dataset.tab === "req") loadReq();
     if (b.dataset.tab === "hist") loadHist();
+    if (b.dataset.tab === "use") loadUse();
     if (b.dataset.tab === "rcpt") loadSubs();
   });
 
@@ -806,6 +816,38 @@
       }).join("") || `<tr><td style="color:#888;">기록이 없습니다.</td></tr>`;
       say("logMsg", "");
     } catch (e) { say("logMsg", `불러오기 실패: ${e.message}`, false); }
+  }
+
+  // ---------- 사용 통계 (reports/usage.json)
+  $("useRefresh").onclick = () => loadUse();
+  async function loadUse() {
+    const box = $("useBody"); box.textContent = "불러오는 중…";
+    try {
+      const f = await getFile("reports/usage.json");
+      if (!f.text) { box.innerHTML = '<div class="hint">아직 집계가 없습니다. 다음 아침 수집 뒤에 생겨요.</div>'; return; }
+      const u = JSON.parse(f.text);
+      const card = (v, l, sub = "") => `<div style="flex:1 1 120px;background:#f4faf9;border-radius:8px;padding:10px 12px;"><div style="font-size:22px;font-weight:700;color:#00494a;">${v}</div><div style="font-size:12px;color:#555;">${l}</div>${sub ? `<div class="hint" style="font-size:11px;">${sub}</div>` : ""}</div>`;
+      const days = (u.daily || []).slice(-30), max = Math.max(1, ...days.map(d => d.devices));
+      const bars = days.map(d => `<div title="${d.d} · ${d.devices}대 · 열람 ${d.opens}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;">
+          <div style="font-size:9px;color:#888;">${d.devices || ""}</div>
+          <div style="width:100%;max-width:14px;height:${Math.round(d.devices / max * 90)}px;background:${[0, 6].includes(new Date(d.d + "T00:00:00+09:00").getDay()) ? "#9cc9c4" : "#0e7c72"};border-radius:3px 3px 0 0;"></div></div>`).join("");
+      const ticks = days.map((d, i) => `<div style="flex:1;text-align:center;font-size:9px;color:#999;">${i % 5 === 0 ? d.d.slice(5) : ""}</div>`).join("");
+      box.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${card(u.dau_today, "오늘 방문 기기")}${card(u.dau_avg7, "최근 7일 하루 평균")}${card(u.wau, "최근 7일 방문 기기")}
+          ${card(u.mau, "최근 30일 방문 기기", `꾸준히 보는 기기 ${u.regulars}대 (2주 중 3일+)`)}${card(u.app_share + "%", "앱(홈 화면)으로 보는 비율", `모바일 ${u.mobile_share}%`)}
+        </div>
+        <div style="margin-top:14px;font-weight:700;font-size:13px;">최근 30일 하루 방문 기기 <span class="hint">(옅은 색 = 주말)</span></div>
+        <div style="display:flex;gap:2px;align-items:flex-end;height:110px;margin-top:4px;">${bars}</div>
+        <div style="display:flex;gap:2px;margin-top:2px;">${ticks}</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;">
+          <div style="flex:1 1 220px;"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">카테고리별 기사 열람 (30일)</div>
+            ${(u.categories || []).map(c => `<div style="display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #eef3f2;padding:3px 0;"><span>${esc(c.name)}</span><b>${c.opens}</b></div>`).join("") || '<div class="hint">아직 없음</div>'}</div>
+          <div style="flex:2 1 320px;"><div style="font-weight:700;font-size:13px;margin-bottom:4px;">많이 본 기사 (7일, 본 기기 수)</div>
+            ${(u.top_articles || []).map(a => `<div style="font-size:13px;border-bottom:1px solid #eef3f2;padding:3px 0;"><b style="color:#0e7c72;">${a.users}</b> · <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="hint">${esc(a.cat)}</span></div>`).join("") || '<div class="hint">아직 없음</div>'}</div>
+        </div>
+        <div class="hint" style="margin-top:10px;">집계 ${esc((u.generated_at || "").replace("T", " ").slice(0, 16))} · 기록 시작 ${esc(u.first_day || "-")} · 지금까지 ${u.devices_total}대</div>`;
+    } catch (e) { box.textContent = `불러오기 실패: ${e.message}`; }
   }
 
   // ---------- 설정 기록 · 복원

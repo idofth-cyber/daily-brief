@@ -110,7 +110,8 @@ jobs:
           FEEDBACK_KEY: ${{ secrets.FEEDBACK_KEY }}
           RECIPIENTS_KEY: ${{ secrets.RECIPIENTS_KEY }}
         run: |
-          python scripts/feedback_report.py
+          python scripts/feedback_report.py || true
+          python scripts/usage_report.py || true
           git add reports 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -q -m "feedback report"

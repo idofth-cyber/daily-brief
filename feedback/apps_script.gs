@@ -37,10 +37,25 @@ function subSheet_() {
   return sh;
 }
 
+function useSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("usage");
+  if (!sh) {
+    sh = ss.insertSheet("usage");
+    sh.appendRow(["시각", "종류", "기기ID", "날짜", "카테고리", "제목", "링크", "앱", "모바일"]);
+  }
+  return sh;
+}
+
 // 사이트에서 누를 때마다 한 줄 기록 (like / unlike / dislike / undislike), 개선 요청은 requests 탭에
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.t === "visit" || d.t === "open") {   // 사용 통계 (익명 기기ID만)
+      useSheet_().appendRow([new Date(), d.t, String(d.uid || "").slice(0, 40), String(d.d || "").slice(0, 10),
+        String(d.cat || "").slice(0, 30), String(d.title || "").slice(0, 120), String(d.link || "").slice(0, 500), d.app ? 1 : 0, d.mob ? 1 : 0]);
+      return ContentService.createTextOutput("ok");
+    }
     if (d.t === "subscribe") {
       const email = String(d.email || "").trim().toLowerCase().slice(0, 120);
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -68,6 +83,15 @@ function doGet(e) {
   const key = PropertiesService.getScriptProperties().getProperty("READ_KEY");
   if (!key || !e.parameter || e.parameter.key !== key) {
     return ContentService.createTextOutput(JSON.stringify({ error: "forbidden" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (e.parameter.what === "usage") {   // since=YYYY-MM-DD 이후만
+    const since = String(e.parameter.since || "");
+    const rows = useSheet_().getDataRange().getValues().slice(1)
+      .map(r => ({ ts: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), t: String(r[1]), uid: String(r[2]),
+        d: r[3] instanceof Date ? Utilities.formatDate(r[3], "Asia/Seoul", "yyyy-MM-dd") : String(r[3]),
+        cat: String(r[4] || ""), title: String(r[5] || ""), link: String(r[6] || ""), app: Number(r[7]) || 0, mob: Number(r[8]) || 0 }))
+      .filter(r => !since || r.ts.slice(0, 10) >= since);
+    return ContentService.createTextOutput(JSON.stringify({ usage: rows })).setMimeType(ContentService.MimeType.JSON);
   }
   if (e.parameter.what === "subscribe") {
     const subs = subSheet_().getDataRange().getValues().slice(1).map(r => ({

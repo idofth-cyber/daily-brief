@@ -209,6 +209,20 @@
       fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ t, d: tr.dataset.date, cat: tr.dataset.cat, title, link: tr.dataset.link, outlet: tr.dataset.outlet, uid }) }).catch(() => {});
     }
+    // ---- 사용 통계용 익명 기록: 하루 한 번 '방문', 기사 열 때 '열람' (기기ID만, 이름·메일 없음)
+    const isApp = () => ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) ? 1 : 0;
+    const isMob = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 1 : 0;
+    function usage(body) {
+      if (!FEEDBACK_URL) return;
+      fetch(FEEDBACK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...body, uid, app: isApp(), mob: isMob() }) }).catch(() => {});
+    }
+    function logVisit() {
+      const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      if (store("brief_visit_day") === day) return;
+      store("brief_visit_day", day);
+      usage({ t: "visit", d: day });
+    }
     // ---- 카테고리 접기/펼치기 (이 기기에 기억)
     const FOLD_KEY = "brief_fold_v1";
     let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLD_KEY) || "{}") || {}; } catch (e) { return {}; } })();
@@ -269,21 +283,26 @@
         paint(); wrap.append(up, down); td.appendChild(wrap);
       });
     }
-    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); }).catch(() => {});
+    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); logVisit(); }).catch(() => {});
 
     // ---- 명절 효과: 크리스마스엔 눈, 새해엔 반짝이 (브리프 머리말의 data-theme 기준)
     function seasonFx() {
       const old = document.getElementById("fx"); if (old) old.remove();
       const head = box.querySelector(".brief-head"); const t = head && head.dataset.theme;
-      const set = { christmas: ["❄", "❅", "❆", "•"], newyear: ["✦", "✧", "•"] }[t];
+      // 눈 오는 날 분위기: 명절 테마가 없는 날에도 SNOW_UNTIL(KST)까지 살짝 눈이 내림
+      const SNOW_UNTIL = "2027-01-03";
+      const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const snowy = !t && todayKst <= SNOW_UNTIL;
+      const set = snowy ? ["❄", "❅", "•", "•"] : { christmas: ["❄", "❅", "❆", "•"], newyear: ["✦", "✧", "•"] }[t];
       if (!set) return;
       const fx = document.createElement("div"); fx.id = "fx";
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < (snowy ? 18 : 28); i++) {
         const f = document.createElement("i"); f.textContent = set[i % set.length];
         f.style.left = Math.random() * 100 + "vw"; f.style.fontSize = (8 + Math.random() * 14) + "px";
         f.style.animationDuration = (9 + Math.random() * 10) + "s"; f.style.animationDelay = (-Math.random() * 15) + "s";
         f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
         if (t === "newyear") f.style.color = "#fbbf24";
+        if (snowy) { f.style.opacity = (0.35 + Math.random() * 0.4).toFixed(2); f.style.animationDuration = (12 + Math.random() * 12) + "s"; }
         fx.appendChild(f);
       }
       document.body.appendChild(fx);
@@ -305,8 +324,8 @@
       const a = e.target.closest && e.target.closest("a[href^='http']");
       if (!a) return;
       const tr = a.closest("tr.it"), r = a.closest(".r");
-      if (tr) { markRead(tr.dataset.link); tr.classList.add("read"); }
-      if (r) { markRead(r.dataset.link); r.classList.add("read"); }
+      if (tr) { markRead(tr.dataset.link); tr.classList.add("read"); usage({ t: "open", d: tr.dataset.date, cat: tr.dataset.cat, title: (a.textContent || "").trim().slice(0, 120), link: tr.dataset.link }); }
+      if (r) { markRead(r.dataset.link); r.classList.add("read"); usage({ t: "open", d: r.dataset.date || "", cat: r.dataset.cat || "검색", title: (a.textContent || "").trim().slice(0, 120), link: r.dataset.link }); }
     });
 
     // ---- 지난 기사 검색 (월별 색인을 최근 달부터 필요할 때만 불러옴)
