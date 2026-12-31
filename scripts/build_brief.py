@@ -243,7 +243,7 @@ def collect_news(cfg: dict, start: dt.datetime, end: dt.datetime, manual_date: s
     else:
         scope = "when:1d"
 
-    keywords = cfg["keywords"]
+    keywords = [k for k in cfg["keywords"] if k.get("enabled", True)]   # 관리자가 끈 카테고리는 수집하지 않음
     errors: dict[int, list[str]] = {}
     articles: list[dict] = []
     seen_links: dict[str, int] = {}
@@ -943,7 +943,8 @@ def main() -> None:
     (DATA_DIR / f"{issue}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA_DIR / "site.json").write_text(json.dumps(
         {"request_email": cfg["brief"].get("request_email", ""),
-         "feedback_url": cfg["brief"].get("feedback_url", "")}, ensure_ascii=False) + "\n", encoding="utf-8")
+         "feedback_url": cfg["brief"].get("feedback_url", ""),
+         "allow_personal_hide": bool(cfg["brief"].get("allow_personal_hide", False))}, ensure_ascii=False) + "\n", encoding="utf-8")
     dates_path = DATA_DIR / "dates.json"
     dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.exists() else []
     dates = sorted(set(dates) | {issue.isoformat()}, reverse=True)

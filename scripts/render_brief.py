@@ -69,18 +69,23 @@ def order_code(order: list[str] | None) -> str:
 
 
 def apply_order(secs: list[dict], order: list[str] | None) -> list[dict]:
-    """개인 순서: 지정한 이름 먼저, 나머지는 원래 순서대로"""
+    """개인 순서: 지정한 이름 먼저, 나머지는 원래 순서대로.
+    '!이름'은 개인이 숨긴 카테고리 → 관리자가 개인 숨기기를 허용했을 때만 뺌"""
     if not order:
         return secs
     try:
-        alias = json.loads((ROOT / "config" / "queries.json").read_text(encoding="utf-8")).get("category_aliases", {})
+        cfg = json.loads((ROOT / "config" / "queries.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
-        alias = {}
+        cfg = {}
+    alias = cfg.get("category_aliases", {})
+    allow_hide = bool(cfg.get("brief", {}).get("allow_personal_hide", False))
     # 이름이 바뀐 카테고리: 옛 이름으로 저장된 개인 순서도 새 이름으로 인식
-    order = [alias.get(n, n) for n in order]
+    hidden = {alias.get(n[1:], n[1:]) for n in order if n.startswith("!")} if allow_hide else set()
+    order = [alias.get(n.lstrip("!"), n.lstrip("!")) for n in order]
     by = {alias.get(s["name"], s["name"]): s for s in secs}
     first = [by[n] for n in order if n in by]
-    return first + [s for s in secs if alias.get(s["name"], s["name"]) not in order]
+    out = first + [s for s in secs if alias.get(s["name"], s["name"]) not in order]
+    return [s for s in out if alias.get(s["name"], s["name"]) not in hidden]
 
 
 def render(p: dict, *, for_email: bool = False, site_url: str = "", order: list[str] | None = None) -> str:

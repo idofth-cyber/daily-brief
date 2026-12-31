@@ -182,7 +182,12 @@
     // 이름이 바뀐 카테고리 (옛 이름 → 새 이름): 예전에 저장한 순서도 그대로 적용
     const ALIAS = { "민투사업": "민간투자사업" };
     const al = n => ALIAS[n] || n;
-    if (myOrder) myOrder = myOrder.map(al);
+    // '!이름' = 내가 숨긴 카테고리 (관리자가 개인 숨기기를 허용했을 때만 적용)
+    let myHidden = new Set(), ALLOW_HIDE = false;
+    if (myOrder) {
+      myHidden = new Set(myOrder.filter(n => n.startsWith("!")).map(n => al(n.slice(1))));
+      myOrder = myOrder.map(n => al(n.replace(/^!/, "")));
+    }
     function applyOrder() {
       document.getElementById("mine").style.display = myOrder && myOrder.length ? "block" : "none";
       if (!myOrder || !myOrder.length) return;
@@ -191,6 +196,7 @@
         const box = document.querySelector(boxSel); if (!box) continue;
         const items = [...box.querySelectorAll(":scope > " + itemSel)];
         items.map((el, i) => [el, rank(el.dataset.name), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).forEach(([el]) => box.appendChild(el));
+        items.forEach(el => { el.style.display = ALLOW_HIDE && myHidden.has(al(el.dataset.name)) ? "none" : ""; });
       }
     }
     document.getElementById("resetOrder").onclick = e => {
@@ -283,7 +289,7 @@
         paint(); wrap.append(up, down); td.appendChild(wrap);
       });
     }
-    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; addLikeButtons(); logVisit(); }).catch(() => {});
+    fetch(`data/site.json?t=${Date.now()}`).then(r => r.json()).then(j => { FEEDBACK_URL = (j.feedback_url || "").startsWith("https://script.google.com/") ? j.feedback_url : ""; ALLOW_HIDE = !!j.allow_personal_hide; applyOrder(); addLikeButtons(); logVisit(); }).catch(() => {});
 
     // ---- 명절 효과: 크리스마스엔 눈, 새해엔 반짝이 (브리프 머리말의 data-theme 기준)
     function seasonFx() {

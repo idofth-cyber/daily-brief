@@ -40,6 +40,7 @@
   <div class="panel">
     <h2>1. 카테고리 순서 정하기</h2>
     <div class="hint">보고 싶은 순서대로 올리고 내리세요. 금융지표는 항상 맨 위에 있고, 청약 현황도 순서를 바꿀 수 있습니다.</div>
+    <div class="hint" id="hideHint" style="display:none;">관심 없는 카테고리는 <b>👁</b>를 누르면 숨겨져(🙈) 내 화면과 내 메일에서 빠집니다. 다시 누르면 돌아와요.</div>
     <ol id="list"><li>불러오는 중…</li></ol>
     <div class="row"><button id="reset">기본 순서로 되돌리기</button></div>
   </div>
@@ -72,7 +73,9 @@
 
   <script>
     const ORDER_KEY = "brief_order_v1";
-    let base = [], order = [], requestEmail = "";
+    let base = [], order = [], requestEmail = "", hidden = new Set(), allowHide = false;
+    // 저장·링크·신청에 쓰는 값: 숨긴 카테고리는 '!이름'으로 표시
+    const outOrder = () => order.map(n => allowHide && hidden.has(n) ? "!" + n : n);
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const say = (id, t, ok = true) => { $(id).textContent = t; $(id).className = "msg" + (ok ? "" : " err"); };
@@ -81,11 +84,12 @@
     const siteBase = () => location.href.replace(/settings\.html.*$/, "");
 
     function render() {
-      $("list").innerHTML = order.map((n, i) => `<li><span class="n">${i + 1}</span><span class="nm">${esc(n)}</span>
-        <button data-i="${i}" data-d="top" title="맨 위로" aria-label="맨 위로">⤒</button><button data-i="${i}" data-d="bottom" title="맨 아래로" aria-label="맨 아래로">⤓</button><button data-i="${i}" data-d="-1" aria-label="위로">▲</button><button data-i="${i}" data-d="1" aria-label="아래로">▼</button></li>`).join("");
+      $("list").innerHTML = order.map((n, i) => `<li style="${allowHide && hidden.has(n) ? "opacity:.45;" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(n)}${allowHide && hidden.has(n) ? ' <small style="color:#d63031;">숨김</small>' : ""}</span>
+        ${allowHide ? `<button data-i="${i}" data-d="hide" title="${hidden.has(n) ? "다시 보이기" : "숨기기"}" aria-label="${hidden.has(n) ? "다시 보이기" : "숨기기"}" style="padding:6px 8px;">${hidden.has(n) ? "🙈" : "👁"}</button>` : ""}<button data-i="${i}" data-d="top" title="맨 위로" aria-label="맨 위로">⤒</button><button data-i="${i}" data-d="bottom" title="맨 아래로" aria-label="맨 아래로">⤓</button><button data-i="${i}" data-d="-1" aria-label="위로">▲</button><button data-i="${i}" data-d="1" aria-label="아래로">▼</button></li>`).join("");
       $("list").querySelectorAll("button").forEach(b => b.onclick = () => {
         const i = +b.dataset.i, d = b.dataset.d;
-        if (d === "top") order.unshift(order.splice(i, 1)[0]);
+        if (d === "hide") { const n = order[i]; hidden.has(n) ? hidden.delete(n) : hidden.add(n); }
+        else if (d === "top") order.unshift(order.splice(i, 1)[0]);
         else if (d === "bottom") order.push(order.splice(i, 1)[0]);
         else { const j = i + +d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; }
         render(); $("reqCode").style.display = "none";
@@ -99,26 +103,30 @@
         const day = await (await fetch(`data/${latest}.json?t=${Date.now()}`)).json();
         base = (day.subscription ? ["청약 현황"] : []).concat(day.sections.map(s => s.name));
       } catch (e) { $("list").innerHTML = "<li>카테고리를 불러오지 못했습니다.</li>"; return; }
+      try {
+        const site = await (await fetch(`data/site.json?t=${Date.now()}`)).json();
+        requestEmail = site.request_email || ""; allowHide = !!site.allow_personal_hide;
+      } catch (e) {}
       let saved = null;
       const code = new URLSearchParams(location.search).get("o");
       try { saved = code ? fromB64url(code) : JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) {}
       const ALIAS = { "민투사업": "민간투자사업" };
-      if (Array.isArray(saved)) saved = saved.map(n => ALIAS[n] || n);
+      if (Array.isArray(saved)) {
+        hidden = new Set(saved.filter(n => n.startsWith("!")).map(n => ALIAS[n.slice(1)] || n.slice(1)));
+        saved = saved.map(n => n.replace(/^!/, "")).map(n => ALIAS[n] || n);
+      }
       order = saved ? saved.filter(n => base.includes(n)).concat(base.filter(n => !saved.includes(n))) : base.slice();
+      $("hideHint").style.display = allowHide ? "block" : "none";
       render();
-      try {
-        const site = await (await fetch(`data/site.json?t=${Date.now()}`)).json();
-        requestEmail = site.request_email || "";
-      } catch (e) {}
       $("mailHint").textContent = "'요청 코드 복사'는 신청하기가 안 될 때만 쓰세요. 코드를 관리자에게 메신저로 보내면 됩니다.";
     })();
 
-    $("reset").onclick = () => { order = base.slice(); render(); };
-    const isDefault = () => order.join("|") === base.join("|");
-    const myLink = () => siteBase() + (isDefault() ? "" : `?o=${b64url(order)}`);
+    $("reset").onclick = () => { order = base.slice(); hidden = new Set(); render(); };
+    const isDefault = () => order.join("|") === base.join("|") && !(allowHide && hidden.size);
+    const myLink = () => siteBase() + (isDefault() ? "" : `?o=${b64url(outOrder())}`);
 
     $("saveLocal").onclick = () => {
-      try { isDefault() ? localStorage.removeItem(ORDER_KEY) : localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+      try { isDefault() ? localStorage.removeItem(ORDER_KEY) : localStorage.setItem(ORDER_KEY, JSON.stringify(outOrder())); } catch (e) {}
       location.href = siteBase();
     };
     $("copyLink").onclick = async () => {
@@ -130,7 +138,7 @@
       const name = $("nm").value.trim(), email = $("em").value.trim().toLowerCase(), act = $("act").value;
       if (!name) { say("reqMsg", "이름을 입력하세요.", false); return null; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("reqMsg", "메일 주소 형식이 아닙니다.", false); return null; }
-      const code = "BRIEF-REQ:" + b64url({ v: 1, a: act, n: name, e: email, o: isDefault() ? [] : order, t: new Date().toISOString().slice(0, 10) });
+      const code = "BRIEF-REQ:" + b64url({ v: 1, a: act, n: name, e: email, o: isDefault() ? [] : outOrder(), t: new Date().toISOString().slice(0, 10) });
       $("reqCode").value = code; $("reqCode").style.display = "block";
       return { name, email, act, code };
     }
@@ -149,7 +157,7 @@
       $("subReq").disabled = true;
       try {
         await fetch(feedbackUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ t: "subscribe", act: r.act, name: r.name, email: r.email, order: isDefault() ? [] : order, uid }) });
+          body: JSON.stringify({ t: "subscribe", act: r.act, name: r.name, email: r.email, order: isDefault() ? [] : outOrder(), uid }) });
         say("reqMsg", r.act === "remove" ? "해지 신청이 접수됐습니다." : "신청이 접수됐습니다. 관리자 승인 후 메일이 발송됩니다. 🙌");
       } catch (e) { say("reqMsg", "접수하지 못했습니다. 잠시 후 다시 시도해 주세요.", false); }
       $("subReq").disabled = false;
