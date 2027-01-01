@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T07:21+09:00",
- "since": "2026-11-01",
- "until": "2026-12-31",
+ "generated_at": "2027-01-01T09:36+09:00",
+ "since": "2026-11-02",
+ "until": "2027-01-01",
  "active_days": 7,
  "first_day": "2026-12-24",
  "users": 6,
@@ -229,55 +229,13 @@
    ],
    "exclude_candidates": [
     {
-     "word": "15명",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "로또 1등",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "1256회",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
      "word": "당첨금",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
     },
     {
-     "word": "당첨금 1억원",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "15명 당첨금",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "1등",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "1256회 로또",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "1등 15명",
+     "word": "로또 당첨금",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
@@ -289,13 +247,49 @@
      "strength": "강"
     },
     {
-     "word": "분양",
-     "disliked": 0,
-     "unliked": 7,
-     "strength": "약"
+     "word": "합작",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
     },
     {
-     "word": "이해욱",
+     "word": "ibk기 꺾고",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "ai상보 강소휘",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "도로공사 ibk기",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "강소휘 김세빈",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "김세빈",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "ai상보",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "분양",
      "disliked": 0,
      "unliked": 7,
      "strength": "약"
@@ -307,9 +301,9 @@
      "strength": "약"
     },
     {
-     "word": "반포124",
+     "word": "이해욱",
      "disliked": 0,
-     "unliked": 6,
+     "unliked": 7,
      "strength": "약"
     },
     {
@@ -319,13 +313,7 @@
      "strength": "약"
     },
     {
-     "word": "디에이치 반포124",
-     "disliked": 0,
-     "unliked": 5,
-     "strength": "약"
-    },
-    {
-     "word": "자이",
+     "word": "공개",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
@@ -337,13 +325,25 @@
      "strength": "약"
     },
     {
-     "word": "자이산스 공개",
+     "word": "전용서체 자이산스",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
     },
     {
      "word": "전용서체",
+     "disliked": 0,
+     "unliked": 4,
+     "strength": "약"
+    },
+    {
+     "word": "자이",
+     "disliked": 0,
+     "unliked": 4,
+     "strength": "약"
+    },
+    {
+     "word": "자이산스 공개",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
@@ -697,12 +697,6 @@
      "strength": "약"
     },
     {
-     "word": "종합평",
-     "disliked": 0,
-     "unliked": 4,
-     "strength": "약"
-    },
-    {
      "word": "우수",
      "disliked": 0,
      "unliked": 4,
@@ -710,6 +704,12 @@
     },
     {
      "word": "종합평 우수",
+     "disliked": 0,
+     "unliked": 4,
+     "strength": "약"
+    },
+    {
+     "word": "종합평",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
@@ -951,13 +951,13 @@
      "strength": "약"
     },
     {
-     "word": "차기",
+     "word": "금감원",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
     },
     {
-     "word": "금감원",
+     "word": "차기",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
@@ -1103,13 +1103,13 @@
      "strength": "약"
     },
     {
-     "word": "공공기관",
+     "word": "시장톡",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "시장톡",
+     "word": "공공기관",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1251,12 +1251,6 @@
      "strength": "약"
     },
     {
-     "word": "조건부 통과",
-     "disliked": 0,
-     "unliked": 3,
-     "strength": "약"
-    },
-    {
      "word": "군포시",
      "disliked": 0,
      "unliked": 3,
@@ -1264,6 +1258,12 @@
     },
     {
      "word": "조건부",
+     "disliked": 0,
+     "unliked": 3,
+     "strength": "약"
+    },
+    {
+     "word": "조건부 통과",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1281,13 +1281,13 @@
      "strength": "약"
     },
     {
-     "word": "은마",
+     "word": "최고 건립",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "구역",
+     "word": "은마",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1402,27 +1402,15 @@
      "strength": "약"
     },
     {
-     "word": "원도심",
-     "disliked": 0,
-     "unliked": 4,
-     "strength": "약"
-    },
-    {
      "word": "인천 내항",
      "disliked": 0,
      "unliked": 4,
      "strength": "약"
     },
     {
-     "word": "용역업체 선정",
+     "word": "원도심",
      "disliked": 0,
-     "unliked": 3,
-     "strength": "약"
-    },
-    {
-     "word": "입찰공고",
-     "disliked": 0,
-     "unliked": 3,
+     "unliked": 4,
      "strength": "약"
     },
     {
@@ -1433,6 +1421,18 @@
     },
     {
      "word": "선정 입찰공고",
+     "disliked": 0,
+     "unliked": 3,
+     "strength": "약"
+    },
+    {
+     "word": "용역업체 선정",
+     "disliked": 0,
+     "unliked": 3,
+     "strength": "약"
+    },
+    {
+     "word": "입찰공고",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1634,13 +1634,19 @@
      "strength": "약"
     },
     {
-     "word": "협의 완료",
+     "word": "천마지구",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
      "word": "완료",
+     "disliked": 0,
+     "unliked": 3,
+     "strength": "약"
+    },
+    {
+     "word": "협의 완료",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1659,12 +1665,6 @@
     },
     {
      "word": "전주대대",
-     "disliked": 0,
-     "unliked": 3,
-     "strength": "약"
-    },
-    {
-     "word": "천마지구",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1858,37 +1858,25 @@
      "strength": "강"
     },
     {
-     "word": "2기 국가보조금",
+     "word": "원전",
+     "disliked": 1,
+     "unliked": 3,
+     "strength": "강"
+    },
+    {
+     "word": "승인",
      "disliked": 1,
      "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "신규",
-     "disliked": 1,
-     "unliked": 2,
-     "strength": "강"
-    },
-    {
-     "word": "2기",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "eu 집행위원회",
-     "disliked": 1,
-     "unliked": 0,
-     "strength": "강"
-    },
-    {
-     "word": "체코",
-     "disliked": 1,
-     "unliked": 1,
      "strength": "강"
     },
     {
      "word": "체코 두코바니",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "지원계획 최종",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
@@ -1900,7 +1888,19 @@
      "strength": "강"
     },
     {
-     "word": "국가보조금",
+     "word": "eu 집행위원회",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "집행위원회 체코",
+     "disliked": 1,
+     "unliked": 0,
+     "strength": "강"
+    },
+    {
+     "word": "최종",
      "disliked": 1,
      "unliked": 0,
      "strength": "강"
@@ -1918,7 +1918,7 @@
      "strength": "약"
     },
     {
-     "word": "대응",
+     "word": "지역별",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1930,7 +1930,7 @@
      "strength": "약"
     },
     {
-     "word": "지역별",
+     "word": "대응",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -1960,7 +1960,7 @@
      "strength": "약"
     },
     {
-     "word": "2026년",
+     "word": "글로벌",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -2124,13 +2124,13 @@
      "strength": "약"
     },
     {
-     "word": "경강선",
+     "word": "경강선 연장",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
     },
     {
-     "word": "경강선 연장",
+     "word": "경강선",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"
@@ -2283,7 +2283,7 @@
      "strength": "강"
     },
     {
-     "word": "보험사 해약환급금준비금",
+     "word": "해약환급금준비금",
      "disliked": 1,
      "unliked": 1,
      "strength": "강"
@@ -2295,7 +2295,19 @@
      "strength": "강"
     },
     {
+     "word": "해약환급금준비금 제도개선시",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
      "word": "배당확대",
+     "disliked": 1,
+     "unliked": 1,
+     "strength": "강"
+    },
+    {
+     "word": "보험사 해약환급금준비금",
      "disliked": 1,
      "unliked": 1,
      "strength": "강"
@@ -2307,27 +2319,15 @@
      "strength": "강"
     },
     {
-     "word": "기대",
+     "word": "고려",
      "disliked": 1,
-     "unliked": 2,
+     "unliked": 0,
      "strength": "강"
     },
     {
-     "word": "해약환급금준비금 제도개선시",
+     "word": "소비자",
      "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "배당확대 기대",
-     "disliked": 1,
-     "unliked": 1,
-     "strength": "강"
-    },
-    {
-     "word": "해약환급금준비금",
-     "disliked": 1,
-     "unliked": 1,
+     "unliked": 0,
      "strength": "강"
     },
     {
@@ -2379,19 +2379,19 @@
      "strength": "약"
     },
     {
-     "word": "3인",
+     "word": "투톱",
      "disliked": 0,
-     "unliked": 4,
-     "strength": "약"
-    },
-    {
-     "word": "3인 부회장",
-     "disliked": 0,
-     "unliked": 4,
+     "unliked": 3,
      "strength": "약"
     },
     {
      "word": "각자대표 체제",
+     "disliked": 0,
+     "unliked": 3,
+     "strength": "약"
+    },
+    {
+     "word": "ai",
      "disliked": 0,
      "unliked": 3,
      "strength": "약"

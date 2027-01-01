@@ -23,7 +23,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import boolexpr  # noqa: E402
 
-STOP = {"기자", "단독", "종합", "속보", "포토", "사진", "영상", "오늘", "내년", "올해", "지난해", "관련", "위해", "통해", "대한", "이번",
+STOP = {"신규", "기대", "우려", "있다", "없다", "한다", "된다", "했다", "나선다", "추진", "개최", "발표", "전망", "가능", "확대", "강화", "지원", "계획", "예정",
+        "본격", "첫", "최대", "최초", "역대", "돌파", "나서", "위한", "대해", "따른", "가운데", "이후", "올해도", "하는", "되는", "이상", "이하",
+        "기자", "단독", "종합", "속보", "포토", "사진", "영상", "오늘", "내년", "올해", "지난해", "관련", "위해", "통해", "대한", "이번",
         "에서", "으로", "까지", "부터", "했다", "한다", "있다", "없다", "추진", "발표", "개최", "진행", "확대", "강화", "지원"}
 
 
@@ -54,7 +56,8 @@ def day_key(v) -> str:
 
 
 def words(title: str) -> set[str]:
-    toks = [t for t in boolexpr.normalize(title).split() if len(t) >= 2 and not t.isdigit()]
+    # 숫자가 들어간 말(15명, 1등, 3분기, 2027년)은 제외어로 쓸모가 없어 뺌
+    toks = [t for t in boolexpr.normalize(title).split() if len(t) >= 2 and not re.search(r"\d", t)]
     # 조사 떼기(간단): 끝의 은/는/이/가/을/를/에/의/도/와/과/로
     toks = [re.sub(r"(은|는|이|가|을|를|에|의|도|와|과|로)$", "", t) if len(t) > 2 else t for t in toks]
     toks = [t for t in toks if len(t) >= 2 and t not in STOP]
