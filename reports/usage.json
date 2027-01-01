@@ -1,20 +1,15 @@
 {
- "generated_at": "2027-01-01T07:21+09:00",
+ "generated_at": "2027-01-02T07:20+09:00",
  "first_day": "2026-12-31",
- "devices_total": 8,
- "wau": 8,
- "mau": 8,
+ "devices_total": 12,
+ "wau": 12,
+ "mau": 12,
  "regulars": 0,
- "dau_today": 1,
- "dau_avg7": 1.1,
- "app_share": 50,
- "mobile_share": 88,
+ "dau_today": 0,
+ "dau_avg7": 2.1,
+ "app_share": 58,
+ "mobile_share": 83,
  "daily": [
-  {
-   "d": "2026-11-03",
-   "devices": 0,
-   "opens": 0
-  },
   {
    "d": "2026-11-04",
    "devices": 0,
@@ -307,10 +302,27 @@
   },
   {
    "d": "2027-01-01",
-   "devices": 1,
+   "devices": 8,
+   "opens": 1
+  },
+  {
+   "d": "2027-01-02",
+   "devices": 0,
    "opens": 0
   }
  ],
- "categories": [],
- "top_articles": []
+ "categories": [
+  {
+   "name": "인프라 에너지",
+   "opens": 1
+  }
+ ],
+ "top_articles": [
+  {
+   "title": "“ESS·AI 기반 통합발전소”…중부발전, ‘커뮤니티솔라 사업’ 최종 선정",
+   "cat": "인프라 에너지",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05SlBhbDZEX0g3X2tKektRbzVzQTEtbTlxLUZtOXA3NGp4QXBET1R1ckktdTE1QU44d181bUNnQjE4RTNId0Naal9ZUm1Xc3E5cXg2NTd3?oc=5",
+   "users": 1
+  }
+ ]
 }
