@@ -319,6 +319,26 @@
       "allowed_outlets": [],
       "specialist_outlets": [],
       "specialist_min": 3
+    },
+    {
+      "name": "구조화금융구조화금뉸새 키워드",
+      "search": "자산유동화 OR 유동화증권 OR ABCP OR 구조화금융 OR매출채권 유동화",
+      "title_filter": "NOT 해산사유 NOT 특징주 NOT 관련주 NOT 테마주 NOT 급등주 NOT 추천주 NOT 브랜드평판 NOT 이벤트 NOT 부고",
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3,
+      "specialist_search": "유동화 OR 구조화 OR 인수금융 OR 세일앤리스백"
+    },
+    {
+      "name": "PRS 긴종자본증권새 키워드",
+      "search": "주가수익스와프 OR 주가수익스왑 OR PRS증권 OR PRS지분 OR 신종자본증권",
+      "title_filter": "NOT 해산사유 NOT 특징주 NOT 관련주 NOT 테마주 NOT 급등주 NOT 추천주 NOT 브랜드평판 NOT 이벤트 NOT 부고",
+      "outlet_mode": "major",
+      "allowed_outlets": [],
+      "specialist_outlets": [],
+      "specialist_min": 3,
+      "specialist_search": "PRS OR 영구채 OR 자본성증권 OR 메자닌"
     }
   ],
   "markets": [
